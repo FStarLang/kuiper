@@ -1006,6 +1006,10 @@ let register_floats () : ML unit =
   cfun "Kuiper.Float32.eq_ftz" 2 "kpr_f32_eq_ftz" tbool;
   cfun "Kuiper.Float32.fmax_ftz" 2 "kpr_f32_fmax_ftz" f32t;
   cfun "Kuiper.Float32.fmin_ftz" 2 "kpr_f32_fmin_ftz" f32t;
+  cfun "Kuiper.Float32.select_min_ftz" 2 "kpr_f32_select_min_ftz" f32t;
+  cfun "Kuiper.Float32.select_min_lte_ftz" 2 "kpr_f32_select_min_lte_ftz" f32t;
+  cfun "Kuiper.Float32.select_max_ftz" 2 "kpr_f32_select_max_ftz" f32t;
+  cfun "Kuiper.Float32.select_max_lte_ftz" 2 "kpr_f32_select_max_lte_ftz" f32t;
 
   (* Casts. *)
   let h2f (x:expr) = pcall "__half2float" [x] f32t in

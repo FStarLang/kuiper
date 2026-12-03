@@ -145,6 +145,65 @@ val fmin_ftz_models (x y : t) (xr yr : real)
           [SMTPat (fmin_ftz x y); SMTPat (v_approximates x xr);
            SMTPat (v_approximates y yr)]
 
+(* Compare-and-select min/max with FTZ comparisons, as in CUDA compiled with
+   --use_fast_math: `lt_ftz(y, x) ? y : x`. The selected operand is returned
+   unflushed, so the bits are exactly those of the conditional (see the
+   *_bit_eq laws). A plain conditional keeps the selected operand's own ideal
+   value, which need not be the real minimum: a flushed comparison may pick
+   the larger of two subnormals. Like fmin_ftz, these operations treat that
+   choice as rounding and approximate the real min/max. *)
+noextract
+val select_min_ftz : t -> t -> t      (* lt_ftz y x ? y : x *)
+
+noextract
+val select_min_lte_ftz : t -> t -> t  (* lte_ftz y x ? y : x *)
+
+noextract
+val select_max_ftz : t -> t -> t      (* lt_ftz x y ? y : x *)
+
+noextract
+val select_max_lte_ftz : t -> t -> t  (* lte_ftz x y ? y : x *)
+
+val select_min_ftz_bit_eq (x y : t)
+  : Lemma (bit_eq (select_min_ftz x y) (if lt_ftz y x then y else x))
+          [SMTPat (select_min_ftz x y)]
+
+val select_min_lte_ftz_bit_eq (x y : t)
+  : Lemma (bit_eq (select_min_lte_ftz x y) (if lte_ftz y x then y else x))
+          [SMTPat (select_min_lte_ftz x y)]
+
+val select_max_ftz_bit_eq (x y : t)
+  : Lemma (bit_eq (select_max_ftz x y) (if lt_ftz x y then y else x))
+          [SMTPat (select_max_ftz x y)]
+
+val select_max_lte_ftz_bit_eq (x y : t)
+  : Lemma (bit_eq (select_max_lte_ftz x y) (if lte_ftz x y then y else x))
+          [SMTPat (select_max_lte_ftz x y)]
+
+val select_min_ftz_models (x y : t) (xr yr : real)
+  : Lemma (requires v_approximates x xr /\ v_approximates y yr)
+          (ensures v_approximates (select_min_ftz x y) (r_fmin xr yr))
+          [SMTPat (select_min_ftz x y); SMTPat (v_approximates x xr);
+           SMTPat (v_approximates y yr)]
+
+val select_min_lte_ftz_models (x y : t) (xr yr : real)
+  : Lemma (requires v_approximates x xr /\ v_approximates y yr)
+          (ensures v_approximates (select_min_lte_ftz x y) (r_fmin xr yr))
+          [SMTPat (select_min_lte_ftz x y); SMTPat (v_approximates x xr);
+           SMTPat (v_approximates y yr)]
+
+val select_max_ftz_models (x y : t) (xr yr : real)
+  : Lemma (requires v_approximates x xr /\ v_approximates y yr)
+          (ensures v_approximates (select_max_ftz x y) (r_fmax xr yr))
+          [SMTPat (select_max_ftz x y); SMTPat (v_approximates x xr);
+           SMTPat (v_approximates y yr)]
+
+val select_max_lte_ftz_models (x y : t) (xr yr : real)
+  : Lemma (requires v_approximates x xr /\ v_approximates y yr)
+          (ensures v_approximates (select_max_lte_ftz x y) (r_fmax xr yr))
+          [SMTPat (select_max_lte_ftz x y); SMTPat (v_approximates x xr);
+           SMTPat (v_approximates y yr)]
+
 val pow_approx
   (x y : t)
   (xr : Pow.rpos)
