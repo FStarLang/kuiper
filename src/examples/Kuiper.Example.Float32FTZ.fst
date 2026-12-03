@@ -5,7 +5,7 @@ module Kuiper.Example.Float32FTZ
 open Kuiper
 module F32 = Kuiper.Float32
 module SZ = Kuiper.SizeT
-open Kuiper.Float.Realops { r_fmax }
+open Kuiper.Float.Realops { r_fmax, r_fmin }
 
 (* ReLU as compiled with --use_fast_math, where fmaxf(x, 0.0f) is
    max.ftz.f32: positive subnormals give +0, which still approximates
@@ -91,6 +91,93 @@ fn compare_kernel
   }
 }
 
+(* Running minimum as compiled with --use_fast_math:
+   `m = lt_ftz(v, m) ? v : m`. The flushed comparison can keep +0 over
+   -1e-40, a rounding effect: the result still approximates the real min. *)
+let flushed_select_is_conditional (x y : f32)
+  : Lemma (bit_eq (F32.select_min_ftz x y) (if F32.lt_ftz y x then y else x))
+  = ()
+
+let rec min_upto (rs : seq real) (k : pos)
+  : Tot real (decreases k)
+  = if k > len rs then 0.0R
+    else if k = 1 then rs @! 0
+    else r_fmin (min_upto rs (k - 1)) (rs @! (k - 1))
+
+inline_for_extraction noextract
+fn min_kernel
+  (n : sz{0 < SZ.v n})
+  (inputs : larray f32 (SZ.v n))
+  (output : larray f32 1)
+  (#xs : erased (lseq f32 (SZ.v n)))
+  (#rs : erased (seq real))
+  (#before : erased (seq f32))
+  preserves gpu ** inputs |-> xs
+  requires output |-> before
+  requires pure (len rs == SZ.v n /\
+    (forall (i : nat). i < SZ.v n ==> (xs @! i) %~ (rs @! i)))
+  ensures exists* (after : lseq f32 1).
+    output |-> after ** pure ((after @! 0) %~ min_upto rs (SZ.v n))
+{
+  pts_to_len output;
+  let mut m = inputs.(0sz);
+  let mut i = 1sz;
+  while (!i <^ n)
+    invariant exists* (j : sz{0 < SZ.v j /\ j <= n}) (v : f32).
+      i |-> j ** m |-> v ** pure (v %~ min_upto rs (SZ.v j))
+    decreases (n - !i)
+  {
+    let j = !i;
+    let x = inputs.(j);
+    m := F32.select_min_ftz !m x;
+    i := j +^ 1sz;
+  };
+  output.(0sz) <- !m;
+}
+
+inline_for_extraction noextract
+fn select_kernel
+  (n : sz{SZ.v n <= 214748364})
+  (inputs : larray f32 (2 * SZ.v n))
+  (outputs : larray f32 (4 * SZ.v n))
+  (#xs : erased (lseq f32 (2 * SZ.v n)))
+  (#before : erased (seq f32))
+  preserves gpu ** inputs |-> xs
+  requires outputs |-> before
+  ensures exists* after. outputs |-> after
+{
+  let mut i = 0sz;
+  while (!i <^ n)
+    invariant exists* (j : sz{j <= n}). i |-> j
+    invariant exists* values. outputs |-> values
+    decreases (n - !i)
+  {
+    let j = !i;
+    let x = inputs.(2sz *^ j);
+    let y = inputs.(2sz *^ j +^ 1sz);
+    pts_to_len outputs;
+    outputs.(4sz *^ j) <- F32.select_min_ftz x y;
+    outputs.(4sz *^ j +^ 1sz) <- F32.select_min_lte_ftz x y;
+    outputs.(4sz *^ j +^ 2sz) <- F32.select_max_ftz x y;
+    outputs.(4sz *^ j +^ 3sz) <- F32.select_max_lte_ftz x y;
+    i := !i +^ 1sz;
+  }
+}
+
+inline_for_extraction noextract
+fn min_launch
+  (n : sz{0 < SZ.v n})
+  (inputs : larray f32 (SZ.v n))
+  (output : larray f32 1)
+  (#xs : erased (lseq f32 (SZ.v n)))
+  (#before : erased (seq f32))
+  preserves gpu ** inputs |-> xs
+  requires output |-> before
+  ensures exists* after. output |-> after
+{
+  min_kernel n inputs output #xs #(to_real_seq xs) #before;
+}
+
 inline_for_extraction noextract
 fn relu_launch
   (n : sz)
@@ -136,4 +223,30 @@ fn compare
 {
   with before. assert on gpu_loc (outputs |-> before);
   launch_kernel_1 (fun () -> compare_kernel n inputs outputs #xs #before);
+}
+
+fn min_array
+  (n : sz{0 < SZ.v n})
+  (inputs : larray f32 (SZ.v n){is_global inputs})
+  (output : larray f32 1{is_global output})
+  (#xs : erased (lseq f32 (SZ.v n)))
+  preserves cpu ** on gpu_loc (inputs |-> xs)
+  requires exists* before. on gpu_loc (output |-> before)
+  ensures exists* after. on gpu_loc (output |-> after)
+{
+  with before. assert on gpu_loc (output |-> before);
+  launch_kernel_1 (fun () -> min_launch n inputs output #xs #before);
+}
+
+fn select
+  (n : sz{SZ.v n <= 214748364})
+  (inputs : larray f32 (2 * SZ.v n){is_global inputs})
+  (outputs : larray f32 (4 * SZ.v n){is_global outputs})
+  (#xs : erased (lseq f32 (2 * SZ.v n)))
+  preserves cpu ** on gpu_loc (inputs |-> xs)
+  requires exists* before. on gpu_loc (outputs |-> before)
+  ensures exists* after. on gpu_loc (outputs |-> after)
+{
+  with before. assert on gpu_loc (outputs |-> before);
+  launch_kernel_1 (fun () -> select_kernel n inputs outputs #xs #before);
 }

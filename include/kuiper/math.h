@@ -149,6 +149,28 @@ static __host__ __device__ __forceinline__ float kpr_f32_fmin_ftz(float x, float
 #endif
 }
 
+/* Compare-and-select with FTZ comparisons; the selected operand is not
+ * flushed. */
+static __host__ __device__ __forceinline__ float kpr_f32_select_min_ftz(float x, float y)
+{
+    return kpr_f32_lt_ftz(y, x) ? y : x;
+}
+
+static __host__ __device__ __forceinline__ float kpr_f32_select_min_lte_ftz(float x, float y)
+{
+    return kpr_f32_lte_ftz(y, x) ? y : x;
+}
+
+static __host__ __device__ __forceinline__ float kpr_f32_select_max_ftz(float x, float y)
+{
+    return kpr_f32_lt_ftz(x, y) ? y : x;
+}
+
+static __host__ __device__ __forceinline__ float kpr_f32_select_max_lte_ftz(float x, float y)
+{
+    return kpr_f32_lte_ftz(x, y) ? y : x;
+}
+
 #define HLF_MIN      __float2half(6.10352e-5f)
 #define HLF_MAX      __float2half(65504.0f)
 #define HLF_INFINITY __float2half(INFINITY)

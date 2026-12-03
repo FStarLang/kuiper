@@ -161,6 +161,33 @@ let flush_ftz_models x r = ()
 let fmax_ftz_models x y xr yr = ()
 let fmin_ftz_models x y xr yr = ()
 
+(* The representation is that of the selected operand; the ideal value is the
+   real min/max, as for fmin/fmax. *)
+noextract
+let select_min_ftz (x y : t) : t =
+  { repr = (if lt_ftz y x then y else x).repr; ideal = r_fmin x.ideal y.ideal }
+
+noextract
+let select_min_lte_ftz (x y : t) : t =
+  { repr = (if lte_ftz y x then y else x).repr; ideal = r_fmin x.ideal y.ideal }
+
+noextract
+let select_max_ftz (x y : t) : t =
+  { repr = (if lt_ftz x y then y else x).repr; ideal = r_fmax x.ideal y.ideal }
+
+noextract
+let select_max_lte_ftz (x y : t) : t =
+  { repr = (if lte_ftz x y then y else x).repr; ideal = r_fmax x.ideal y.ideal }
+
+let select_min_ftz_bit_eq x y = ()
+let select_min_lte_ftz_bit_eq x y = ()
+let select_max_ftz_bit_eq x y = ()
+let select_max_lte_ftz_bit_eq x y = ()
+let select_min_ftz_models x y xr yr = ()
+let select_min_lte_ftz_models x y xr yr = ()
+let select_max_ftz_models x y xr yr = ()
+let select_max_lte_ftz_models x y xr yr = ()
+
 let pow_approx
   (x y : t)
   (xr : Pow.rpos)
