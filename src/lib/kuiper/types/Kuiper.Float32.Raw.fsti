@@ -228,3 +228,7 @@ val mul_rn_ftz : t -> t -> t
 val exp2_approx_ftz : t -> t
 val rcp_approx_ftz : t -> t
 val rsqrt_approx_ftz : t -> t
+
+(* Flush-to-zero of one value: subnormals become zero of the same sign and
+   other values are unchanged. No representation facts are assumed. *)
+val flush_ftz : t -> t

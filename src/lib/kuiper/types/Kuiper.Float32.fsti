@@ -103,6 +103,48 @@ fn rsqrt_approx_ftz (x : t)
       v_approximates x xr ==>
       v_approximates result (r_rsqrt xr))
 
+(* Flush-to-zero, as done by PTX .ftz instructions and by CUDA code compiled
+   with -ftz=true (implied by --use_fast_math): subnormals become zero of the
+   same sign and other values are unchanged. Like the FTZ arithmetic above,
+   flushing is a rounding effect, so the ideal value is kept. *)
+noextract
+val flush_ftz : t -> t
+
+val flush_ftz_models (x : t) (r : real)
+  : Lemma (requires v_approximates x r)
+          (ensures v_approximates (flush_ftz x) r)
+          [SMTPat (flush_ftz x); SMTPat (v_approximates x r)]
+
+(* FTZ comparisons and min/max flush their operands (and, for min/max, the
+   result) before the ordinary operation, matching setp.*.ftz.f32 and
+   min/max.ftz.f32 bitwise. *)
+noextract
+let lt_ftz (x y : t) : bool = lt (flush_ftz x) (flush_ftz y)
+
+noextract
+let lte_ftz (x y : t) : bool = lte (flush_ftz x) (flush_ftz y)
+
+noextract
+let eq_ftz (x y : t) : bool = eq (flush_ftz x) (flush_ftz y)
+
+noextract
+let fmax_ftz (x y : t) : t = flush_ftz (fmax (flush_ftz x) (flush_ftz y))
+
+noextract
+let fmin_ftz (x y : t) : t = flush_ftz (fmin (flush_ftz x) (flush_ftz y))
+
+val fmax_ftz_models (x y : t) (xr yr : real)
+  : Lemma (requires v_approximates x xr /\ v_approximates y yr)
+          (ensures v_approximates (fmax_ftz x y) (r_fmax xr yr))
+          [SMTPat (fmax_ftz x y); SMTPat (v_approximates x xr);
+           SMTPat (v_approximates y yr)]
+
+val fmin_ftz_models (x y : t) (xr yr : real)
+  : Lemma (requires v_approximates x xr /\ v_approximates y yr)
+          (ensures v_approximates (fmin_ftz x y) (r_fmin xr yr))
+          [SMTPat (fmin_ftz x y); SMTPat (v_approximates x xr);
+           SMTPat (v_approximates y yr)]
+
 val pow_approx
   (x y : t)
   (xr : Pow.rpos)

@@ -999,6 +999,14 @@ let register_floats () : ML unit =
   cproc "Kuiper.Float32.FastMath.sub_rn" 2 "__fsub_rn" f32t;
   cproc "Kuiper.Float32.rsqrt_approx_ftz" 1 "kpr_f32_rsqrt_approx_ftz" f32t;
 
+  (* Float32 flush-to-zero and the FTZ comparisons and min/max built on it. *)
+  cfun "Kuiper.Float32.flush_ftz" 1 "kpr_f32_flush_ftz" f32t;
+  cfun "Kuiper.Float32.lt_ftz" 2 "kpr_f32_lt_ftz" tbool;
+  cfun "Kuiper.Float32.lte_ftz" 2 "kpr_f32_lte_ftz" tbool;
+  cfun "Kuiper.Float32.eq_ftz" 2 "kpr_f32_eq_ftz" tbool;
+  cfun "Kuiper.Float32.fmax_ftz" 2 "kpr_f32_fmax_ftz" f32t;
+  cfun "Kuiper.Float32.fmin_ftz" 2 "kpr_f32_fmin_ftz" f32t;
+
   (* Casts. *)
   let h2f (x:expr) = pcall "__half2float" [x] f32t in
   let b2f (x:expr) = pcall "__bfloat162float" [x] f32t in
