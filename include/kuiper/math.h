@@ -16,6 +16,8 @@
  */
 
 #include <math.h>
+#include <stdint.h>
+#include <string.h>
 #include <cuda_fp16.h>
 #include <cuda_bf16.h>
 
@@ -61,6 +63,90 @@ static __device__ __forceinline__ float kpr_f32_rsqrt_approx_ftz(float x)
     float result;
     asm volatile("rsqrt.approx.ftz.f32 %0, %1;" : "=f"(result) : "f"(x));
     return result;
+}
+
+/* ---- Float32 flush-to-zero ------------------------------------------- */
+
+/* Subnormals become zero of the same sign; other values, including NaN
+ * payloads, are unchanged. */
+static __host__ __device__ __forceinline__ float kpr_f32_flush_ftz(float x)
+{
+    uint32_t bits;
+    memcpy(&bits, &x, sizeof bits);
+    if ((bits & 0x7f800000u) == 0) {
+        bits &= 0x80000000u;
+        memcpy(&x, &bits, sizeof x);
+    }
+    return x;
+}
+
+/* Comparisons of flushed operands, as setp.*.ftz.f32 computes them. They
+ * flush explicitly instead of using inline setp.*.ftz: ptxas (CUDA 13.0)
+ * may drop .ftz when it fuses an inline setp with a later select. */
+static __host__ __device__ __forceinline__ bool kpr_f32_lt_ftz(float x, float y)
+{
+    return kpr_f32_flush_ftz(x) < kpr_f32_flush_ftz(y);
+}
+
+static __host__ __device__ __forceinline__ bool kpr_f32_lte_ftz(float x, float y)
+{
+    return kpr_f32_flush_ftz(x) <= kpr_f32_flush_ftz(y);
+}
+
+static __host__ __device__ __forceinline__ bool kpr_f32_eq_ftz(float x, float y)
+{
+    return kpr_f32_flush_ftz(x) == kpr_f32_flush_ftz(y);
+}
+
+/* max/min.ftz.f32 flush their inputs and result. */
+#ifndef __CUDA_ARCH__
+/* Host model of PTX max/min.ftz.f32: +0 > -0 and two NaNs give the
+ * canonical NaN. */
+static inline float kpr_f32_minmax_ftz_host(float x, float y, int is_max)
+{
+    uint32_t x_bits, y_bits, bits;
+    x = kpr_f32_flush_ftz(x);
+    y = kpr_f32_flush_ftz(y);
+    if (isnan(x) && isnan(y)) {
+        bits = 0x7fffffffu;
+        memcpy(&x, &bits, sizeof x);
+        return x;
+    }
+    if (isnan(x))
+        return y;
+    if (isnan(y))
+        return x;
+    if (x == 0.0f && y == 0.0f) {
+        memcpy(&x_bits, &x, sizeof x_bits);
+        memcpy(&y_bits, &y, sizeof y_bits);
+        bits = is_max ? (x_bits & y_bits) : (x_bits | y_bits);
+        memcpy(&x, &bits, sizeof x);
+        return x;
+    }
+    return is_max ? (x > y ? x : y) : (x < y ? x : y);
+}
+#endif
+
+static __host__ __device__ __forceinline__ float kpr_f32_fmax_ftz(float x, float y)
+{
+#ifdef __CUDA_ARCH__
+    float result;
+    asm("max.ftz.f32 %0, %1, %2;" : "=f"(result) : "f"(x), "f"(y));
+    return result;
+#else
+    return kpr_f32_minmax_ftz_host(x, y, 1);
+#endif
+}
+
+static __host__ __device__ __forceinline__ float kpr_f32_fmin_ftz(float x, float y)
+{
+#ifdef __CUDA_ARCH__
+    float result;
+    asm("min.ftz.f32 %0, %1, %2;" : "=f"(result) : "f"(x), "f"(y));
+    return result;
+#else
+    return kpr_f32_minmax_ftz_host(x, y, 0);
+#endif
 }
 
 #define HLF_MIN      __float2half(6.10352e-5f)

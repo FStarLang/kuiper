@@ -155,6 +155,12 @@ fn rsqrt_approx_ftz (x : t)
   unary Kuiper.Float32.Raw.rsqrt_approx_ftz Kuiper.Float.Model.rsqrt x
 }
 
+noextract
+let flush_ftz (x : t) : t = unary Kuiper.Float32.Raw.flush_ftz (fun r -> r) x
+let flush_ftz_models x r = ()
+let fmax_ftz_models x y xr yr = ()
+let fmin_ftz_models x y xr yr = ()
+
 let pow_approx
   (x y : t)
   (xr : Pow.rpos)
