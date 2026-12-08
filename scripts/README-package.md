@@ -37,6 +37,17 @@ gmake -j$(sysctl -n hw.ncpu)
 
 No OPAM/OCaml installation is required: the toolchain ships prebuilt.
 
+The one exception is building your own F\* plugin against this package (e.g.
+with `fstar.exe --ocamlenv ocamlfind ocamlopt -package fstar.compiler ...`).
+That needs the same OCaml the package was built with, which is OCaml 5.3.0
+without compressed interfaces:
+
+```bash
+opam switch create kuiper ocaml-variants.5.3.0+options ocaml-option-no-compression
+opam install --switch=kuiper ocamlfind batteries zarith yojson ppx_deriving \
+  ppx_deriving_yojson pprint stdint process mtime
+```
+
 ## Quick start
 
 From the root of this package:

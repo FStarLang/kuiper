@@ -121,7 +121,10 @@ jobs:
 
       - uses: ocaml/setup-ocaml@v3
         with:
-          ocaml-compiler: 5.3.0
+          # Without .cmi compression: OCaml's interface CRCs cover the zstd
+          # output, so with compression a plugin can only be built against this
+          # package by an OCaml linked to the same zstd version as the runner.
+          ocaml-compiler: ocaml-variants.5.3.0+options,ocaml-option-no-compression
 
       - name: Install OCaml dependencies
         run: |
@@ -150,7 +153,7 @@ jobs:
         uses: actions/cache/restore@v5
         with:
           path: inst
-          key: kuiper-toolchain-${{ matrix.os }}-${{ steps.commits.outputs.FSTARCOMMIT }}-${{ steps.commits.outputs.KRMLCOMMIT }}
+          key: kuiper-toolchain-nocompress-${{ matrix.os }}-${{ steps.commits.outputs.FSTARCOMMIT }}-${{ steps.commits.outputs.KRMLCOMMIT }}
 
       - name: Fake toolchain touchfiles (cache hit)
         if: ${{ steps.fstarcache.outputs.cache-hit == 'true' }}
@@ -167,7 +170,7 @@ jobs:
         if: ${{ steps.fstarcache.outputs.cache-hit != 'true' }}
         with:
           path: inst
-          key: kuiper-toolchain-${{ matrix.os }}-${{ steps.commits.outputs.FSTARCOMMIT }}-${{ steps.commits.outputs.KRMLCOMMIT }}
+          key: kuiper-toolchain-nocompress-${{ matrix.os }}-${{ steps.commits.outputs.FSTARCOMMIT }}-${{ steps.commits.outputs.KRMLCOMMIT }}
 
       - name: Verify Kuiper library
         run: |
