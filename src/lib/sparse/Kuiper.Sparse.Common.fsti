@@ -262,12 +262,14 @@ let seq_unsparse
 
 (* Utils *)
 
-inline_for_extraction noextract
+(* Not inlined: Pulse binds a caller's [fn] block to a local, and a
+   [@@@monomorphize] lambda that mentions a local passes it as a closure. *)
 fn foreach
   (n : sz)
   (p q : natlt n -> slprop)
   (#frame : slprop)
-  (f : (i : szlt n) -> stt unit (p i ** frame) (fun _ -> q i ** frame))
+  ([@@@FStar.Attributes.monomorphize]
+   f : (i : szlt n) -> stt unit (p i ** frame) (fun _ -> q i ** frame))
   preserves
     frame
   requires

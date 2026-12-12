@@ -254,12 +254,14 @@ let natlt_is_between (n : nat) : Lemma (natlt n == between 0 n)
   assert_norm (between 0 n == x:nat{0 <= x /\ x < n});
   ()
 
-inline_for_extraction noextract
+(* Not inlined: Pulse binds a caller's [fn] block to a local, and a
+   [@@@monomorphize] lambda that mentions a local passes it as a closure. *)
 fn foreach
   (n : sz)
   (p q : natlt n -> slprop)
   (#frame : slprop)
-  (f : (i : szlt n) -> stt unit (p i ** frame) (fun _ -> q i ** frame))
+  ([@@@FStar.Attributes.monomorphize]
+   f : (i : szlt n) -> stt unit (p i ** frame) (fun _ -> q i ** frame))
   preserves
     frame
   requires

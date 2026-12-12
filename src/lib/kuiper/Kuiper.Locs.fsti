@@ -22,7 +22,7 @@ instance cond_sendable (b:bool) (p q:slprop)
       (vis:loc_id -> 'a)
       (f:is_send_across vis p)
       (g:is_send_across vis q)
-: is_send_across vis (Pulse.Lib.Primitives.cond b p q)
+: is_send_across vis (Pulse.Lib.Pervasives.cond b p q)
 = fun l0 l1 -> if b then f l0 l1 else g l0 l1
 
 (* Token for being in GPU code *)

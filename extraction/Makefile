@@ -18,11 +18,11 @@ FSTAR_OPTIONS += --warn_error -272 # top-level effects
 OTHERFLAGS += --already_cached 'Prims,FStarC'
 
 # Extracted by a single Custard pass into one link unit, against the
-# compiler's own (as F*'s pulse/mk/plugin.mk does). ExtractKuiper registers
+# compiler's own (as F*'s pulse/mk/plugin.mk does). KuiperCustard registers
 # its rules in top-level effects, so it is an entry.
 CUSTARD_UNIT    := KuiperExtr
-CUSTARD_ROOT    := ExtractKuiper.fst
-CUSTARD_ENTRIES := --custard_entry ExtractKuiper
+CUSTARD_ROOT    := KuiperCustard.fst
+CUSTARD_ENTRIES := --custard_entry KuiperCustard
 # NB: deferred (=), FSTARC_CUI is defined by boot.mk.
 CUSTARD_LINK     = $(FSTARC_CUI)
 

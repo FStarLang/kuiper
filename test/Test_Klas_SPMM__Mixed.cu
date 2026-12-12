@@ -115,14 +115,14 @@ static bool run_case(const char *label, uint32_t cols, bool asynchronous,
 }
 
 static void mapped_sync(uint32_t rows, uint32_t shared, uint32_t cols,
-    Kuiper_Sparse_Matrix_csr_matrix__half a, uint32_t *order, float *b, half *c)
+    Kuiper_Sparse_Matrix_csr_matrix__float16 a, uint32_t *order, float *b, half *c)
 {
     Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4(
         0.5f, 0.25f, rows, shared, cols, a, order, b, c);
 }
 
 static void mapped_async(uint32_t rows, uint32_t shared, uint32_t cols,
-    Kuiper_Sparse_Matrix_csr_matrix__half a, uint32_t *order, float *b, half *c,
+    Kuiper_Sparse_Matrix_csr_matrix__float16 a, uint32_t *order, float *b, half *c,
     cudaStream_t stream)
 {
     Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on(

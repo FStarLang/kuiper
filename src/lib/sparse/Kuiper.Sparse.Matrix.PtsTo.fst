@@ -329,11 +329,13 @@ fn thread_pts_to_tile_vec_gather
         offset_chunk et (thread_offset et j (x % nthr)) (x / nthr) nthr;
         == {}
         j + (x % nthr) * chunk et + x / nthr * nthr * chunk et;
-        == {}
+        == { FStar.Math.Lemmas.distributivity_add_left (x % nthr) (x / nthr * nthr) (chunk et) }
         j + (x % nthr + x / nthr * nthr) * chunk et;
         == { FStar.Math.Lib.lemma_div_def x nthr }
         j + x * chunk et;
       };
+      lemma_divides_product_r (chunk et) x (chunk et);
+      lemma_divides_sum (chunk et) j (x * chunk et);
       rewrite each offset_chunk et (thread_offset et j (x % nthr)) (x / nthr) nthr
       as (j + x * chunk et);
 

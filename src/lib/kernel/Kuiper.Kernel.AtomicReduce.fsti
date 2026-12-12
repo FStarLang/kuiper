@@ -19,7 +19,7 @@ type reduce_ty
   (et : Type0) {| scalar et, d : has_atomic_add et |}
   (r : (l:nat -> layout1 l))
   =
-  fn (ac : is_ac_w d.pure_op)
+  divergent fn (ac : is_ac_w d.pure_op)
      (n : szp{n <= max_blocks})
      (a : array1 et (r n) { is_global a })
      (#v_a : chest1 et n)
