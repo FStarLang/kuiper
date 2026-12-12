@@ -49,13 +49,13 @@ __hoisted_spmm_u32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     uint32_t lchunk[4U] = {0U};
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -92,13 +92,13 @@ __hoisted_spmm_u32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         uint32_t lchunk[4U] = {0U};
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -114,34 +114,34 @@ __hoisted_spmm_u32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr11 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr11 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr10 = 0U;
     for (; i_kpr10 < hi_kpr11; i_kpr10++) {
         uint32_t j_kpr12 = i_kpr10;
         elems_tile0[j_kpr12 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr12 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr12 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr12 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr12 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr12 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             uint32_t kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 uint32_t lchunk[4U] = {0U};
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -221,15 +221,15 @@ __hoisted_spmm_f32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 64U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 64U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 64U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -267,8 +267,8 @@ __hoisted_spmm_f32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 64U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 64U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -276,7 +276,7 @@ __hoisted_spmm_f32_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 64U * 4U) +
+                                             (n_idx + __anf01 * 64U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -293,36 +293,36 @@ __hoisted_spmm_f32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr28 = (__anf01 + 63U - threadIdx.x) / 64U;
+    uint32_t hi_kpr28 = (__anf0 + 63U - threadIdx.x) / 64U;
     uint32_t i_kpr27 = 0U;
     for (; i_kpr27 < hi_kpr28; i_kpr27++) {
         uint32_t j_kpr29 = i_kpr27;
         elems_tile0[j_kpr29 * 64U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr29 * 64U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr29 * 64U + threadIdx.x];
         col_ind_tile0[j_kpr29 * 64U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr29 * 64U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr29 * 64U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 64U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 64U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 64U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -406,7 +406,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     half lchunk[8U];
                     for (uint32_t _i = 0U; _i < 8U; ++_i)
                         lchunk[_i] = __float2half_rn(0.0f);
@@ -414,7 +414,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 8U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 8U));
                         k2 = kv1 + 1U;
                     }
@@ -456,7 +456,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         half lchunk[8U];
                         for (uint32_t _i = 0U; _i < 8U; ++_i)
                             lchunk[_i] = __float2half_rn(0.0f);
@@ -464,7 +464,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 8U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 8U));
                             k2 = kv1 + 1U;
                         }
@@ -486,28 +486,28 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr45 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr45 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr44 = 0U;
     for (; i_kpr44 < hi_kpr45; i_kpr44++) {
         uint32_t j_kpr46 = i_kpr44;
         elems_tile0[j_kpr46 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr46 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr46 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr46 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr46 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr46 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 half lchunk[8U];
                 for (uint32_t _i = 0U; _i < 8U; ++_i)
                     lchunk[_i] = __float2half_rn(0.0f);
@@ -515,7 +515,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 8U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 8U));
                     k2 = kv1 + 1U;
                 }
@@ -603,7 +603,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     half lchunk[8U];
                     for (uint32_t _i = 0U; _i < 8U; ++_i)
                         lchunk[_i] = __float2half_rn(0.0f);
@@ -611,7 +611,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 8U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 8U));
                         k2 = kv1 + 1U;
                     }
@@ -653,7 +653,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         half lchunk[8U];
                         for (uint32_t _i = 0U; _i < 8U; ++_i)
                             lchunk[_i] = __float2half_rn(0.0f);
@@ -661,7 +661,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 8U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 8U));
                             k2 = kv1 + 1U;
                         }
@@ -683,28 +683,28 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr62 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr62 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr61 = 0U;
     for (; i_kpr61 < hi_kpr62; i_kpr61++) {
         uint32_t j_kpr63 = i_kpr61;
         elems_tile0[j_kpr63 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr63 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr63 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr63 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr63 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr63 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 half lchunk[8U];
                 for (uint32_t _i = 0U; _i < 8U; ++_i)
                     lchunk[_i] = __float2half_rn(0.0f);
@@ -712,7 +712,7 @@ __hoisted_g_spmm_f16_f16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 8U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 8U));
                     k2 = kv1 + 1U;
                 }
@@ -800,7 +800,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_0(uint32_t *row_indices,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     __nv_bfloat16 lchunk[8U];
                     for (uint32_t _i = 0U; _i < 8U; ++_i)
                         lchunk[_i] = __float2bfloat16(0.0f);
@@ -808,7 +808,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_0(uint32_t *row_indices,
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 8U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 8U));
                         k2 = kv1 + 1U;
                     }
@@ -851,7 +851,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_0(uint32_t *row_indices,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         __nv_bfloat16 lchunk[8U];
                         for (uint32_t _i = 0U; _i < 8U; ++_i)
                             lchunk[_i] = __float2bfloat16(0.0f);
@@ -859,7 +859,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_0(uint32_t *row_indices,
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 8U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 8U));
                             k2 = kv1 + 1U;
                         }
@@ -881,28 +881,28 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_0(uint32_t *row_indices,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr79 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr79 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr78 = 0U;
     for (; i_kpr78 < hi_kpr79; i_kpr78++) {
         uint32_t j_kpr80 = i_kpr78;
         elems_tile0[j_kpr80 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr80 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr80 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr80 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr80 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr80 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             __nv_bfloat16 kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 __nv_bfloat16 lchunk[8U];
                 for (uint32_t _i = 0U; _i < 8U; ++_i)
                     lchunk[_i] = __float2bfloat16(0.0f);
@@ -910,7 +910,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_0(uint32_t *row_indices,
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 8U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 8U));
                     k2 = kv1 + 1U;
                 }
@@ -999,7 +999,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     __nv_bfloat16 lchunk[8U];
                     for (uint32_t _i = 0U; _i < 8U; ++_i)
                         lchunk[_i] = __float2bfloat16(0.0f);
@@ -1007,7 +1007,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 8U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 8U));
                         k2 = kv1 + 1U;
                     }
@@ -1050,7 +1050,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         __nv_bfloat16 lchunk[8U];
                         for (uint32_t _i = 0U; _i < 8U; ++_i)
                             lchunk[_i] = __float2bfloat16(0.0f);
@@ -1058,7 +1058,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 8U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 8U));
                             k2 = kv1 + 1U;
                         }
@@ -1080,28 +1080,28 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr96 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr96 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr95 = 0U;
     for (; i_kpr95 < hi_kpr96; i_kpr95++) {
         uint32_t j_kpr97 = i_kpr95;
         elems_tile0[j_kpr97 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr97 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr97 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr97 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr97 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr97 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             __nv_bfloat16 kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 __nv_bfloat16 lchunk[8U];
                 for (uint32_t _i = 0U; _i < 8U; ++_i)
                     lchunk[_i] = __float2bfloat16(0.0f);
@@ -1109,7 +1109,7 @@ __hoisted_g_spmm_bf16_bf16_f32_f32_32x32x4_on_0(uint32_t *row_indices,
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 8U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 8U));
                     k2 = kv1 + 1U;
                 }
@@ -1198,14 +1198,14 @@ __hoisted_g_spmm_f16_f32_f16_f32_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[8U];
                     memset(lchunk, 0U, 8U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 2U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -1247,14 +1247,14 @@ __hoisted_g_spmm_f16_f32_f16_f32_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[8U];
                         memset(lchunk, 0U, 8U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 2U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -1275,35 +1275,35 @@ __hoisted_g_spmm_f16_f32_f16_f32_32x32x4_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr113 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr113 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr112 = 0U;
     for (; i_kpr112 < hi_kpr113; i_kpr112++) {
         uint32_t j_kpr114 = i_kpr112;
         elems_tile0[j_kpr114 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr114 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr114 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr114 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr114 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr114 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[8U];
                 memset(lchunk, 0U, 8U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 2U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -1394,14 +1394,14 @@ __hoisted_g_spmm_f16_f32_f16_f32_32x32x4_on_0(uint32_t *row_indices,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[8U];
                     memset(lchunk, 0U, 8U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 2U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -1443,14 +1443,14 @@ __hoisted_g_spmm_f16_f32_f16_f32_32x32x4_on_0(uint32_t *row_indices,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[8U];
                         memset(lchunk, 0U, 8U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 2U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -1471,35 +1471,35 @@ __hoisted_g_spmm_f16_f32_f16_f32_32x32x4_on_0(uint32_t *row_indices,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr130 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr130 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr129 = 0U;
     for (; i_kpr129 < hi_kpr130; i_kpr129++) {
         uint32_t j_kpr131 = i_kpr129;
         elems_tile0[j_kpr131 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr131 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr131 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr131 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr131 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr131 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[8U];
                 memset(lchunk, 0U, 8U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 2U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -1590,7 +1590,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_0(uint32_t *row_indices,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     __nv_bfloat16 lchunk[8U];
                     for (uint32_t _i = 0U; _i < 8U; ++_i)
                         lchunk[_i] = __float2bfloat16(0.0f);
@@ -1598,7 +1598,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_0(uint32_t *row_indices,
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 8U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 8U));
                         k2 = kv1 + 1U;
                     }
@@ -1641,7 +1641,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_0(uint32_t *row_indices,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         __nv_bfloat16 lchunk[8U];
                         for (uint32_t _i = 0U; _i < 8U; ++_i)
                             lchunk[_i] = __float2bfloat16(0.0f);
@@ -1649,7 +1649,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_0(uint32_t *row_indices,
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 8U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 8U));
                             k2 = kv1 + 1U;
                         }
@@ -1671,28 +1671,28 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_0(uint32_t *row_indices,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr147 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr147 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr146 = 0U;
     for (; i_kpr146 < hi_kpr147; i_kpr146++) {
         uint32_t j_kpr148 = i_kpr146;
         elems_tile0[j_kpr148 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr148 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr148 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr148 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr148 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr148 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 __nv_bfloat16 lchunk[8U];
                 for (uint32_t _i = 0U; _i < 8U; ++_i)
                     lchunk[_i] = __float2bfloat16(0.0f);
@@ -1700,7 +1700,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_0(uint32_t *row_indices,
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 8U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 8U));
                     k2 = kv1 + 1U;
                 }
@@ -1789,7 +1789,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_on_0(uint32_t *row_indices,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     __nv_bfloat16 lchunk[8U];
                     for (uint32_t _i = 0U; _i < 8U; ++_i)
                         lchunk[_i] = __float2bfloat16(0.0f);
@@ -1797,7 +1797,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_on_0(uint32_t *row_indices,
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 8U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 8U));
                         k2 = kv1 + 1U;
                     }
@@ -1840,7 +1840,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_on_0(uint32_t *row_indices,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         __nv_bfloat16 lchunk[8U];
                         for (uint32_t _i = 0U; _i < 8U; ++_i)
                             lchunk[_i] = __float2bfloat16(0.0f);
@@ -1848,7 +1848,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_on_0(uint32_t *row_indices,
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 8U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 8U));
                             k2 = kv1 + 1U;
                         }
@@ -1870,28 +1870,28 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_on_0(uint32_t *row_indices,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr164 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr164 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr163 = 0U;
     for (; i_kpr163 < hi_kpr164; i_kpr163++) {
         uint32_t j_kpr165 = i_kpr163;
         elems_tile0[j_kpr165 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr165 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr165 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr165 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr165 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr165 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 __nv_bfloat16 lchunk[8U];
                 for (uint32_t _i = 0U; _i < 8U; ++_i)
                     lchunk[_i] = __float2bfloat16(0.0f);
@@ -1899,7 +1899,7 @@ __hoisted_g_spmm_f16_bf16_f32_f64_32x32x4_on_0(uint32_t *row_indices,
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 8U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 8U));
                     k2 = kv1 + 1U;
                 }
@@ -1988,15 +1988,15 @@ __hoisted_g_spmm_f16_f32_f32_f64_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 4U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 4U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 4U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -2040,8 +2040,8 @@ __hoisted_g_spmm_f16_f32_f32_f64_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 4U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 4U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -2049,7 +2049,7 @@ __hoisted_g_spmm_f16_f32_f32_f64_32x32x4_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 4U * 4U) +
+                                             (n_idx + __anf01 * 4U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -2072,36 +2072,36 @@ __hoisted_g_spmm_f16_f32_f32_f64_32x32x4_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr181 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr181 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr180 = 0U;
     for (; i_kpr180 < hi_kpr181; i_kpr180++) {
         uint32_t j_kpr182 = i_kpr180;
         elems_tile0[j_kpr182 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr182 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr182 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr182 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr182 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr182 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 4U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 4U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 4U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -2191,15 +2191,15 @@ __hoisted_g_spmm_f16_f32_f32_f64_32x32x4_on_0(uint32_t *row_indices,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 4U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 4U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 4U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -2243,8 +2243,8 @@ __hoisted_g_spmm_f16_f32_f32_f64_32x32x4_on_0(uint32_t *row_indices,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 4U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 4U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -2252,7 +2252,7 @@ __hoisted_g_spmm_f16_f32_f32_f64_32x32x4_on_0(uint32_t *row_indices,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 4U * 4U) +
+                                             (n_idx + __anf01 * 4U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -2275,36 +2275,36 @@ __hoisted_g_spmm_f16_f32_f32_f64_32x32x4_on_0(uint32_t *row_indices,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr198 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr198 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr197 = 0U;
     for (; i_kpr197 < hi_kpr198; i_kpr197++) {
         uint32_t j_kpr199 = i_kpr197;
         elems_tile0[j_kpr199 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr199 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr199 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr199 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr199 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr199 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 4U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 4U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 4U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -2394,14 +2394,14 @@ __hoisted_g_spmm_mapped_f16_f32_f16_f32_32x32x4_0(uint32_t *row_indices,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[8U];
                     memset(lchunk, 0U, 8U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 2U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -2444,14 +2444,14 @@ __hoisted_g_spmm_mapped_f16_f32_f16_f32_32x32x4_0(uint32_t *row_indices,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[8U];
                         memset(lchunk, 0U, 8U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 2U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -2473,35 +2473,35 @@ __hoisted_g_spmm_mapped_f16_f32_f16_f32_32x32x4_0(uint32_t *row_indices,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr215 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr215 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr214 = 0U;
     for (; i_kpr214 < hi_kpr215; i_kpr214++) {
         uint32_t j_kpr216 = i_kpr214;
         elems_tile0[j_kpr216 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr216 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr216 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr216 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr216 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr216 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[8U];
                 memset(lchunk, 0U, 8U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 2U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -2595,14 +2595,14 @@ __hoisted_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_0(uint32_t *row_indices,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[8U];
                     memset(lchunk, 0U, 8U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 2U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 8U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -2645,14 +2645,14 @@ __hoisted_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_0(uint32_t *row_indices,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[8U];
                         memset(lchunk, 0U, 8U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 2U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 8U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -2674,35 +2674,35 @@ __hoisted_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_0(uint32_t *row_indices,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr232 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr232 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr231 = 0U;
     for (; i_kpr231 < hi_kpr232; i_kpr231++) {
         uint32_t j_kpr233 = i_kpr231;
         elems_tile0[j_kpr233 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr233 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr233 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr233 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr233 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr233 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             half kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[8U];
                 memset(lchunk, 0U, 8U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 2U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 8U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 8U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -2794,15 +2794,15 @@ __hoisted_g_spmm_f32_32x4x1_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U) +
-                                     kv1 * 4U));
+                            gB +
+                                (cols * kr + (n_idx + __anf0 * 4U) + kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
                     uint32_t ix = 0U;
@@ -2838,14 +2838,14 @@ __hoisted_g_spmm_f32_32x4x1_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -2861,35 +2861,35 @@ __hoisted_g_spmm_f32_32x4x1_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr249 = __anf01 - threadIdx.x;
+    uint32_t hi_kpr249 = __anf0 - threadIdx.x;
     uint32_t i_kpr248 = 0U;
     for (; i_kpr248 < hi_kpr249; i_kpr248++) {
         uint32_t j_kpr250 = i_kpr248;
         elems_tile0[j_kpr250 + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr250 + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr250 + threadIdx.x];
         col_ind_tile0[j_kpr250 + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr250 + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr250 + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U) + kv1 * 4U));
+                        gB + (cols * kr + (n_idx + __anf01 * 4U) + kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
                 uint32_t ix = 0U;
@@ -2969,14 +2969,14 @@ __hoisted_g_spmm_f32_32x8x2_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 2U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 2U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -3013,14 +3013,14 @@ __hoisted_g_spmm_f32_32x8x2_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 2U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 2U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -3036,35 +3036,35 @@ __hoisted_g_spmm_f32_32x8x2_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr266 = (__anf01 + 1U - threadIdx.x) / 2U;
+    uint32_t hi_kpr266 = (__anf0 + 1U - threadIdx.x) / 2U;
     uint32_t i_kpr265 = 0U;
     for (; i_kpr265 < hi_kpr266; i_kpr265++) {
         uint32_t j_kpr267 = i_kpr265;
         elems_tile0[j_kpr267 * 2U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr267 * 2U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr267 * 2U + threadIdx.x];
         col_ind_tile0[j_kpr267 * 2U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr267 * 2U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr267 * 2U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 2U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 2U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -3145,14 +3145,14 @@ __hoisted_g_spmm_f32_32x16x4_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -3189,14 +3189,14 @@ __hoisted_g_spmm_f32_32x16x4_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -3212,35 +3212,35 @@ __hoisted_g_spmm_f32_32x16x4_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr283 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr283 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr282 = 0U;
     for (; i_kpr282 < hi_kpr283; i_kpr282++) {
         uint32_t j_kpr284 = i_kpr282;
         elems_tile0[j_kpr284 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr284 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr284 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr284 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr284 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr284 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -3321,14 +3321,14 @@ __hoisted_g_spmm_f32_32x32x8_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 8U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -3365,14 +3365,14 @@ __hoisted_g_spmm_f32_32x32x8_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 8U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -3388,35 +3388,35 @@ __hoisted_g_spmm_f32_32x32x8_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr300 = (__anf01 + 7U - threadIdx.x) / 8U;
+    uint32_t hi_kpr300 = (__anf0 + 7U - threadIdx.x) / 8U;
     uint32_t i_kpr299 = 0U;
     for (; i_kpr299 < hi_kpr300; i_kpr299++) {
         uint32_t j_kpr301 = i_kpr299;
         elems_tile0[j_kpr301 * 8U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr301 * 8U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr301 * 8U + threadIdx.x];
         col_ind_tile0[j_kpr301 * 8U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr301 * 8U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr301 * 8U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 8U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -3497,15 +3497,15 @@ __hoisted_g_spmm_f32_32x64x8_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 8U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 8U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 8U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -3543,8 +3543,8 @@ __hoisted_g_spmm_f32_32x64x8_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 8U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 8U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -3552,7 +3552,7 @@ __hoisted_g_spmm_f32_32x64x8_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 8U * 4U) +
+                                             (n_idx + __anf01 * 8U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -3569,36 +3569,36 @@ __hoisted_g_spmm_f32_32x64x8_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr317 = (__anf01 + 7U - threadIdx.x) / 8U;
+    uint32_t hi_kpr317 = (__anf0 + 7U - threadIdx.x) / 8U;
     uint32_t i_kpr316 = 0U;
     for (; i_kpr316 < hi_kpr317; i_kpr316++) {
         uint32_t j_kpr318 = i_kpr316;
         elems_tile0[j_kpr318 * 8U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr318 * 8U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr318 * 8U + threadIdx.x];
         col_ind_tile0[j_kpr318 * 8U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr318 * 8U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr318 * 8U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 8U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 8U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 8U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -3680,15 +3680,15 @@ __hoisted_g_spmm_f32_32x4x1_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U) +
-                                     kv1 * 4U));
+                            gB +
+                                (cols * kr + (n_idx + __anf0 * 4U) + kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
                     uint32_t ix = 0U;
@@ -3724,14 +3724,14 @@ __hoisted_g_spmm_f32_32x4x1_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -3747,35 +3747,35 @@ __hoisted_g_spmm_f32_32x4x1_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr334 = __anf01 - threadIdx.x;
+    uint32_t hi_kpr334 = __anf0 - threadIdx.x;
     uint32_t i_kpr333 = 0U;
     for (; i_kpr333 < hi_kpr334; i_kpr333++) {
         uint32_t j_kpr335 = i_kpr333;
         elems_tile0[j_kpr335 + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr335 + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr335 + threadIdx.x];
         col_ind_tile0[j_kpr335 + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr335 + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr335 + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U) + kv1 * 4U));
+                        gB + (cols * kr + (n_idx + __anf01 * 4U) + kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
                 uint32_t ix = 0U;
@@ -3855,14 +3855,14 @@ __hoisted_g_spmm_f32_32x8x2_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 2U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 2U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -3899,14 +3899,14 @@ __hoisted_g_spmm_f32_32x8x2_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 2U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 2U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -3922,35 +3922,35 @@ __hoisted_g_spmm_f32_32x8x2_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr351 = (__anf01 + 1U - threadIdx.x) / 2U;
+    uint32_t hi_kpr351 = (__anf0 + 1U - threadIdx.x) / 2U;
     uint32_t i_kpr350 = 0U;
     for (; i_kpr350 < hi_kpr351; i_kpr350++) {
         uint32_t j_kpr352 = i_kpr350;
         elems_tile0[j_kpr352 * 2U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr352 * 2U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr352 * 2U + threadIdx.x];
         col_ind_tile0[j_kpr352 * 2U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr352 * 2U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr352 * 2U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 2U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 2U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -4031,14 +4031,14 @@ __hoisted_g_spmm_f32_32x16x4_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 4U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -4075,14 +4075,14 @@ __hoisted_g_spmm_f32_32x16x4_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 4U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -4098,35 +4098,35 @@ __hoisted_g_spmm_f32_32x16x4_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr368 = (__anf01 + 3U - threadIdx.x) / 4U;
+    uint32_t hi_kpr368 = (__anf0 + 3U - threadIdx.x) / 4U;
     uint32_t i_kpr367 = 0U;
     for (; i_kpr367 < hi_kpr368; i_kpr367++) {
         uint32_t j_kpr369 = i_kpr367;
         elems_tile0[j_kpr369 * 4U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr369 * 4U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr369 * 4U + threadIdx.x];
         col_ind_tile0[j_kpr369 * 4U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr369 * 4U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr369 * 4U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 4U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 4U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -4207,14 +4207,14 @@ __hoisted_g_spmm_f32_32x32x8_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 8U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -4251,14 +4251,14 @@ __hoisted_g_spmm_f32_32x32x8_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 8U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -4274,35 +4274,35 @@ __hoisted_g_spmm_f32_32x32x8_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr385 = (__anf01 + 7U - threadIdx.x) / 8U;
+    uint32_t hi_kpr385 = (__anf0 + 7U - threadIdx.x) / 8U;
     uint32_t i_kpr384 = 0U;
     for (; i_kpr384 < hi_kpr385; i_kpr384++) {
         uint32_t j_kpr386 = i_kpr384;
         elems_tile0[j_kpr386 * 8U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr386 * 8U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr386 * 8U + threadIdx.x];
         col_ind_tile0[j_kpr386 * 8U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr386 * 8U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr386 * 8U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 8U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -4383,15 +4383,15 @@ __hoisted_g_spmm_f32_32x64x8_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 8U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 8U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 8U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -4429,8 +4429,8 @@ __hoisted_g_spmm_f32_32x64x8_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 8U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 8U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -4438,7 +4438,7 @@ __hoisted_g_spmm_f32_32x64x8_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 8U * 4U) +
+                                             (n_idx + __anf01 * 8U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -4455,36 +4455,36 @@ __hoisted_g_spmm_f32_32x64x8_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr402 = (__anf01 + 7U - threadIdx.x) / 8U;
+    uint32_t hi_kpr402 = (__anf0 + 7U - threadIdx.x) / 8U;
     uint32_t i_kpr401 = 0U;
     for (; i_kpr401 < hi_kpr402; i_kpr401++) {
         uint32_t j_kpr403 = i_kpr401;
         elems_tile0[j_kpr403 * 8U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr403 * 8U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr403 * 8U + threadIdx.x];
         col_ind_tile0[j_kpr403 * 8U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr403 * 8U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr403 * 8U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 8U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 8U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 8U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 8U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -4566,14 +4566,14 @@ __hoisted_g_spmm_f32_64x64x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -4610,14 +4610,14 @@ __hoisted_g_spmm_f32_64x64x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -4633,35 +4633,35 @@ __hoisted_g_spmm_f32_64x64x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr419 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr419 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr418 = 0U;
     for (; i_kpr418 < hi_kpr419; i_kpr418++) {
         uint32_t j_kpr420 = i_kpr418;
         elems_tile0[j_kpr420 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr420 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr420 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr420 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr420 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr420 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -4742,14 +4742,14 @@ __hoisted_g_spmm_f32_64x64x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -4786,14 +4786,14 @@ __hoisted_g_spmm_f32_64x64x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -4809,35 +4809,35 @@ __hoisted_g_spmm_f32_64x64x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr436 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr436 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr435 = 0U;
     for (; i_kpr435 < hi_kpr436; i_kpr435++) {
         uint32_t j_kpr437 = i_kpr435;
         elems_tile0[j_kpr437 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr437 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr437 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr437 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr437 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr437 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -4918,15 +4918,15 @@ __hoisted_g_spmm_f32_64x128x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -4964,8 +4964,8 @@ __hoisted_g_spmm_f32_64x128x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -4973,7 +4973,7 @@ __hoisted_g_spmm_f32_64x128x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -4990,36 +4990,36 @@ __hoisted_g_spmm_f32_64x128x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr453 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr453 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr452 = 0U;
     for (; i_kpr452 < hi_kpr453; i_kpr452++) {
         uint32_t j_kpr454 = i_kpr452;
         elems_tile0[j_kpr454 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr454 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr454 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr454 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr454 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr454 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -5101,15 +5101,15 @@ __hoisted_g_spmm_f32_64x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -5147,8 +5147,8 @@ __hoisted_g_spmm_f32_64x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -5156,7 +5156,7 @@ __hoisted_g_spmm_f32_64x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -5173,36 +5173,36 @@ __hoisted_g_spmm_f32_64x128x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr470 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr470 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr469 = 0U;
     for (; i_kpr469 < hi_kpr470; i_kpr469++) {
         uint32_t j_kpr471 = i_kpr469;
         elems_tile0[j_kpr471 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr471 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr471 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr471 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr471 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr471 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -5284,15 +5284,15 @@ __hoisted_g_spmm_f32_64x256x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -5330,8 +5330,8 @@ __hoisted_g_spmm_f32_64x256x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -5339,7 +5339,7 @@ __hoisted_g_spmm_f32_64x256x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -5356,36 +5356,36 @@ __hoisted_g_spmm_f32_64x256x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr487 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr487 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr486 = 0U;
     for (; i_kpr486 < hi_kpr487; i_kpr486++) {
         uint32_t j_kpr488 = i_kpr486;
         elems_tile0[j_kpr488 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr488 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr488 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr488 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr488 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr488 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -5467,15 +5467,15 @@ __hoisted_g_spmm_f32_64x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -5513,8 +5513,8 @@ __hoisted_g_spmm_f32_64x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -5522,7 +5522,7 @@ __hoisted_g_spmm_f32_64x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -5539,36 +5539,36 @@ __hoisted_g_spmm_f32_64x256x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr504 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr504 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr503 = 0U;
     for (; i_kpr503 < hi_kpr504; i_kpr503++) {
         uint32_t j_kpr505 = i_kpr503;
         elems_tile0[j_kpr505 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr505 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr505 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr505 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr505 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr505 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -5650,15 +5650,15 @@ __hoisted_g_spmm_f32_64x512x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 8U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -5696,8 +5696,8 @@ __hoisted_g_spmm_f32_64x512x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 8U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -5705,7 +5705,7 @@ __hoisted_g_spmm_f32_64x512x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -5722,36 +5722,36 @@ __hoisted_g_spmm_f32_64x512x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr521 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr521 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr520 = 0U;
     for (; i_kpr520 < hi_kpr521; i_kpr520++) {
         uint32_t j_kpr522 = i_kpr520;
         elems_tile0[j_kpr522 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr522 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr522 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr522 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr522 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr522 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 8U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -5833,15 +5833,15 @@ __hoisted_g_spmm_f32_64x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 8U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -5879,8 +5879,8 @@ __hoisted_g_spmm_f32_64x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 8U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -5888,7 +5888,7 @@ __hoisted_g_spmm_f32_64x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -5905,36 +5905,36 @@ __hoisted_g_spmm_f32_64x512x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr538 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr538 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr537 = 0U;
     for (; i_kpr537 < hi_kpr538; i_kpr537++) {
         uint32_t j_kpr539 = i_kpr537;
         elems_tile0[j_kpr539 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr539 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr539 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr539 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr539 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr539 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 8U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -6016,14 +6016,14 @@ __hoisted_g_spmm_f32_128x64x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -6060,14 +6060,14 @@ __hoisted_g_spmm_f32_128x64x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -6083,35 +6083,35 @@ __hoisted_g_spmm_f32_128x64x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr555 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr555 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr554 = 0U;
     for (; i_kpr554 < hi_kpr555; i_kpr554++) {
         uint32_t j_kpr556 = i_kpr554;
         elems_tile0[j_kpr556 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr556 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr556 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr556 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr556 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr556 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -6192,14 +6192,14 @@ __hoisted_g_spmm_f32_128x64x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -6236,14 +6236,14 @@ __hoisted_g_spmm_f32_128x64x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -6259,35 +6259,35 @@ __hoisted_g_spmm_f32_128x64x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr572 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr572 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr571 = 0U;
     for (; i_kpr571 < hi_kpr572; i_kpr571++) {
         uint32_t j_kpr573 = i_kpr571;
         elems_tile0[j_kpr573 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr573 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr573 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr573 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr573 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr573 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -6368,15 +6368,15 @@ __hoisted_g_spmm_f32_128x128x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -6414,8 +6414,8 @@ __hoisted_g_spmm_f32_128x128x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -6423,7 +6423,7 @@ __hoisted_g_spmm_f32_128x128x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -6440,36 +6440,36 @@ __hoisted_g_spmm_f32_128x128x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr589 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr589 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr588 = 0U;
     for (; i_kpr588 < hi_kpr589; i_kpr588++) {
         uint32_t j_kpr590 = i_kpr588;
         elems_tile0[j_kpr590 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr590 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr590 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr590 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr590 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr590 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -6551,15 +6551,15 @@ __hoisted_g_spmm_f32_128x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -6597,8 +6597,8 @@ __hoisted_g_spmm_f32_128x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -6606,7 +6606,7 @@ __hoisted_g_spmm_f32_128x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -6623,36 +6623,36 @@ __hoisted_g_spmm_f32_128x128x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr606 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr606 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr605 = 0U;
     for (; i_kpr605 < hi_kpr606; i_kpr605++) {
         uint32_t j_kpr607 = i_kpr605;
         elems_tile0[j_kpr607 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr607 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr607 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr607 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr607 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr607 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -6734,14 +6734,14 @@ __hoisted_g_spmm_f32_128x128x32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -6778,14 +6778,14 @@ __hoisted_g_spmm_f32_128x128x32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -6801,35 +6801,35 @@ __hoisted_g_spmm_f32_128x128x32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr623 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr623 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr622 = 0U;
     for (; i_kpr622 < hi_kpr623; i_kpr622++) {
         uint32_t j_kpr624 = i_kpr622;
         elems_tile0[j_kpr624 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr624 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr624 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr624 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr624 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr624 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -6910,14 +6910,14 @@ __hoisted_g_spmm_f32_128x128x32_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -6954,14 +6954,14 @@ __hoisted_g_spmm_f32_128x128x32_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -6977,35 +6977,35 @@ __hoisted_g_spmm_f32_128x128x32_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr640 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr640 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr639 = 0U;
     for (; i_kpr639 < hi_kpr640; i_kpr639++) {
         uint32_t j_kpr641 = i_kpr639;
         elems_tile0[j_kpr641 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr641 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr641 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr641 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr641 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr641 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -7086,15 +7086,15 @@ __hoisted_g_spmm_f32_128x256x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -7132,8 +7132,8 @@ __hoisted_g_spmm_f32_128x256x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -7141,7 +7141,7 @@ __hoisted_g_spmm_f32_128x256x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -7158,36 +7158,36 @@ __hoisted_g_spmm_f32_128x256x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr657 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr657 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr656 = 0U;
     for (; i_kpr656 < hi_kpr657; i_kpr656++) {
         uint32_t j_kpr658 = i_kpr656;
         elems_tile0[j_kpr658 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr658 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr658 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr658 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr658 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr658 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -7269,15 +7269,15 @@ __hoisted_g_spmm_f32_128x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -7315,8 +7315,8 @@ __hoisted_g_spmm_f32_128x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -7324,7 +7324,7 @@ __hoisted_g_spmm_f32_128x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -7341,36 +7341,36 @@ __hoisted_g_spmm_f32_128x256x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr674 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr674 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr673 = 0U;
     for (; i_kpr673 < hi_kpr674; i_kpr673++) {
         uint32_t j_kpr675 = i_kpr673;
         elems_tile0[j_kpr675 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr675 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr675 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr675 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr675 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr675 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -7452,15 +7452,15 @@ __hoisted_g_spmm_f32_128x256x32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -7498,8 +7498,8 @@ __hoisted_g_spmm_f32_128x256x32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -7507,7 +7507,7 @@ __hoisted_g_spmm_f32_128x256x32_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -7524,36 +7524,36 @@ __hoisted_g_spmm_f32_128x256x32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr691 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr691 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr690 = 0U;
     for (; i_kpr690 < hi_kpr691; i_kpr690++) {
         uint32_t j_kpr692 = i_kpr690;
         elems_tile0[j_kpr692 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr692 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr692 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr692 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr692 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr692 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -7635,15 +7635,15 @@ __hoisted_g_spmm_f32_128x256x32_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -7681,8 +7681,8 @@ __hoisted_g_spmm_f32_128x256x32_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -7690,7 +7690,7 @@ __hoisted_g_spmm_f32_128x256x32_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -7707,36 +7707,36 @@ __hoisted_g_spmm_f32_128x256x32_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr708 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr708 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr707 = 0U;
     for (; i_kpr707 < hi_kpr708; i_kpr707++) {
         uint32_t j_kpr709 = i_kpr707;
         elems_tile0[j_kpr709 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr709 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr709 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr709 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr709 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr709 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -7818,15 +7818,15 @@ __hoisted_g_spmm_f32_128x512x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 8U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -7864,8 +7864,8 @@ __hoisted_g_spmm_f32_128x512x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 8U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -7873,7 +7873,7 @@ __hoisted_g_spmm_f32_128x512x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -7890,36 +7890,36 @@ __hoisted_g_spmm_f32_128x512x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr725 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr725 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr724 = 0U;
     for (; i_kpr724 < hi_kpr725; i_kpr724++) {
         uint32_t j_kpr726 = i_kpr724;
         elems_tile0[j_kpr726 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr726 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr726 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr726 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr726 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr726 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 8U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -8001,15 +8001,15 @@ __hoisted_g_spmm_f32_128x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 8U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -8047,8 +8047,8 @@ __hoisted_g_spmm_f32_128x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 8U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -8056,7 +8056,7 @@ __hoisted_g_spmm_f32_128x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -8073,36 +8073,36 @@ __hoisted_g_spmm_f32_128x512x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr742 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr742 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr741 = 0U;
     for (; i_kpr741 < hi_kpr742; i_kpr741++) {
         uint32_t j_kpr743 = i_kpr741;
         elems_tile0[j_kpr743 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr743 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr743 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr743 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr743 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr743 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 8U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -8184,15 +8184,15 @@ __hoisted_g_spmm_f32_128x512x32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -8230,8 +8230,8 @@ __hoisted_g_spmm_f32_128x512x32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -8239,7 +8239,7 @@ __hoisted_g_spmm_f32_128x512x32_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -8256,36 +8256,36 @@ __hoisted_g_spmm_f32_128x512x32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr759 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr759 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr758 = 0U;
     for (; i_kpr758 < hi_kpr759; i_kpr758++) {
         uint32_t j_kpr760 = i_kpr758;
         elems_tile0[j_kpr760 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr760 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr760 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr760 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr760 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr760 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -8367,15 +8367,15 @@ __hoisted_g_spmm_f32_128x512x32_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -8413,8 +8413,8 @@ __hoisted_g_spmm_f32_128x512x32_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -8422,7 +8422,7 @@ __hoisted_g_spmm_f32_128x512x32_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -8439,36 +8439,36 @@ __hoisted_g_spmm_f32_128x512x32_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr776 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr776 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr775 = 0U;
     for (; i_kpr775 < hi_kpr776; i_kpr775++) {
         uint32_t j_kpr777 = i_kpr775;
         elems_tile0[j_kpr777 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr777 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr777 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr777 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr777 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr777 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -8550,14 +8550,14 @@ __hoisted_g_spmm_f32_256x64x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -8594,14 +8594,14 @@ __hoisted_g_spmm_f32_256x64x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -8617,35 +8617,35 @@ __hoisted_g_spmm_f32_256x64x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr793 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr793 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr792 = 0U;
     for (; i_kpr792 < hi_kpr793; i_kpr792++) {
         uint32_t j_kpr794 = i_kpr792;
         elems_tile0[j_kpr794 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr794 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr794 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr794 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr794 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr794 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -8726,14 +8726,14 @@ __hoisted_g_spmm_f32_256x64x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -8770,14 +8770,14 @@ __hoisted_g_spmm_f32_256x64x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -8793,35 +8793,35 @@ __hoisted_g_spmm_f32_256x64x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr810 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr810 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr809 = 0U;
     for (; i_kpr809 < hi_kpr810; i_kpr809++) {
         uint32_t j_kpr811 = i_kpr809;
         elems_tile0[j_kpr811 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr811 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr811 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr811 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr811 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr811 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -8902,15 +8902,15 @@ __hoisted_g_spmm_f32_256x128x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -8948,8 +8948,8 @@ __hoisted_g_spmm_f32_256x128x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -8957,7 +8957,7 @@ __hoisted_g_spmm_f32_256x128x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -8974,36 +8974,36 @@ __hoisted_g_spmm_f32_256x128x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr827 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr827 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr826 = 0U;
     for (; i_kpr826 < hi_kpr827; i_kpr826++) {
         uint32_t j_kpr828 = i_kpr826;
         elems_tile0[j_kpr828 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr828 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr828 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr828 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr828 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr828 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -9085,15 +9085,15 @@ __hoisted_g_spmm_f32_256x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -9131,8 +9131,8 @@ __hoisted_g_spmm_f32_256x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -9140,7 +9140,7 @@ __hoisted_g_spmm_f32_256x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -9157,36 +9157,36 @@ __hoisted_g_spmm_f32_256x128x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr844 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr844 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr843 = 0U;
     for (; i_kpr843 < hi_kpr844; i_kpr843++) {
         uint32_t j_kpr845 = i_kpr843;
         elems_tile0[j_kpr845 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr845 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr845 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr845 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr845 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr845 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -9268,14 +9268,14 @@ __hoisted_g_spmm_f32_256x128x32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -9312,14 +9312,14 @@ __hoisted_g_spmm_f32_256x128x32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -9335,35 +9335,35 @@ __hoisted_g_spmm_f32_256x128x32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr861 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr861 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr860 = 0U;
     for (; i_kpr860 < hi_kpr861; i_kpr860++) {
         uint32_t j_kpr862 = i_kpr860;
         elems_tile0[j_kpr862 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr862 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr862 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr862 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr862 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr862 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -9444,14 +9444,14 @@ __hoisted_g_spmm_f32_256x128x32_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -9488,14 +9488,14 @@ __hoisted_g_spmm_f32_256x128x32_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -9511,35 +9511,35 @@ __hoisted_g_spmm_f32_256x128x32_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr878 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr878 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr877 = 0U;
     for (; i_kpr877 < hi_kpr878; i_kpr877++) {
         uint32_t j_kpr879 = i_kpr877;
         elems_tile0[j_kpr879 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr879 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr879 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr879 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr879 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr879 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -9620,15 +9620,15 @@ __hoisted_g_spmm_f32_256x256x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -9666,8 +9666,8 @@ __hoisted_g_spmm_f32_256x256x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -9675,7 +9675,7 @@ __hoisted_g_spmm_f32_256x256x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -9692,36 +9692,36 @@ __hoisted_g_spmm_f32_256x256x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr895 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr895 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr894 = 0U;
     for (; i_kpr894 < hi_kpr895; i_kpr894++) {
         uint32_t j_kpr896 = i_kpr894;
         elems_tile0[j_kpr896 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr896 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr896 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr896 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr896 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr896 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -9803,15 +9803,15 @@ __hoisted_g_spmm_f32_256x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -9849,8 +9849,8 @@ __hoisted_g_spmm_f32_256x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -9858,7 +9858,7 @@ __hoisted_g_spmm_f32_256x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -9875,36 +9875,36 @@ __hoisted_g_spmm_f32_256x256x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr912 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr912 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr911 = 0U;
     for (; i_kpr911 < hi_kpr912; i_kpr911++) {
         uint32_t j_kpr913 = i_kpr911;
         elems_tile0[j_kpr913 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr913 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr913 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr913 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr913 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr913 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -9986,15 +9986,15 @@ __hoisted_g_spmm_f32_256x256x32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -10032,8 +10032,8 @@ __hoisted_g_spmm_f32_256x256x32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -10041,7 +10041,7 @@ __hoisted_g_spmm_f32_256x256x32_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -10058,36 +10058,36 @@ __hoisted_g_spmm_f32_256x256x32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr929 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr929 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr928 = 0U;
     for (; i_kpr928 < hi_kpr929; i_kpr928++) {
         uint32_t j_kpr930 = i_kpr928;
         elems_tile0[j_kpr930 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr930 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr930 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr930 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr930 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr930 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -10169,15 +10169,15 @@ __hoisted_g_spmm_f32_256x256x32_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -10215,8 +10215,8 @@ __hoisted_g_spmm_f32_256x256x32_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -10224,7 +10224,7 @@ __hoisted_g_spmm_f32_256x256x32_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -10241,36 +10241,36 @@ __hoisted_g_spmm_f32_256x256x32_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr946 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr946 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr945 = 0U;
     for (; i_kpr945 < hi_kpr946; i_kpr945++) {
         uint32_t j_kpr947 = i_kpr945;
         elems_tile0[j_kpr947 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr947 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr947 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr947 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr947 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr947 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -10352,14 +10352,14 @@ __hoisted_g_spmm_f32_256x256x64_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 64U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -10396,14 +10396,14 @@ __hoisted_g_spmm_f32_256x256x64_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 64U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -10419,35 +10419,35 @@ __hoisted_g_spmm_f32_256x256x64_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr963 = (__anf01 + 63U - threadIdx.x) / 64U;
+    uint32_t hi_kpr963 = (__anf0 + 63U - threadIdx.x) / 64U;
     uint32_t i_kpr962 = 0U;
     for (; i_kpr962 < hi_kpr963; i_kpr962++) {
         uint32_t j_kpr964 = i_kpr962;
         elems_tile0[j_kpr964 * 64U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr964 * 64U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr964 * 64U + threadIdx.x];
         col_ind_tile0[j_kpr964 * 64U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr964 * 64U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr964 * 64U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 64U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -10528,14 +10528,14 @@ __hoisted_g_spmm_f32_256x256x64_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 64U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -10572,14 +10572,14 @@ __hoisted_g_spmm_f32_256x256x64_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 64U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -10595,35 +10595,35 @@ __hoisted_g_spmm_f32_256x256x64_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr980 = (__anf01 + 63U - threadIdx.x) / 64U;
+    uint32_t hi_kpr980 = (__anf0 + 63U - threadIdx.x) / 64U;
     uint32_t i_kpr979 = 0U;
     for (; i_kpr979 < hi_kpr980; i_kpr979++) {
         uint32_t j_kpr981 = i_kpr979;
         elems_tile0[j_kpr981 * 64U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr981 * 64U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr981 * 64U + threadIdx.x];
         col_ind_tile0[j_kpr981 * 64U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr981 * 64U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr981 * 64U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 64U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -10704,15 +10704,15 @@ __hoisted_g_spmm_f32_256x512x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 8U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -10750,8 +10750,8 @@ __hoisted_g_spmm_f32_256x512x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 8U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -10759,7 +10759,7 @@ __hoisted_g_spmm_f32_256x512x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -10776,36 +10776,36 @@ __hoisted_g_spmm_f32_256x512x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr997 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr997 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr996 = 0U;
     for (; i_kpr996 < hi_kpr997; i_kpr996++) {
         uint32_t j_kpr998 = i_kpr996;
         elems_tile0[j_kpr998 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr998 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr998 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr998 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr998 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr998 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 8U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -10887,15 +10887,15 @@ __hoisted_g_spmm_f32_256x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 8U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -10933,8 +10933,8 @@ __hoisted_g_spmm_f32_256x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 8U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -10942,7 +10942,7 @@ __hoisted_g_spmm_f32_256x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -10959,36 +10959,36 @@ __hoisted_g_spmm_f32_256x512x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1014 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr1014 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr1013 = 0U;
     for (; i_kpr1013 < hi_kpr1014; i_kpr1013++) {
         uint32_t j_kpr1015 = i_kpr1013;
         elems_tile0[j_kpr1015 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1015 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1015 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr1015 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1015 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1015 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 8U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -11070,15 +11070,15 @@ __hoisted_g_spmm_f32_256x512x32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -11116,8 +11116,8 @@ __hoisted_g_spmm_f32_256x512x32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -11125,7 +11125,7 @@ __hoisted_g_spmm_f32_256x512x32_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -11142,36 +11142,36 @@ __hoisted_g_spmm_f32_256x512x32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1031 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr1031 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr1030 = 0U;
     for (; i_kpr1030 < hi_kpr1031; i_kpr1030++) {
         uint32_t j_kpr1032 = i_kpr1030;
         elems_tile0[j_kpr1032 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1032 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1032 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr1032 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1032 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1032 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -11253,15 +11253,15 @@ __hoisted_g_spmm_f32_256x512x32_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -11299,8 +11299,8 @@ __hoisted_g_spmm_f32_256x512x32_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -11308,7 +11308,7 @@ __hoisted_g_spmm_f32_256x512x32_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -11325,36 +11325,36 @@ __hoisted_g_spmm_f32_256x512x32_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1048 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr1048 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr1047 = 0U;
     for (; i_kpr1047 < hi_kpr1048; i_kpr1047++) {
         uint32_t j_kpr1049 = i_kpr1047;
         elems_tile0[j_kpr1049 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1049 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1049 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr1049 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1049 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1049 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -11436,15 +11436,15 @@ __hoisted_g_spmm_f32_256x512x64_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 64U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 64U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 64U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -11482,8 +11482,8 @@ __hoisted_g_spmm_f32_256x512x64_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 64U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 64U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -11491,7 +11491,7 @@ __hoisted_g_spmm_f32_256x512x64_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 64U * 4U) +
+                                             (n_idx + __anf01 * 64U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -11508,36 +11508,36 @@ __hoisted_g_spmm_f32_256x512x64_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1065 = (__anf01 + 63U - threadIdx.x) / 64U;
+    uint32_t hi_kpr1065 = (__anf0 + 63U - threadIdx.x) / 64U;
     uint32_t i_kpr1064 = 0U;
     for (; i_kpr1064 < hi_kpr1065; i_kpr1064++) {
         uint32_t j_kpr1066 = i_kpr1064;
         elems_tile0[j_kpr1066 * 64U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1066 * 64U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1066 * 64U + threadIdx.x];
         col_ind_tile0[j_kpr1066 * 64U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1066 * 64U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1066 * 64U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 64U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 64U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 64U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -11619,15 +11619,15 @@ __hoisted_g_spmm_f32_256x512x64_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 64U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 64U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 64U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -11665,8 +11665,8 @@ __hoisted_g_spmm_f32_256x512x64_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 64U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 64U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -11674,7 +11674,7 @@ __hoisted_g_spmm_f32_256x512x64_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 64U * 4U) +
+                                             (n_idx + __anf01 * 64U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -11691,36 +11691,36 @@ __hoisted_g_spmm_f32_256x512x64_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1082 = (__anf01 + 63U - threadIdx.x) / 64U;
+    uint32_t hi_kpr1082 = (__anf0 + 63U - threadIdx.x) / 64U;
     uint32_t i_kpr1081 = 0U;
     for (; i_kpr1081 < hi_kpr1082; i_kpr1081++) {
         uint32_t j_kpr1083 = i_kpr1081;
         elems_tile0[j_kpr1083 * 64U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1083 * 64U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1083 * 64U + threadIdx.x];
         col_ind_tile0[j_kpr1083 * 64U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1083 * 64U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1083 * 64U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 64U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 64U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 64U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -11802,14 +11802,14 @@ __hoisted_g_spmm_f32_512x64x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -11846,14 +11846,14 @@ __hoisted_g_spmm_f32_512x64x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -11869,35 +11869,35 @@ __hoisted_g_spmm_f32_512x64x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1099 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr1099 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr1098 = 0U;
     for (; i_kpr1098 < hi_kpr1099; i_kpr1098++) {
         uint32_t j_kpr1100 = i_kpr1098;
         elems_tile0[j_kpr1100 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1100 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1100 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr1100 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1100 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1100 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -11978,14 +11978,14 @@ __hoisted_g_spmm_f32_512x64x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -12022,14 +12022,14 @@ __hoisted_g_spmm_f32_512x64x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -12045,35 +12045,35 @@ __hoisted_g_spmm_f32_512x64x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1116 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr1116 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr1115 = 0U;
     for (; i_kpr1115 < hi_kpr1116; i_kpr1115++) {
         uint32_t j_kpr1117 = i_kpr1115;
         elems_tile0[j_kpr1117 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1117 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1117 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr1117 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1117 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1117 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -12154,15 +12154,15 @@ __hoisted_g_spmm_f32_512x128x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -12200,8 +12200,8 @@ __hoisted_g_spmm_f32_512x128x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -12209,7 +12209,7 @@ __hoisted_g_spmm_f32_512x128x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -12226,36 +12226,36 @@ __hoisted_g_spmm_f32_512x128x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1133 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr1133 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr1132 = 0U;
     for (; i_kpr1132 < hi_kpr1133; i_kpr1132++) {
         uint32_t j_kpr1134 = i_kpr1132;
         elems_tile0[j_kpr1134 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1134 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1134 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr1134 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1134 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1134 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -12337,15 +12337,15 @@ __hoisted_g_spmm_f32_512x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -12383,8 +12383,8 @@ __hoisted_g_spmm_f32_512x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -12392,7 +12392,7 @@ __hoisted_g_spmm_f32_512x128x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -12409,36 +12409,36 @@ __hoisted_g_spmm_f32_512x128x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1150 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr1150 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr1149 = 0U;
     for (; i_kpr1149 < hi_kpr1150; i_kpr1149++) {
         uint32_t j_kpr1151 = i_kpr1149;
         elems_tile0[j_kpr1151 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1151 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1151 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr1151 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1151 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1151 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -12520,14 +12520,14 @@ __hoisted_g_spmm_f32_512x128x32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -12564,14 +12564,14 @@ __hoisted_g_spmm_f32_512x128x32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -12587,35 +12587,35 @@ __hoisted_g_spmm_f32_512x128x32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1167 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr1167 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr1166 = 0U;
     for (; i_kpr1166 < hi_kpr1167; i_kpr1166++) {
         uint32_t j_kpr1168 = i_kpr1166;
         elems_tile0[j_kpr1168 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1168 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1168 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr1168 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1168 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1168 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -12696,14 +12696,14 @@ __hoisted_g_spmm_f32_512x128x32_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -12740,14 +12740,14 @@ __hoisted_g_spmm_f32_512x128x32_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -12763,35 +12763,35 @@ __hoisted_g_spmm_f32_512x128x32_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1184 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr1184 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr1183 = 0U;
     for (; i_kpr1183 < hi_kpr1184; i_kpr1183++) {
         uint32_t j_kpr1185 = i_kpr1183;
         elems_tile0[j_kpr1185 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1185 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1185 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr1185 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1185 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1185 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -12872,15 +12872,15 @@ __hoisted_g_spmm_f32_512x256x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -12918,8 +12918,8 @@ __hoisted_g_spmm_f32_512x256x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -12927,7 +12927,7 @@ __hoisted_g_spmm_f32_512x256x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -12944,36 +12944,36 @@ __hoisted_g_spmm_f32_512x256x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1201 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr1201 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr1200 = 0U;
     for (; i_kpr1200 < hi_kpr1201; i_kpr1200++) {
         uint32_t j_kpr1202 = i_kpr1200;
         elems_tile0[j_kpr1202 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1202 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1202 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr1202 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1202 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1202 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -13055,15 +13055,15 @@ __hoisted_g_spmm_f32_512x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -13101,8 +13101,8 @@ __hoisted_g_spmm_f32_512x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -13110,7 +13110,7 @@ __hoisted_g_spmm_f32_512x256x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -13127,36 +13127,36 @@ __hoisted_g_spmm_f32_512x256x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1218 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr1218 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr1217 = 0U;
     for (; i_kpr1217 < hi_kpr1218; i_kpr1217++) {
         uint32_t j_kpr1219 = i_kpr1217;
         elems_tile0[j_kpr1219 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1219 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1219 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr1219 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1219 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1219 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -13238,15 +13238,15 @@ __hoisted_g_spmm_f32_512x256x32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -13284,8 +13284,8 @@ __hoisted_g_spmm_f32_512x256x32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -13293,7 +13293,7 @@ __hoisted_g_spmm_f32_512x256x32_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -13310,36 +13310,36 @@ __hoisted_g_spmm_f32_512x256x32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1235 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr1235 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr1234 = 0U;
     for (; i_kpr1234 < hi_kpr1235; i_kpr1234++) {
         uint32_t j_kpr1236 = i_kpr1234;
         elems_tile0[j_kpr1236 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1236 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1236 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr1236 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1236 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1236 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -13421,15 +13421,15 @@ __hoisted_g_spmm_f32_512x256x32_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -13467,8 +13467,8 @@ __hoisted_g_spmm_f32_512x256x32_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -13476,7 +13476,7 @@ __hoisted_g_spmm_f32_512x256x32_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -13493,36 +13493,36 @@ __hoisted_g_spmm_f32_512x256x32_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1252 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr1252 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr1251 = 0U;
     for (; i_kpr1251 < hi_kpr1252; i_kpr1251++) {
         uint32_t j_kpr1253 = i_kpr1251;
         elems_tile0[j_kpr1253 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1253 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1253 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr1253 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1253 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1253 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -13604,14 +13604,14 @@ __hoisted_g_spmm_f32_512x256x64_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 64U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -13648,14 +13648,14 @@ __hoisted_g_spmm_f32_512x256x64_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 64U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -13671,35 +13671,35 @@ __hoisted_g_spmm_f32_512x256x64_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1269 = (__anf01 + 63U - threadIdx.x) / 64U;
+    uint32_t hi_kpr1269 = (__anf0 + 63U - threadIdx.x) / 64U;
     uint32_t i_kpr1268 = 0U;
     for (; i_kpr1268 < hi_kpr1269; i_kpr1268++) {
         uint32_t j_kpr1270 = i_kpr1268;
         elems_tile0[j_kpr1270 * 64U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1270 * 64U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1270 * 64U + threadIdx.x];
         col_ind_tile0[j_kpr1270 * 64U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1270 * 64U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1270 * 64U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 64U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -13780,14 +13780,14 @@ __hoisted_g_spmm_f32_512x256x64_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 64U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -13824,14 +13824,14 @@ __hoisted_g_spmm_f32_512x256x64_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf03 * 64U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -13847,35 +13847,35 @@ __hoisted_g_spmm_f32_512x256x64_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1286 = (__anf01 + 63U - threadIdx.x) / 64U;
+    uint32_t hi_kpr1286 = (__anf0 + 63U - threadIdx.x) / 64U;
     uint32_t i_kpr1285 = 0U;
     for (; i_kpr1285 < hi_kpr1286; i_kpr1285++) {
         uint32_t j_kpr1287 = i_kpr1285;
         elems_tile0[j_kpr1287 * 64U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1287 * 64U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1287 * 64U + threadIdx.x];
         col_ind_tile0[j_kpr1287 * 64U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1287 * 64U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1287 * 64U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 64U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -13956,15 +13956,15 @@ __hoisted_g_spmm_f32_512x512x16_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 8U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -14002,8 +14002,8 @@ __hoisted_g_spmm_f32_512x512x16_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 8U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -14011,7 +14011,7 @@ __hoisted_g_spmm_f32_512x512x16_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -14028,36 +14028,36 @@ __hoisted_g_spmm_f32_512x512x16_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1303 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr1303 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr1302 = 0U;
     for (; i_kpr1302 < hi_kpr1303; i_kpr1302++) {
         uint32_t j_kpr1304 = i_kpr1302;
         elems_tile0[j_kpr1304 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1304 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1304 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr1304 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1304 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1304 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 8U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -14139,15 +14139,15 @@ __hoisted_g_spmm_f32_512x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 8U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 16U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 16U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 16U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -14185,8 +14185,8 @@ __hoisted_g_spmm_f32_512x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 8U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 16U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 16U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -14194,7 +14194,7 @@ __hoisted_g_spmm_f32_512x512x16_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 16U * 4U) +
+                                             (n_idx + __anf01 * 16U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -14211,36 +14211,36 @@ __hoisted_g_spmm_f32_512x512x16_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1320 = (__anf01 + 15U - threadIdx.x) / 16U;
+    uint32_t hi_kpr1320 = (__anf0 + 15U - threadIdx.x) / 16U;
     uint32_t i_kpr1319 = 0U;
     for (; i_kpr1319 < hi_kpr1320; i_kpr1319++) {
         uint32_t j_kpr1321 = i_kpr1319;
         elems_tile0[j_kpr1321 * 16U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1321 * 16U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1321 * 16U + threadIdx.x];
         col_ind_tile0[j_kpr1321 * 16U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1321 * 16U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1321 * 16U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 8U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 16U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 16U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 16U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 16U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -14322,15 +14322,15 @@ __hoisted_g_spmm_f32_512x512x32_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -14368,8 +14368,8 @@ __hoisted_g_spmm_f32_512x512x32_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -14377,7 +14377,7 @@ __hoisted_g_spmm_f32_512x512x32_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -14394,36 +14394,36 @@ __hoisted_g_spmm_f32_512x512x32_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1337 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr1337 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr1336 = 0U;
     for (; i_kpr1336 < hi_kpr1337; i_kpr1336++) {
         uint32_t j_kpr1338 = i_kpr1336;
         elems_tile0[j_kpr1338 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1338 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1338 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr1338 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1338 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1338 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -14505,15 +14505,15 @@ __hoisted_g_spmm_f32_512x512x32_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 4U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 32U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 32U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 32U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -14551,8 +14551,8 @@ __hoisted_g_spmm_f32_512x512x32_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 4U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 32U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 32U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -14560,7 +14560,7 @@ __hoisted_g_spmm_f32_512x512x32_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 32U * 4U) +
+                                             (n_idx + __anf01 * 32U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -14577,36 +14577,36 @@ __hoisted_g_spmm_f32_512x512x32_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1354 = (__anf01 + 31U - threadIdx.x) / 32U;
+    uint32_t hi_kpr1354 = (__anf0 + 31U - threadIdx.x) / 32U;
     uint32_t i_kpr1353 = 0U;
     for (; i_kpr1353 < hi_kpr1354; i_kpr1353++) {
         uint32_t j_kpr1355 = i_kpr1353;
         elems_tile0[j_kpr1355 * 32U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1355 * 32U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1355 * 32U + threadIdx.x];
         col_ind_tile0[j_kpr1355 * 32U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1355 * 32U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1355 * 32U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 4U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 32U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 32U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 32U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 32U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -14688,15 +14688,15 @@ __hoisted_g_spmm_f32_512x512x64_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 64U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 64U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 64U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -14734,8 +14734,8 @@ __hoisted_g_spmm_f32_512x512x64_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 64U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 64U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -14743,7 +14743,7 @@ __hoisted_g_spmm_f32_512x512x64_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 64U * 4U) +
+                                             (n_idx + __anf01 * 64U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -14760,36 +14760,36 @@ __hoisted_g_spmm_f32_512x512x64_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1371 = (__anf01 + 63U - threadIdx.x) / 64U;
+    uint32_t hi_kpr1371 = (__anf0 + 63U - threadIdx.x) / 64U;
     uint32_t i_kpr1370 = 0U;
     for (; i_kpr1370 < hi_kpr1371; i_kpr1370++) {
         uint32_t j_kpr1372 = i_kpr1370;
         elems_tile0[j_kpr1372 * 64U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1372 * 64U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1372 * 64U + threadIdx.x];
         col_ind_tile0[j_kpr1372 * 64U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1372 * 64U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1372 * 64U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 64U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 64U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 64U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -14871,15 +14871,15 @@ __hoisted_g_spmm_f32_512x512x64_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 2U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
-                    if (n_idx + __anf01 * 64U * 4U < cols) {
+                    uint32_t __anf0 = k1;
+                    if (n_idx + __anf0 * 64U * 4U < cols) {
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
                         while (k2 < 1U) {
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
-                                gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
+                                gB + (cols * kr + (n_idx + __anf0 * 64U * 4U) +
                                          kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -14917,8 +14917,8 @@ __hoisted_g_spmm_f32_512x512x64_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 2U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
-                        if (n_idx + __anf03 * 64U * 4U < cols) {
+                        uint32_t __anf01 = k1;
+                        if (n_idx + __anf01 * 64U * 4U < cols) {
                             float lchunk[4U];
                             memset(lchunk, 0U, 4U * sizeof(float));
                             uint32_t k2 = 0U;
@@ -14926,7 +14926,7 @@ __hoisted_g_spmm_f32_512x512x64_on_0(uint32_t *row_indices, uint32_t rows,
                                 uint32_t kv1 = k2;
                                 vec_memcpy(lchunk + kv1 * 4U,
                                     gB + (cols * kr +
-                                             (n_idx + __anf03 * 64U * 4U) +
+                                             (n_idx + __anf01 * 64U * 4U) +
                                              kv1 * 4U));
                                 k2 = kv1 + 1U;
                             }
@@ -14943,36 +14943,36 @@ __hoisted_g_spmm_f32_512x512x64_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1388 = (__anf01 + 63U - threadIdx.x) / 64U;
+    uint32_t hi_kpr1388 = (__anf0 + 63U - threadIdx.x) / 64U;
     uint32_t i_kpr1387 = 0U;
     for (; i_kpr1387 < hi_kpr1388; i_kpr1387++) {
         uint32_t j_kpr1389 = i_kpr1387;
         elems_tile0[j_kpr1389 * 64U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1389 * 64U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1389 * 64U + threadIdx.x];
         col_ind_tile0[j_kpr1389 * 64U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1389 * 64U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1389 * 64U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 2U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
-                if (n_idx + __anf02 * 64U * 4U < cols) {
+                uint32_t __anf01 = k1;
+                if (n_idx + __anf01 * 64U * 4U < cols) {
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf02 * 64U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf01 * 64U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -15054,14 +15054,14 @@ __hoisted_g_spmm_f32_512x512x128_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 128U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 128U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -15099,7 +15099,7 @@ __hoisted_g_spmm_f32_512x512x128_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
@@ -15107,7 +15107,7 @@ __hoisted_g_spmm_f32_512x512x128_0(uint32_t *row_indices, uint32_t rows,
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
                                 gB +
-                                    (cols * kr + (n_idx + __anf03 * 128U * 4U) +
+                                    (cols * kr + (n_idx + __anf01 * 128U * 4U) +
                                         kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -15123,35 +15123,35 @@ __hoisted_g_spmm_f32_512x512x128_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1405 = (__anf01 + 127U - threadIdx.x) / 128U;
+    uint32_t hi_kpr1405 = (__anf0 + 127U - threadIdx.x) / 128U;
     uint32_t i_kpr1404 = 0U;
     for (; i_kpr1404 < hi_kpr1405; i_kpr1404++) {
         uint32_t j_kpr1406 = i_kpr1404;
         elems_tile0[j_kpr1406 * 128U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1406 * 128U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1406 * 128U + threadIdx.x];
         col_ind_tile0[j_kpr1406 * 128U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1406 * 128U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1406 * 128U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 128U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 128U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }
@@ -15232,14 +15232,14 @@ __hoisted_g_spmm_f32_512x512x128_on_0(uint32_t *row_indices, uint32_t rows,
                 uint32_t k1 = 0U;
                 for (; k1 < 1U; k1++) {
                     uint32_t __anf1 = k1;
-                    uint32_t __anf01 = k1;
+                    uint32_t __anf0 = k1;
                     float lchunk[4U];
                     memset(lchunk, 0U, 4U * sizeof(float));
                     uint32_t k2 = 0U;
                     while (k2 < 1U) {
                         uint32_t kv1 = k2;
                         vec_memcpy(lchunk + kv1 * 4U,
-                            gB + (cols * kr + (n_idx + __anf01 * 128U * 4U) +
+                            gB + (cols * kr + (n_idx + __anf0 * 128U * 4U) +
                                      kv1 * 4U));
                         k2 = kv1 + 1U;
                     }
@@ -15277,7 +15277,7 @@ __hoisted_g_spmm_f32_512x512x128_on_0(uint32_t *row_indices, uint32_t rows,
                     uint32_t k1 = 0U;
                     for (; k1 < 1U; k1++) {
                         uint32_t __anf1 = k1;
-                        uint32_t __anf03 = k1;
+                        uint32_t __anf01 = k1;
                         float lchunk[4U];
                         memset(lchunk, 0U, 4U * sizeof(float));
                         uint32_t k2 = 0U;
@@ -15285,7 +15285,7 @@ __hoisted_g_spmm_f32_512x512x128_on_0(uint32_t *row_indices, uint32_t rows,
                             uint32_t kv1 = k2;
                             vec_memcpy(lchunk + kv1 * 4U,
                                 gB +
-                                    (cols * kr + (n_idx + __anf03 * 128U * 4U) +
+                                    (cols * kr + (n_idx + __anf01 * 128U * 4U) +
                                         kv1 * 4U));
                             k2 = kv1 + 1U;
                         }
@@ -15301,35 +15301,35 @@ __hoisted_g_spmm_f32_512x512x128_on_0(uint32_t *row_indices, uint32_t rows,
         idx = 0U;
         nnz = re - ri;
     }
-    uint32_t __anf01 = nnz;
+    uint32_t __anf0 = nnz;
     __syncthreads();
-    uint32_t hi_kpr1422 = (__anf01 + 127U - threadIdx.x) / 128U;
+    uint32_t hi_kpr1422 = (__anf0 + 127U - threadIdx.x) / 128U;
     uint32_t i_kpr1421 = 0U;
     for (; i_kpr1421 < hi_kpr1422; i_kpr1421++) {
         uint32_t j_kpr1423 = i_kpr1421;
         elems_tile0[j_kpr1423 * 128U + threadIdx.x] =
-            gA.elems[re - __anf01 + j_kpr1423 * 128U + threadIdx.x];
+            gA.elems[re - __anf0 + j_kpr1423 * 128U + threadIdx.x];
         col_ind_tile0[j_kpr1423 * 128U + threadIdx.x] =
-            gA.col_ind[re - __anf01 + j_kpr1423 * 128U + threadIdx.x];
+            gA.col_ind[re - __anf0 + j_kpr1423 * 128U + threadIdx.x];
     }
     __syncthreads();
     if (n_idx < cols) {
         uint32_t k = 0U;
-        for (; k < __anf01; k++) {
+        for (; k < __anf0; k++) {
             uint32_t kv = k;
             uint32_t kr = col_ind_tile0[kv];
             float kx = elems_tile0[kv];
             uint32_t k1 = 0U;
             for (; k1 < 1U; k1++) {
                 uint32_t __anf1 = k1;
-                uint32_t __anf02 = k1;
+                uint32_t __anf01 = k1;
                 float lchunk[4U];
                 memset(lchunk, 0U, 4U * sizeof(float));
                 uint32_t k2 = 0U;
                 while (k2 < 1U) {
                     uint32_t kv1 = k2;
                     vec_memcpy(lchunk + kv1 * 4U,
-                        gB + (cols * kr + (n_idx + __anf02 * 128U * 4U) +
+                        gB + (cols * kr + (n_idx + __anf01 * 128U * 4U) +
                                  kv1 * 4U));
                     k2 = kv1 + 1U;
                 }

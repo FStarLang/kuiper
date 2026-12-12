@@ -97,20 +97,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -209,19 +209,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 32U + __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -322,20 +322,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -434,19 +434,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 64U + __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -547,20 +547,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -659,19 +659,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 32U + __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -772,20 +772,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -884,19 +884,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 64U + __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -997,20 +997,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -1109,19 +1109,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 32U + __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -1222,20 +1222,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -1334,19 +1334,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 64U + __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -1447,20 +1447,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -1559,19 +1559,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 32U + __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -1672,20 +1672,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 4U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -1786,20 +1786,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -1898,19 +1898,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 64U + __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -2011,20 +2011,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 4U * 32U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -2125,20 +2125,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -2237,19 +2237,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 32U + __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -2350,20 +2350,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 4U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -2464,20 +2464,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -2576,19 +2576,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 64U + __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -2689,20 +2689,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 4U * 32U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -2803,20 +2803,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -2915,19 +2915,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 32U + __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -3028,20 +3028,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 4U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -3142,20 +3142,20 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -3254,19 +3254,19 @@ __hoisted_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
-            uint32_t globalRow = mrow1 * 64U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
+            uint32_t globalRow =
+                mrow1 * 64U + threadIdx.x / 32U * 64U + __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -3365,19 +3365,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -3478,20 +3478,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -3590,19 +3590,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -3703,20 +3703,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 128U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -3815,19 +3815,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 128U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -3928,20 +3928,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -4040,19 +4040,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -4153,20 +4153,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -4265,19 +4265,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -4378,20 +4378,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 128U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -4490,19 +4490,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 128U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -4603,20 +4603,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -4715,19 +4715,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -4828,20 +4828,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -4940,19 +4940,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -5053,20 +5053,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 128U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 64U + threadIdx.x / 32U % 2U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -5165,19 +5165,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 128U +
-                                 __anf01 / 4U * 16U + row;
-            uint32_t globalCol = mcol1 * 64U + __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 4U * 16U + row;
+            uint32_t globalCol = mcol1 * 64U + __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -5278,20 +5278,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -5390,19 +5390,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -5503,20 +5503,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 4U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -5617,20 +5617,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -5729,19 +5729,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -5842,20 +5842,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 4U * 128U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -5956,20 +5956,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 128U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -6068,19 +6068,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 128U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -6181,20 +6181,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 4U * 32U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -6295,20 +6295,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -6407,19 +6407,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -6520,20 +6520,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 4U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -6634,20 +6634,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -6746,19 +6746,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -6859,20 +6859,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 4U * 128U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -6973,20 +6973,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 128U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -7085,19 +7085,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 128U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -7198,20 +7198,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 4U * 32U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -7312,20 +7312,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 32U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -7424,19 +7424,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 32U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -7537,20 +7537,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 4U * 64U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -7651,20 +7651,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 64U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -7763,19 +7763,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 64U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -7876,20 +7876,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x2_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 4U * 128U +
-                                 __anf01 / 2U * 16U + row;
+                                 __anf0 / 2U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 4U * 32U +
-                                 __anf01 % 2U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 2U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -7990,20 +7990,20 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x4_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U / 2U * 128U +
-                                 __anf01 / 4U * 16U + row;
+                                 __anf0 / 4U * 16U + row;
             uint32_t globalCol = mcol1 * 128U + threadIdx.x / 32U % 2U * 64U +
-                                 __anf01 % 4U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 % 4U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }
@@ -8102,19 +8102,19 @@ __hoisted_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x8_0(uint32_t cols,
         wmma::store_matrix_sync(sTile + 16U * (threadIdx.x / 32U * 16U),
             accFrags[idx], 16U, wmma::mem_row_major);
         __syncwarp();
-        uint32_t __anf01 = idx;
+        uint32_t __anf0 = idx;
         uint32_t flat = threadIdx.x % 32U;
         for (; flat < 256U; flat += 32U) {
-            uint32_t __anf02 = flat;
-            uint32_t row = __anf02 / 16U;
-            uint32_t col = __anf02 % 16U;
+            uint32_t __anf01 = flat;
+            uint32_t row = __anf01 / 16U;
+            uint32_t col = __anf01 % 16U;
             uint32_t globalRow = mrow1 * 128U + threadIdx.x / 32U * 128U +
-                                 __anf01 / 8U * 16U + row;
-            uint32_t globalCol = mcol1 * 128U + __anf01 % 8U * 16U + col;
-            float av = sTile[(16U * (threadIdx.x / 32U) + row) * 16U + col];
-            gD[globalRow * cols + globalCol] = __float2bfloat16(
-                beta * __bfloat162float(gC[globalRow * cols + globalCol]) +
-                alpha * av);
+                                 __anf0 / 8U * 16U + row;
+            uint32_t globalCol = mcol1 * 128U + __anf0 % 8U * 16U + col;
+            uint32_t ni1 = (16U * (threadIdx.x / 32U) + row) * 16U + col;
+            float x_acc = __bfloat162float(gC[globalRow * cols + globalCol]);
+            gD[globalRow * cols + globalCol] =
+                __float2bfloat16(beta * x_acc + alpha * sTile[ni1]);
         }
     }
 }

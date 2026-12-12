@@ -167,9 +167,8 @@ __hoisted_g_gemm_bf16_32x32x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -181,10 +180,9 @@ __hoisted_g_gemm_bf16_32x32x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 32U + threadIdx.x / 4U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -354,9 +352,8 @@ __hoisted_g_gemm_bf16_32x32x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -368,10 +365,9 @@ __hoisted_g_gemm_bf16_32x32x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 32U + threadIdx.x / 2U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -541,9 +537,8 @@ __hoisted_g_gemm_bf16_32x32x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -555,10 +550,9 @@ __hoisted_g_gemm_bf16_32x32x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 32U + threadIdx.x / 4U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -728,9 +722,8 @@ __hoisted_g_gemm_bf16_32x32x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -742,10 +735,9 @@ __hoisted_g_gemm_bf16_32x32x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 32U + threadIdx.x / 2U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -915,9 +907,8 @@ __hoisted_g_gemm_bf16_32x32x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -929,10 +920,9 @@ __hoisted_g_gemm_bf16_32x32x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 32U + threadIdx.x / 4U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -1102,9 +1092,8 @@ __hoisted_g_gemm_bf16_32x32x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -1116,10 +1105,9 @@ __hoisted_g_gemm_bf16_32x32x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 32U + threadIdx.x / 2U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -1289,9 +1277,8 @@ __hoisted_g_gemm_bf16_32x32x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -1303,10 +1290,9 @@ __hoisted_g_gemm_bf16_32x32x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 32U + threadIdx.x / 4U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -1476,9 +1462,8 @@ __hoisted_g_gemm_bf16_32x32x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -1490,10 +1475,9 @@ __hoisted_g_gemm_bf16_32x32x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 32U + threadIdx.x / 2U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -1663,9 +1647,8 @@ __hoisted_g_gemm_bf16_32x64x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -1677,10 +1660,9 @@ __hoisted_g_gemm_bf16_32x64x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 32U + threadIdx.x / 8U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -1850,9 +1832,8 @@ __hoisted_g_gemm_bf16_32x64x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -1864,10 +1845,9 @@ __hoisted_g_gemm_bf16_32x64x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 32U + threadIdx.x / 4U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -2037,9 +2017,8 @@ __hoisted_g_gemm_bf16_32x64x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -2051,10 +2030,9 @@ __hoisted_g_gemm_bf16_32x64x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 32U + threadIdx.x / 8U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -2224,9 +2202,8 @@ __hoisted_g_gemm_bf16_32x64x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -2238,10 +2215,9 @@ __hoisted_g_gemm_bf16_32x64x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 32U + threadIdx.x / 4U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -2411,9 +2387,8 @@ __hoisted_g_gemm_bf16_32x64x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -2425,10 +2400,9 @@ __hoisted_g_gemm_bf16_32x64x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 32U + threadIdx.x / 8U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -2598,9 +2572,8 @@ __hoisted_g_gemm_bf16_32x64x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -2612,10 +2585,9 @@ __hoisted_g_gemm_bf16_32x64x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 32U + threadIdx.x / 4U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -2785,9 +2757,8 @@ __hoisted_g_gemm_bf16_32x64x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -2799,10 +2770,9 @@ __hoisted_g_gemm_bf16_32x64x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 32U + threadIdx.x / 8U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -2972,9 +2942,8 @@ __hoisted_g_gemm_bf16_32x64x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -2986,10 +2955,9 @@ __hoisted_g_gemm_bf16_32x64x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 32U + threadIdx.x / 4U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -3159,9 +3127,8 @@ __hoisted_g_gemm_bf16_32x128x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -3173,10 +3140,9 @@ __hoisted_g_gemm_bf16_32x128x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 32U + threadIdx.x / 16U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -3346,9 +3312,8 @@ __hoisted_g_gemm_bf16_32x128x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -3360,10 +3325,9 @@ __hoisted_g_gemm_bf16_32x128x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 32U + threadIdx.x / 8U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -3533,9 +3497,8 @@ __hoisted_g_gemm_bf16_32x128x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -3547,10 +3510,9 @@ __hoisted_g_gemm_bf16_32x128x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 32U + threadIdx.x / 16U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -3720,9 +3682,8 @@ __hoisted_g_gemm_bf16_32x128x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -3734,10 +3695,9 @@ __hoisted_g_gemm_bf16_32x128x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 32U + threadIdx.x / 8U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -3907,9 +3867,8 @@ __hoisted_g_gemm_bf16_32x128x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -3921,10 +3880,9 @@ __hoisted_g_gemm_bf16_32x128x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 32U + threadIdx.x / 16U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -4094,9 +4052,8 @@ __hoisted_g_gemm_bf16_32x128x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -4108,10 +4065,9 @@ __hoisted_g_gemm_bf16_32x128x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 32U + threadIdx.x / 8U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -4281,9 +4237,8 @@ __hoisted_g_gemm_bf16_32x128x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -4295,10 +4250,9 @@ __hoisted_g_gemm_bf16_32x128x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 32U + threadIdx.x / 16U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -4468,9 +4422,8 @@ __hoisted_g_gemm_bf16_32x128x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -4482,10 +4435,9 @@ __hoisted_g_gemm_bf16_32x128x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 32U + threadIdx.x / 8U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -4655,9 +4607,8 @@ __hoisted_g_gemm_bf16_64x32x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -4669,10 +4620,9 @@ __hoisted_g_gemm_bf16_64x32x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 64U + threadIdx.x / 4U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -4842,9 +4792,8 @@ __hoisted_g_gemm_bf16_64x32x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -4856,10 +4805,9 @@ __hoisted_g_gemm_bf16_64x32x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 64U + threadIdx.x / 2U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -5029,9 +4977,8 @@ __hoisted_g_gemm_bf16_64x32x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -5043,10 +4990,9 @@ __hoisted_g_gemm_bf16_64x32x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 64U + threadIdx.x / 4U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -5216,9 +5162,8 @@ __hoisted_g_gemm_bf16_64x32x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -5230,10 +5175,9 @@ __hoisted_g_gemm_bf16_64x32x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 64U + threadIdx.x / 2U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -5403,9 +5347,8 @@ __hoisted_g_gemm_bf16_64x32x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -5417,10 +5360,9 @@ __hoisted_g_gemm_bf16_64x32x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 64U + threadIdx.x / 4U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -5590,9 +5532,8 @@ __hoisted_g_gemm_bf16_64x32x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -5604,10 +5545,9 @@ __hoisted_g_gemm_bf16_64x32x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 64U + threadIdx.x / 2U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -5777,9 +5717,8 @@ __hoisted_g_gemm_bf16_64x32x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -5791,10 +5730,9 @@ __hoisted_g_gemm_bf16_64x32x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 64U + threadIdx.x / 4U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -5964,9 +5902,8 @@ __hoisted_g_gemm_bf16_64x32x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -5978,10 +5915,9 @@ __hoisted_g_gemm_bf16_64x32x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 64U + threadIdx.x / 2U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -6151,9 +6087,8 @@ __hoisted_g_gemm_bf16_64x64x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -6165,10 +6100,9 @@ __hoisted_g_gemm_bf16_64x64x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 64U + threadIdx.x / 8U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -6338,9 +6272,8 @@ __hoisted_g_gemm_bf16_64x64x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -6352,10 +6285,9 @@ __hoisted_g_gemm_bf16_64x64x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 64U + threadIdx.x / 4U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -6525,9 +6457,8 @@ __hoisted_g_gemm_bf16_64x64x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -6539,10 +6470,9 @@ __hoisted_g_gemm_bf16_64x64x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 64U + threadIdx.x / 8U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -6712,9 +6642,8 @@ __hoisted_g_gemm_bf16_64x64x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -6726,10 +6655,9 @@ __hoisted_g_gemm_bf16_64x64x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 64U + threadIdx.x / 4U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -6899,9 +6827,8 @@ __hoisted_g_gemm_bf16_64x64x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -6913,10 +6840,9 @@ __hoisted_g_gemm_bf16_64x64x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 64U + threadIdx.x / 8U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -7086,9 +7012,8 @@ __hoisted_g_gemm_bf16_64x64x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -7100,10 +7025,9 @@ __hoisted_g_gemm_bf16_64x64x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 64U + threadIdx.x / 4U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -7273,9 +7197,8 @@ __hoisted_g_gemm_bf16_64x64x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -7287,10 +7210,9 @@ __hoisted_g_gemm_bf16_64x64x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 64U + threadIdx.x / 8U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -7460,9 +7382,8 @@ __hoisted_g_gemm_bf16_64x64x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -7474,10 +7395,9 @@ __hoisted_g_gemm_bf16_64x64x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 64U + threadIdx.x / 4U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -7647,9 +7567,8 @@ __hoisted_g_gemm_bf16_64x128x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -7661,10 +7580,9 @@ __hoisted_g_gemm_bf16_64x128x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 64U + threadIdx.x / 16U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -7834,9 +7752,8 @@ __hoisted_g_gemm_bf16_64x128x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -7848,10 +7765,9 @@ __hoisted_g_gemm_bf16_64x128x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 64U + threadIdx.x / 8U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -8021,9 +7937,8 @@ __hoisted_g_gemm_bf16_64x128x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -8035,10 +7950,9 @@ __hoisted_g_gemm_bf16_64x128x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 64U + threadIdx.x / 16U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -8208,9 +8122,8 @@ __hoisted_g_gemm_bf16_64x128x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -8222,10 +8135,9 @@ __hoisted_g_gemm_bf16_64x128x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 64U + threadIdx.x / 8U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -8395,9 +8307,8 @@ __hoisted_g_gemm_bf16_64x128x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -8409,10 +8320,9 @@ __hoisted_g_gemm_bf16_64x128x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 64U + threadIdx.x / 16U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -8582,9 +8492,8 @@ __hoisted_g_gemm_bf16_64x128x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -8596,10 +8505,9 @@ __hoisted_g_gemm_bf16_64x128x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 64U + threadIdx.x / 8U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -8769,9 +8677,8 @@ __hoisted_g_gemm_bf16_64x128x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -8783,10 +8690,9 @@ __hoisted_g_gemm_bf16_64x128x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 64U + threadIdx.x / 16U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -8956,9 +8862,8 @@ __hoisted_g_gemm_bf16_64x128x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -8970,10 +8875,9 @@ __hoisted_g_gemm_bf16_64x128x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 64U + threadIdx.x / 8U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -9143,9 +9047,8 @@ __hoisted_g_gemm_bf16_128x32x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -9157,10 +9060,9 @@ __hoisted_g_gemm_bf16_128x32x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 128U + threadIdx.x / 4U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -9330,9 +9232,8 @@ __hoisted_g_gemm_bf16_128x32x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -9344,10 +9245,9 @@ __hoisted_g_gemm_bf16_128x32x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 128U + threadIdx.x / 2U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -9517,9 +9417,8 @@ __hoisted_g_gemm_bf16_128x32x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -9531,10 +9430,9 @@ __hoisted_g_gemm_bf16_128x32x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 128U + threadIdx.x / 4U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -9704,9 +9602,8 @@ __hoisted_g_gemm_bf16_128x32x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -9718,10 +9615,9 @@ __hoisted_g_gemm_bf16_128x32x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 128U + threadIdx.x / 2U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -9891,9 +9787,8 @@ __hoisted_g_gemm_bf16_128x32x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -9905,10 +9800,9 @@ __hoisted_g_gemm_bf16_128x32x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 128U + threadIdx.x / 4U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -10078,9 +9972,8 @@ __hoisted_g_gemm_bf16_128x32x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -10092,10 +9985,9 @@ __hoisted_g_gemm_bf16_128x32x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 128U + threadIdx.x / 2U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -10265,9 +10157,8 @@ __hoisted_g_gemm_bf16_128x32x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -10279,10 +10170,9 @@ __hoisted_g_gemm_bf16_128x32x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 128U + threadIdx.x / 4U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 4U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -10452,9 +10342,8 @@ __hoisted_g_gemm_bf16_128x32x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -10466,10 +10355,9 @@ __hoisted_g_gemm_bf16_128x32x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 32U) * 128U + threadIdx.x / 2U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 32U) * 32U + threadIdx.x % 2U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -10639,9 +10527,8 @@ __hoisted_g_gemm_bf16_128x64x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -10653,10 +10540,9 @@ __hoisted_g_gemm_bf16_128x64x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 128U + threadIdx.x / 8U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -10826,9 +10712,8 @@ __hoisted_g_gemm_bf16_128x64x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -10840,10 +10725,9 @@ __hoisted_g_gemm_bf16_128x64x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 128U + threadIdx.x / 4U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -11013,9 +10897,8 @@ __hoisted_g_gemm_bf16_128x64x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -11027,10 +10910,9 @@ __hoisted_g_gemm_bf16_128x64x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 128U + threadIdx.x / 8U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -11200,9 +11082,8 @@ __hoisted_g_gemm_bf16_128x64x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -11214,10 +11095,9 @@ __hoisted_g_gemm_bf16_128x64x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 128U + threadIdx.x / 4U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -11387,9 +11267,8 @@ __hoisted_g_gemm_bf16_128x64x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -11401,10 +11280,9 @@ __hoisted_g_gemm_bf16_128x64x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 128U + threadIdx.x / 8U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -11574,9 +11452,8 @@ __hoisted_g_gemm_bf16_128x64x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -11588,10 +11465,9 @@ __hoisted_g_gemm_bf16_128x64x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 128U + threadIdx.x / 4U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -11761,9 +11637,8 @@ __hoisted_g_gemm_bf16_128x64x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -11775,10 +11650,9 @@ __hoisted_g_gemm_bf16_128x64x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 128U + threadIdx.x / 8U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 8U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -11948,9 +11822,8 @@ __hoisted_g_gemm_bf16_128x64x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -11962,10 +11835,9 @@ __hoisted_g_gemm_bf16_128x64x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 64U) * 128U + threadIdx.x / 4U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 64U) * 64U + threadIdx.x % 4U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -12135,9 +12007,8 @@ __hoisted_g_gemm_bf16_128x128x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -12149,10 +12020,9 @@ __hoisted_g_gemm_bf16_128x128x32_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 128U + threadIdx.x / 16U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -12322,9 +12192,8 @@ __hoisted_g_gemm_bf16_128x128x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -12336,10 +12205,9 @@ __hoisted_g_gemm_bf16_128x128x32_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 128U + threadIdx.x / 8U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -12509,9 +12377,8 @@ __hoisted_g_gemm_bf16_128x128x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -12523,10 +12390,9 @@ __hoisted_g_gemm_bf16_128x128x32_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 128U + threadIdx.x / 16U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -12696,9 +12562,8 @@ __hoisted_g_gemm_bf16_128x128x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -12710,10 +12575,9 @@ __hoisted_g_gemm_bf16_128x128x32_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 128U + threadIdx.x / 8U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -12883,9 +12747,8 @@ __hoisted_g_gemm_bf16_128x128x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -12897,10 +12760,9 @@ __hoisted_g_gemm_bf16_128x128x64_8x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 128U + threadIdx.x / 16U * 8U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -13070,9 +12932,8 @@ __hoisted_g_gemm_bf16_128x128x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -13084,10 +12945,9 @@ __hoisted_g_gemm_bf16_128x128x64_8x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 128U + threadIdx.x / 8U * 8U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -13257,9 +13117,8 @@ __hoisted_g_gemm_bf16_128x128x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 8U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -13271,10 +13130,9 @@ __hoisted_g_gemm_bf16_128x128x64_16x8_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 128U + threadIdx.x / 16U * 16U + ci0 / 8U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 16U * 8U + ci0 % 8U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 
@@ -13444,9 +13302,8 @@ __hoisted_g_gemm_bf16_128x128x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
                     uint32_t vm = resIdxM;
                     uint32_t vn = resIdxN;
                     uint32_t idx = vm * 16U + vn;
-                    __nv_bfloat16 old = rchProd[idx];
-                    rchProd[idx] =
-                        kpr_bf16add(old, kpr_bf16mul(rAcol[vm], rBrow[vn]));
+                    rchProd[idx] = kpr_bf16add(
+                        rchProd[idx], kpr_bf16mul(rAcol[vm], rBrow[vn]));
                 }
             }
         }
@@ -13458,10 +13315,9 @@ __hoisted_g_gemm_bf16_128x128x64_16x16_0(__nv_bfloat16 *gA, __nv_bfloat16 *gB,
             blockIdx.x / (n / 128U) * 128U + threadIdx.x / 8U * 16U + ci0 / 16U;
         uint32_t gcol_sz =
             blockIdx.x % (n / 128U) * 128U + threadIdx.x % 8U * 16U + ci0 % 16U;
-        __nv_bfloat16 v0 = gC[grow_sz * n + gcol_sz];
-        __nv_bfloat16 v1 = rchProd[ci0];
-        gC[grow_sz * n + gcol_sz] =
-            kpr_bf16add(kpr_bf16mul(beta, v0), kpr_bf16mul(alpha, v1));
+        uint32_t ni = grow_sz * n + gcol_sz;
+        gC[grow_sz * n + gcol_sz] = kpr_bf16add(
+            kpr_bf16mul(beta, gC[ni]), kpr_bf16mul(alpha, rchProd[ci0]));
     }
 }
 

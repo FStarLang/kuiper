@@ -39,10 +39,9 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_gpu_n_f16_1(uint32_t lena, half *a, half sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        half x = a[1024U * blockIdx.x + threadIdx.x];
-        a[1024U * blockIdx.x + threadIdx.x] = __hsub(x, hlog(sum));
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        a[1024U * blockIdx.x + threadIdx.x] =
+            __hsub(a[1024U * blockIdx.x + threadIdx.x], hlog(sum));
 }
 
 __global__
@@ -83,10 +82,8 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_gpu_n_f32_1(uint32_t lena, float *a, float sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        float x = a[1024U * blockIdx.x + threadIdx.x];
-        a[1024U * blockIdx.x + threadIdx.x] = x - logf(sum);
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        a[1024U * blockIdx.x + threadIdx.x] -= logf(sum);
 }
 
 __global__
@@ -127,10 +124,8 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_gpu_n_f64_1(uint32_t lena, double *a, double sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        double x = a[1024U * blockIdx.x + threadIdx.x];
-        a[1024U * blockIdx.x + threadIdx.x] = x - log(sum);
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        a[1024U * blockIdx.x + threadIdx.x] -= log(sum);
 }
 
 __global__ __launch_bounds__(1024)
@@ -170,10 +165,9 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_gpu_f16_1(uint32_t lena, half *a, half sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        half x = a[1024U * blockIdx.x + threadIdx.x];
-        a[1024U * blockIdx.x + threadIdx.x] = __hsub(x, hlog(sum));
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        a[1024U * blockIdx.x + threadIdx.x] =
+            __hsub(a[1024U * blockIdx.x + threadIdx.x], hlog(sum));
 }
 
 __global__ __launch_bounds__(1024)
@@ -213,10 +207,8 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_gpu_f32_1(uint32_t lena, float *a, float sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        float x = a[1024U * blockIdx.x + threadIdx.x];
-        a[1024U * blockIdx.x + threadIdx.x] = x - logf(sum);
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        a[1024U * blockIdx.x + threadIdx.x] -= logf(sum);
 }
 
 __global__ __launch_bounds__(1024)
@@ -256,10 +248,8 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_gpu_f64_1(uint32_t lena, double *a, double sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        double x = a[1024U * blockIdx.x + threadIdx.x];
-        a[1024U * blockIdx.x + threadIdx.x] = x - log(sum);
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        a[1024U * blockIdx.x + threadIdx.x] -= log(sum);
 }
 
 __global__
@@ -299,10 +289,9 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_n_f16_1(uint32_t lena, half *ga, half sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        half x = ga[1024U * blockIdx.x + threadIdx.x];
-        ga[1024U * blockIdx.x + threadIdx.x] = __hsub(x, hlog(sum));
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        ga[1024U * blockIdx.x + threadIdx.x] =
+            __hsub(ga[1024U * blockIdx.x + threadIdx.x], hlog(sum));
 }
 
 __global__
@@ -343,10 +332,8 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_n_f32_1(uint32_t lena, float *ga, float sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        float x = ga[1024U * blockIdx.x + threadIdx.x];
-        ga[1024U * blockIdx.x + threadIdx.x] = x - logf(sum);
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        ga[1024U * blockIdx.x + threadIdx.x] -= logf(sum);
 }
 
 __global__
@@ -387,10 +374,8 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_n_f64_1(uint32_t lena, double *ga, double sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        double x = ga[1024U * blockIdx.x + threadIdx.x];
-        ga[1024U * blockIdx.x + threadIdx.x] = x - log(sum);
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        ga[1024U * blockIdx.x + threadIdx.x] -= log(sum);
 }
 
 __global__ __launch_bounds__(1024)
@@ -430,10 +415,9 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_f16_1(uint32_t lena, half *ga, half sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        half x = ga[1024U * blockIdx.x + threadIdx.x];
-        ga[1024U * blockIdx.x + threadIdx.x] = __hsub(x, hlog(sum));
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        ga[1024U * blockIdx.x + threadIdx.x] =
+            __hsub(ga[1024U * blockIdx.x + threadIdx.x], hlog(sum));
 }
 
 __global__ __launch_bounds__(1024)
@@ -473,10 +457,8 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_f32_1(uint32_t lena, float *ga, float sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        float x = ga[1024U * blockIdx.x + threadIdx.x];
-        ga[1024U * blockIdx.x + threadIdx.x] = x - logf(sum);
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        ga[1024U * blockIdx.x + threadIdx.x] -= logf(sum);
 }
 
 __global__ __launch_bounds__(1024)
@@ -516,10 +498,8 @@ __global__ __launch_bounds__(1024)
 static void
 __hoisted_log_softmax_f64_1(uint32_t lena, double *ga, double sum)
 {
-    if (1024U * blockIdx.x + threadIdx.x < lena) {
-        double x = ga[1024U * blockIdx.x + threadIdx.x];
-        ga[1024U * blockIdx.x + threadIdx.x] = x - log(sum);
-    }
+    if (1024U * blockIdx.x + threadIdx.x < lena)
+        ga[1024U * blockIdx.x + threadIdx.x] -= log(sum);
 }
 
 void Klas_LogSoftmax_log_softmax_gpu_n_f16(uint32_t nth, uint32_t lena, half *a)
