@@ -98,7 +98,8 @@ let kpre
   (Seq.index done tid) |-> Frac 0.5R false **
   (a |-> Frac (1.0R /. nn) v_a) **
   inv (CInv.iname_of c) (CInv.cinv_vp c (inv_p nn v_a r done)) **
-  CInv.active c (tperm nn tid 1.0R)
+  CInv.active c (tperm nn tid 1.0R) **
+  later_credit 1
 
 unfold
 let kpost
@@ -318,7 +319,7 @@ fn kf
     block_id (SZ.v nn) bid
 {
   (* Read our value *)
-  let v = tensor_read a (bid, ());
+  let v = read a (bid, ());
 
   (* Atomically add it to result, marking our contribution as done. *)
   with_invariants unit emp_inames (CInv.iname_of c)
@@ -485,6 +486,25 @@ fn allocate_ref_seq' (n : nat)
   Ghost.hide (Ghost.reveal s)
 }
 
+(* Split n later credits into one per thread. *)
+ghost
+fn rec share_credits_n (n : nat)
+  requires later_credit n
+  ensures forall+ (i : natlt n). later_credit 1
+  decreases n
+{
+  if (n = 0) {
+    later_credit_zero ();
+    rewrite later_credit n as emp;
+    forevery_intro_empty (fun (i : natlt n) -> later_credit 1);
+  } else {
+    later_credit_add (n-1) 1;
+    rewrite later_credit n as later_credit (n-1) ** later_credit 1;
+    share_credits_n (n-1);
+    forevery_natlt_push n (fun (i : natlt n) -> later_credit 1);
+  }
+}
+
 (* Split active c p into n per-thread fractions via recursive halving. *)
 ghost
 fn rec share_active_n (#p:perm) (c : CInv.cinv) (n : nat{n > 0})
@@ -565,7 +585,8 @@ fn setup
     (a |-> v_a) **
     (forall+ (tid : natlt n). (Seq.index done tid) |-> Frac 0.5R false) **
     inv (CInv.iname_of c) (CInv.cinv_vp c (inv_p (SZ.v n) v_a r done)) **
-    CInv.active c 1.0R
+    CInv.active c 1.0R **
+    later_credit (SZ.v n)
   ensures
     (forall+ (bid : natlt n). kpre (SZ.v n) a v_a r done c bid) **
     inv (CInv.iname_of c) (CInv.cinv_vp c (inv_p (SZ.v n) v_a r done))
@@ -604,6 +625,25 @@ fn setup
       dup_inv (CInv.iname_of c)
               (CInv.cinv_vp c (inv_p (SZ.v n) v_a r done))
     };
+
+  (* Give each thread a later credit, to open the invariant *)
+  share_credits_n (SZ.v n);
+  forevery_zip
+    (fun (tid:natlt (SZ.v n)) ->
+      (Seq.index done tid) |-> Frac 0.5R false **
+      (a |-> Frac (1.0R /. SZ.v n) v_a) **
+      inv (CInv.iname_of c) (CInv.cinv_vp c (inv_p (SZ.v n) v_a r done)) **
+      CInv.active c (tperm (SZ.v n) tid 1.0R))
+    (fun (tid:natlt (SZ.v n)) -> later_credit 1);
+  forevery_map
+    (fun (tid:natlt (SZ.v n)) ->
+      ((Seq.index done tid) |-> Frac 0.5R false **
+       (a |-> Frac (1.0R /. SZ.v n) v_a) **
+       inv (CInv.iname_of c) (CInv.cinv_vp c (inv_p (SZ.v n) v_a r done)) **
+       CInv.active c (tperm (SZ.v n) tid 1.0R)) **
+      later_credit 1)
+    (fun (tid:natlt (SZ.v n)) -> kpre (SZ.v n) a v_a r done c tid)
+    fn tid { () };
 
   ();
 }
@@ -671,7 +711,8 @@ let kdesc
     ((a |-> v_a) **
       (forall+ (tid : natlt n). (Seq.index done tid) |-> Frac 0.5R false) **
       inv (CInv.iname_of c) (CInv.cinv_vp c (inv_p (SZ.v n) v_a r done)) **
-      CInv.active c 1.0R)
+      CInv.active c 1.0R **
+      later_credit (SZ.v n))
     ((a |-> v_a) **
       (forall+ (tid : natlt n). (Seq.index done tid) |-> Frac 0.5R true) **
       inv (CInv.iname_of c) (CInv.cinv_vp c (inv_p (SZ.v n) v_a r done)) **
@@ -690,6 +731,7 @@ let kdesc
 } <: kernel_desc_m_1 _ _
 
 inline_for_extraction noextract
+divergent
 fn reduce
   (#et : Type0) {| scalar et, d : has_atomic_add et |}
   (#r : (l:nat -> layout1 l)) {| (l:sz -> ctlayout (r l)) |}
@@ -748,6 +790,11 @@ fn reduce
 
   placeless_on_intro
     (CInv.active c 1.0R)
+    gpu_loc;
+
+  later_credit_buy (SZ.v n);
+  placeless_on_intro
+    (later_credit (SZ.v n))
     gpu_loc;
 
   (* --- Launch kernel --- *)

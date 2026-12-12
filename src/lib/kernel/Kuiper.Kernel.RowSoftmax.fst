@@ -42,6 +42,13 @@ let chest1_rsum_exp_pos (#n : nat { n > 0 }) (c : chest1 real n)
   = chest_rowsum_exp_seq c;
     sum_non_zero (seq_map exp (chest1_to_seq c)) 0.0R
 
+(* Non-zero form of [chest1_rsum_exp_pos], proven in a clean context: deriving
+   [=!= 0.0R] from [>. 0.0R] inside the fuel-heavy cell lemmas below no longer
+   fits in the rlimit. *)
+let chest1_rsum_exp_nz (#n : nat { n > 0 }) (c : chest1 real n)
+  : Lemma (chest1_rsum (chest_map exp c) =!= 0.0R)
+  = chest1_rsum_exp_pos c
+
 (* Transport an approximation across a real equality by pure congruence, keeping
    the reals abstract so Z3 never unfolds [%~] over the arithmetic-heavy
    [chest1_rsum] terms (which crashes the 4.13.3 lar_solver). *)
@@ -81,11 +88,14 @@ let softmax_real_cell (#n : nat { n > 0 }) (row : chest1 real n) (j : natlt n)
 #push-options "--fuel 4 --ifuel 2"
 let acc2_row_softmax_real (#m : nat) (#n : nat { n > 0 })
   (ra : chest2 real m n) (i : natlt m) (j : natlt n)
-  : Lemma (acc2 (row_softmax_real #m #n ra) i j
+  : Lemma (// the denominator is non-zero (well-formedness of the division below);
+           // the old Z3 found this by unfolding, Z3 5.1 needs the explicit lemma
+           chest1_rsum_exp_nz (chest2_row ra i);
+           acc2 (row_softmax_real #m #n ra) i j
            == exp (acc2 ra i j) /. chest1_rsum (chest_map exp (chest2_row ra i)))
           [SMTPat (acc2 (row_softmax_real #m #n ra) i j)]
   = // the row-sum denominator is strictly positive, hence the division is well-defined
-    chest1_rsum_exp_pos (chest2_row ra i);
+    chest1_rsum_exp_nz (chest2_row ra i);
     // row_softmax_real ra i j = acc1 (softmax_real (chest2_row ra i)) j
     mk2_cell (fun (i : natlt m) (j : natlt n) ->
                 acc1 (SM.softmax_real (chest2_row ra i)) j) i j;
@@ -129,7 +139,7 @@ let s_row_div_exp_approx_softmax
       // sa %~ ra at this cell, transported to sums and exp via the _pat lemmas
       assert (v_approximates (acc2 sa i j) (acc2 ra i j));
       assert (v_approximates (acc1 sums i) denom);
-      // exp_approx_pat + div_approx_pat
+      // Function approximation facts for exp and division
       assert (v_approximates (div (fexp (acc2 sa i j)) (acc1 sums i))
                              (exp (acc2 ra i j) /. denom));
       // both sides reduce (acc_pat) to the canonical cell forms
@@ -167,7 +177,7 @@ let subtract_approx
       let (i, (j, ())) = idx in
       assert (v_approximates (acc2 sa i j) (acc2 ra i j));  // from sa %~ ra
       assert (v_approximates (acc1 maxs i) (cs i));         // from requires
-      // sub_approx_pat fires: sub (acc2 sa i j) (acc1 maxs i) %~ (acc2 ra i j -. cs i)
+      // The function approximation fact for subtraction gives: sub (acc2 sa i j) (acc1 maxs i) %~ (acc2 ra i j -. cs i)
       ()
     in
     Classical.forall_intro aux
@@ -312,7 +322,7 @@ let unshift_sums_correct
       chest_rowsum_exp_seq (chest2_row ra1 i);
       chest_rowsum_exp_seq (chest2_row ra i);
       chest1_to_seq_map_gen (fun (z:real) -> z -. cs i) (chest2_row ra i);
-      exp_approx (acc1 maxs_v i) (cs i);
+      approx_apply fexp Kuiper.Float.Realops.r_exp (acc1 maxs_v i) (cs i);
       a_mul (acc1 sums_v i) (fexp (acc1 maxs_v i))
             (chest1_rsum (chest_map exp (chest2_row ra1 i))) (exp (cs i));
       // rsum(exp(row - c)) *. exp c == rsum(exp row): recover the true row sum

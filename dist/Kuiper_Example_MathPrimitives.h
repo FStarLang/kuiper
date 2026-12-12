@@ -54,19 +54,19 @@ custard_f16 Kuiper_Example_MathPrimitives_test_exp2_f16(custard_f16 x);
 custard_f16 Kuiper_Example_MathPrimitives_test_expm1_f16(custard_f16 x);
 custard_f16 Kuiper_Example_MathPrimitives_test_log1p_f16(custard_f16 x);
 custard_f16 Kuiper_Example_MathPrimitives_test_pow_f16(
-    custard_f16 x, custard_f16 eta);
+    custard_f16 x, custard_f16 y);
 custard_f16 Kuiper_Example_MathPrimitives_test_atan2_f16(
-    custard_f16 x, custard_f16 eta);
+    custard_f16 x, custard_f16 y);
 custard_f16 Kuiper_Example_MathPrimitives_test_fmin_f16(
-    custard_f16 x, custard_f16 eta);
+    custard_f16 x, custard_f16 y);
 custard_f16 Kuiper_Example_MathPrimitives_test_fmax_f16(
-    custard_f16 x, custard_f16 eta);
+    custard_f16 x, custard_f16 y);
 custard_f16 Kuiper_Example_MathPrimitives_test_fmod_f16(
-    custard_f16 x, custard_f16 eta);
+    custard_f16 x, custard_f16 y);
 custard_f16 Kuiper_Example_MathPrimitives_test_copysign_f16(
-    custard_f16 x, custard_f16 eta);
+    custard_f16 x, custard_f16 y);
 custard_f16 Kuiper_Example_MathPrimitives_test_fma_f16(
-    custard_f16 x, custard_f16 eta, custard_f16 eta1);
+    custard_f16 x, custard_f16 y, custard_f16 z);
 custard_f16 Kuiper_Example_MathPrimitives_test_largest_f16(void);
 custard_f16 Kuiper_Example_MathPrimitives_test_infinity_f16(void);
 float Kuiper_Example_MathPrimitives_test_sqrt_f32(float x);
@@ -90,14 +90,13 @@ float Kuiper_Example_MathPrimitives_test_log10_f32(float x);
 float Kuiper_Example_MathPrimitives_test_exp2_f32(float x);
 float Kuiper_Example_MathPrimitives_test_expm1_f32(float x);
 float Kuiper_Example_MathPrimitives_test_log1p_f32(float x);
-float Kuiper_Example_MathPrimitives_test_pow_f32(float x, float eta);
-float Kuiper_Example_MathPrimitives_test_atan2_f32(float x, float eta);
-float Kuiper_Example_MathPrimitives_test_fmin_f32(float x, float eta);
-float Kuiper_Example_MathPrimitives_test_fmax_f32(float x, float eta);
-float Kuiper_Example_MathPrimitives_test_fmod_f32(float x, float eta);
-float Kuiper_Example_MathPrimitives_test_copysign_f32(float x, float eta);
-float Kuiper_Example_MathPrimitives_test_fma_f32(
-    float x, float eta, float eta1);
+float Kuiper_Example_MathPrimitives_test_pow_f32(float x, float y);
+float Kuiper_Example_MathPrimitives_test_atan2_f32(float x, float y);
+float Kuiper_Example_MathPrimitives_test_fmin_f32(float x, float y);
+float Kuiper_Example_MathPrimitives_test_fmax_f32(float x, float y);
+float Kuiper_Example_MathPrimitives_test_fmod_f32(float x, float y);
+float Kuiper_Example_MathPrimitives_test_copysign_f32(float x, float y);
+float Kuiper_Example_MathPrimitives_test_fma_f32(float x, float y, float z);
 float Kuiper_Example_MathPrimitives_test_largest_f32(void);
 float Kuiper_Example_MathPrimitives_test_infinity_f32(void);
 double Kuiper_Example_MathPrimitives_test_sqrt_f64(double x);
@@ -121,14 +120,13 @@ double Kuiper_Example_MathPrimitives_test_log10_f64(double x);
 double Kuiper_Example_MathPrimitives_test_exp2_f64(double x);
 double Kuiper_Example_MathPrimitives_test_expm1_f64(double x);
 double Kuiper_Example_MathPrimitives_test_log1p_f64(double x);
-double Kuiper_Example_MathPrimitives_test_pow_f64(double x, double eta);
-double Kuiper_Example_MathPrimitives_test_atan2_f64(double x, double eta);
-double Kuiper_Example_MathPrimitives_test_fmin_f64(double x, double eta);
-double Kuiper_Example_MathPrimitives_test_fmax_f64(double x, double eta);
-double Kuiper_Example_MathPrimitives_test_fmod_f64(double x, double eta);
-double Kuiper_Example_MathPrimitives_test_copysign_f64(double x, double eta);
-double Kuiper_Example_MathPrimitives_test_fma_f64(
-    double x, double eta, double eta1);
+double Kuiper_Example_MathPrimitives_test_pow_f64(double x, double y);
+double Kuiper_Example_MathPrimitives_test_atan2_f64(double x, double y);
+double Kuiper_Example_MathPrimitives_test_fmin_f64(double x, double y);
+double Kuiper_Example_MathPrimitives_test_fmax_f64(double x, double y);
+double Kuiper_Example_MathPrimitives_test_fmod_f64(double x, double y);
+double Kuiper_Example_MathPrimitives_test_copysign_f64(double x, double y);
+double Kuiper_Example_MathPrimitives_test_fma_f64(double x, double y, double z);
 double Kuiper_Example_MathPrimitives_test_largest_f64(void);
 double Kuiper_Example_MathPrimitives_test_infinity_f64(void);
 custard_bf16 Kuiper_Example_MathPrimitives_test_expm1_bf16(custard_bf16 x);

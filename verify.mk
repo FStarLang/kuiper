@@ -111,7 +111,8 @@ FSTAR_FLAGS += --warn_error -274 # shadowing when opening, bogus
 FSTAR_FLAGS += --warn_error -291 # inspect_ln warnings, benign
 FSTAR_FLAGS += --warn_error -249-321
 FSTAR_FLAGS += --warn_error @242@250 # 242, 250: abort if could not extract something
-FSTAR_FLAGS += --z3version 4.13.3
+Z3_VERSION ?= $(shell cat .z3-version)
+FSTAR_FLAGS += --z3version $(Z3_VERSION)
 FSTAR_FLAGS += --ext kuiper
 FSTAR_FLAGS += --ext __unrefine
 FSTAR_FLAGS += --ext no_krml_private
@@ -179,12 +180,12 @@ echo-fstar:
 
 .depend: $(ROOTS) .fstar.touch
 	$(call msg,"DEPEND",$@)
-	$(Q)$(FSTAR) --codegen Custard --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' --dep full $(ROOTS) -o $@
+	$(Q)$(FSTAR) --codegen C --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' --dep full $(ROOTS) -o $@
 
 depgraph: depend.pdf
 depend.pdf: .depend .force
 	$(call msg, "DEPEND GRAPH", $(SRC))
-	$(FSTAR) --dep graph --codegen Custard --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' $(ROOTS) $(DEPFLAGS) -o .depend.graph
+	$(FSTAR) --dep graph --codegen C --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' $(ROOTS) $(DEPFLAGS) -o .depend.graph
 	./FStar/.scripts/simpl_graph.py .depend.graph > .depend.simpl
 	# Tweak ratio
 	$(sed) -i 's/^digraph{/& ratio=1;/' .depend.simpl

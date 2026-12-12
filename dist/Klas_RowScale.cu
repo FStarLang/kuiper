@@ -25,8 +25,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_RowScale_rowscale_f16_rowmajor_kernel_0(
     uint32_t m, uint32_t n, custard_f16 *a, custard_f16 *b)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t row = (gid / n);
@@ -44,8 +44,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_RowScale_rowscale_f16_colmajor_kernel_1(
     uint32_t m, uint32_t n, custard_f16 *a, custard_f16 *b)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t row = (gid / n);
@@ -63,8 +63,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_RowScale_rowscale_f32_rowmajor_kernel_2(
     uint32_t m, uint32_t n, float *a, float *b)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t row = (gid / n);
@@ -82,8 +82,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_RowScale_rowscale_f32_colmajor_kernel_3(
     uint32_t m, uint32_t n, float *a, float *b)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t row = (gid / n);
@@ -101,8 +101,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_RowScale_rowscale_f64_rowmajor_kernel_4(
     uint32_t m, uint32_t n, double *a, double *b)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t row = (gid / n);
@@ -120,8 +120,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_RowScale_rowscale_f64_colmajor_kernel_5(
     uint32_t m, uint32_t n, double *a, double *b)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t row = (gid / n);
@@ -137,12 +137,13 @@ Klas_RowScale_rowscale_f64_colmajor_kernel_5(
 void Klas_RowScale_rowscale_f16_rowmajor(
     uint32_t m, uint32_t n, custard_f16 *a, custard_f16 *b)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_RowScale_rowscale_f16_rowmajor_kernel_0,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         a, b);
@@ -153,12 +154,13 @@ void Klas_RowScale_rowscale_f16_rowmajor(
 void Klas_RowScale_rowscale_f16_colmajor(
     uint32_t m, uint32_t n, custard_f16 *a, custard_f16 *b)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_RowScale_rowscale_f16_colmajor_kernel_1,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         a, b);
@@ -169,12 +171,13 @@ void Klas_RowScale_rowscale_f16_colmajor(
 void Klas_RowScale_rowscale_f32_rowmajor(
     uint32_t m, uint32_t n, float *a, float *b)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_RowScale_rowscale_f32_rowmajor_kernel_2,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         a, b);
@@ -185,12 +188,13 @@ void Klas_RowScale_rowscale_f32_rowmajor(
 void Klas_RowScale_rowscale_f32_colmajor(
     uint32_t m, uint32_t n, float *a, float *b)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_RowScale_rowscale_f32_colmajor_kernel_3,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         a, b);
@@ -201,12 +205,13 @@ void Klas_RowScale_rowscale_f32_colmajor(
 void Klas_RowScale_rowscale_f64_rowmajor(
     uint32_t m, uint32_t n, double *a, double *b)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_RowScale_rowscale_f64_rowmajor_kernel_4,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         a, b);
@@ -217,12 +222,13 @@ void Klas_RowScale_rowscale_f64_rowmajor(
 void Klas_RowScale_rowscale_f64_colmajor(
     uint32_t m, uint32_t n, double *a, double *b)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_RowScale_rowscale_f64_colmajor_kernel_5,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         a, b);

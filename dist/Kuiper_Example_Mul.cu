@@ -4,8 +4,6 @@
 __device__ void Kuiper_Example_Mul_kf(
     uint64_t *a1, uint64_t *a2, uint64_t *ar, uint32_t bid)
 {
-    uint64_t v1 = a1[bid];
-    uint64_t v2 = a2[bid];
-    uint64_t v = (v1 * v2);
+    uint64_t v = (a1[bid] * a2[bid]);
     ar[bid] = v;
 }

@@ -4,7 +4,7 @@
 uint32_t Kuiper_Example_TensorRO_ex_read_vec10_bcast(
     uint32_t *t, uint32_t i, uint32_t j1, uint32_t j2)
 {
-    FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_tuple2_uintsize_unit tmp =
+    FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_tuple2_uintsize_unit idx =
         (FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_tuple2_uintsize_unit) {
             ._1 = j2,
             ._2 =
@@ -13,7 +13,6 @@ uint32_t Kuiper_Example_TensorRO_ex_read_vec10_bcast(
                     ._2 = (FStar_Pervasives_Native_tuple2__uintsize_unit) {
                         ._1 = i}}};
     uint32_t cm;
-    uint32_t base = tmp._2._2._1;
-    cm = ((base + (0 * tmp._1)) + (0 * tmp._2._1));
+    cm = ((idx._2._2._1 + (0 * idx._1)) + (0 * idx._2._1));
     return t[cm];
 }

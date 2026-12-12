@@ -8,34 +8,34 @@ custard_f16 Kuiper_Example_FloatCasts_test_cast_f16_f16(custard_f16 x)
 
 float Kuiper_Example_FloatCasts_test_cast_f16_f32(custard_f16 x)
 {
-    return kpr_cast_f16_to_f32(x);
+    return (kpr_cast_f16_to_f32(x));
 }
 
 double Kuiper_Example_FloatCasts_test_cast_f16_f64(custard_f16 x)
 {
-    return kpr_cast_f16_to_f64(x);
+    return (kpr_cast_f16_to_f64(x));
 }
 
 custard_f16 Kuiper_Example_FloatCasts_test_cast_f32_f16(float x)
 {
-    return kpr_cast_f32_to_f16(x);
+    return (kpr_cast_f32_to_f16(x));
 }
 
 float Kuiper_Example_FloatCasts_test_cast_f32_f32(float x) { return x; }
 
 double Kuiper_Example_FloatCasts_test_cast_f32_f64(float x)
 {
-    return kpr_cast_f32_to_f64(x);
+    return (kpr_cast_f32_to_f64(x));
 }
 
 custard_f16 Kuiper_Example_FloatCasts_test_cast_f64_f16(double x)
 {
-    return kpr_cast_f64_to_f16(x);
+    return (kpr_cast_f64_to_f16(x));
 }
 
 float Kuiper_Example_FloatCasts_test_cast_f64_f32(double x)
 {
-    return kpr_cast_f64_to_f32(x);
+    return (kpr_cast_f64_to_f32(x));
 }
 
 double Kuiper_Example_FloatCasts_test_cast_f64_f64(double x) { return x; }
@@ -47,30 +47,30 @@ custard_bf16 Kuiper_Example_FloatCasts_test_cast_bf16_bf16(custard_bf16 x)
 
 float Kuiper_Example_FloatCasts_test_cast_bf16_f32(custard_bf16 x)
 {
-    return kpr_cast_bf16_to_f32(x);
+    return (kpr_cast_bf16_to_f32(x));
 }
 
 custard_bf16 Kuiper_Example_FloatCasts_test_cast_f32_bf16(float x)
 {
-    return kpr_cast_f32_to_bf16(x);
+    return (kpr_cast_f32_to_bf16(x));
 }
 
 custard_bf16 Kuiper_Example_FloatCasts_test_cast_f16_bf16(custard_f16 x)
 {
-    return kpr_cast_f16_to_bf16(x);
+    return (kpr_cast_f16_to_bf16(x));
 }
 
 custard_f16 Kuiper_Example_FloatCasts_test_cast_bf16_f16(custard_bf16 x)
 {
-    return kpr_cast_bf16_to_f16(x);
+    return (kpr_cast_bf16_to_f16(x));
 }
 
 double Kuiper_Example_FloatCasts_test_cast_bf16_f64(custard_bf16 x)
 {
-    return kpr_cast_bf16_to_f64(x);
+    return (kpr_cast_bf16_to_f64(x));
 }
 
 custard_bf16 Kuiper_Example_FloatCasts_test_cast_f64_bf16(double x)
 {
-    return kpr_cast_f64_to_bf16(x);
+    return (kpr_cast_f64_to_bf16(x));
 }

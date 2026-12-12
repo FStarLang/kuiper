@@ -286,9 +286,10 @@ let launch (tys : list cty) (args : list expr) : ML expr =
                    [Comment "hoisted by the Custard Kuiper rule";
                     Prologue (kernel_prologue nthr);
                     (* Section 51.3.  Anything the kernel body reaches is
-                       device code; a helper shared with host code needs
-                       both qualifiers or nvcc rejects one of the two calls. *)
-                    ClosurePrologue ("__device__", "__device__ __host__");
+                       device code.  Custard gives the kernel its own
+                       [__device__] copy of each such helper, so a helper
+                       shared with host code keeps an undecorated original. *)
+                    ClosurePrologue "__device__";
                     Private] closed in
     let cap_args = List.map (fun (v, t) -> mk (EVar v) t E_Pure) caps in
     (* [smem] is the tot_bytes byte size computed with the witness above. *)
@@ -461,23 +462,31 @@ let rec arrows (args:list cty) (res:cty) : cty =
 let pointee (t:cty) : ML cty =
   match t with
   | TBuf e -> e
-  | TRef e -> e
+  | TRef (_, e) -> e
   | _ -> die "a buffer or a reference" (mk EAny t E_Pure)
 
 let sub_at (b:expr) (o:expr) : ML expr =
   mk (EOp ({ po_op = BufSub; po_ty = None }, [b; o])) b.ty E_Pure
 
+(* Byte counts must not be [size_t]: --custard_sizet_width 32 narrows it to
+   uint32_t, and a copy of more than 4GiB would silently wrap.  CUDA's own
+   size_t is 64 bits, so widen both operands before multiplying; element
+   indices stay 32-bit (Kuiper.Example.MemcpySize). *)
+let bytes_ty : cty = TInt (Unsigned, W64)
+
+let widen (e:expr) : ML expr = mk (ECast (e, bytes_ty)) bytes_ty e.eff
+
 let bytes_of (sized:expr) (cnt:expr) : ML expr =
-  let sz = field_at 0 "size" sized in
-  mk (EOp ({ po_op = Mult; po_ty = Some (PInt (Unsigned, WSizet)) }, [sz; cnt]))
-     sizet_ty E_Pure
+  let sz = widen (field_at 0 "size" sized) in
+  mk (EOp ({ po_op = Mult; po_ty = Some (PInt (Unsigned, W64)) }, [sz; widen cnt]))
+     bytes_ty E_Pure
 
 (* [dst] and [src] keep their own element types: the copy is by bytes, and
    the two sides need not agree (a [gpu_ref a] and a [ref a] do, an offset
    array copy does, but nothing here depends on it). *)
 let memcpy_call (macro:string) (dst src bytes : expr) : ML expr =
   let f = ext macro
-            (arrows [dst.ty; src.ty; sizet_ty] TUnit)
+            (arrows [dst.ty; src.ty; bytes_ty] TUnit)
             [pointee dst.ty; pointee src.ty] in
   mk (EApp (f, [dst; src; bytes])) TUnit E_Impure
 
@@ -486,7 +495,7 @@ let memcpy_call (macro:string) (dst src bytes : expr) : ML expr =
 let ref_memcpy (macro:string) : list cty -> list expr -> ML expr =
   fun _tys args ->
   match args with
-  | [sized; dst; src] -> memcpy_call macro dst src (field_at 0 "size" sized)
+  | [sized; dst; src] -> memcpy_call macro dst src (widen (field_at 0 "size" sized))
   | _ -> failwith ("KuiperCustard: " ^ macro ^ " arity "
                    ^ show (List.length args))
 
@@ -518,12 +527,12 @@ let gpu_array_free (tys : list cty) (args : list expr) : ML expr =
     mk (EApp (f, [r])) TUnit E_Impure
   | _ -> failwith "KuiperCustard: gpu_array_free arity"
 
-(* [Kuiper.Array.Core.get_ref_of_array_cell] is the address of a cell: the
+(* [Kuiper.Array.Core.get_ref_of_cell] is the address of a cell: the
    same [EBufSub] the Krml plugin emitted (ExtractKuiper.fst:974). *)
-let get_ref_of_array_cell (tys : list cty) (args : list expr) : ML expr =
+let get_ref_of_cell (tys : list cty) (args : list expr) : ML expr =
   match args with
   | [a; i] -> sub_at a i
-  | _ -> failwith "KuiperCustard: get_ref_of_array_cell arity"
+  | _ -> failwith "KuiperCustard: get_ref_of_cell arity"
 
 (* [Kuiper.Assert.dguard] is a live runtime check in every build;
    [Kuiper.Assert.dassert] compiles away unless KPR_DEBUG.  Both constant-fold
@@ -750,6 +759,12 @@ let _ =
      means the same thing and no point asking Custard's float vocabulary for
      one; the bodies are [admit()] and the wrappers in include/kuiper/math.h
      are what actually runs. *)
+  B.register_rule (Ident.lid_of_str "Kuiper.Float32.add_rn_ftz")
+                  (B.Rule_extern ({ x_name = Some "kpr_f32_add_rn_ftz";
+                                    x_header = Some "kuiper/math.h" }));
+  B.register_rule (Ident.lid_of_str "Kuiper.Float32.fma_rn_ftz")
+                  (B.Rule_extern ({ x_name = Some "kpr_f32_fma_rn_ftz";
+                                    x_header = Some "kuiper/math.h" }));
   B.register_rule (Ident.lid_of_str "Kuiper.Float32.mul_rn_ftz")
                   (B.Rule_extern ({ x_name = Some "kpr_f32_mul_rn_ftz";
                                     x_header = Some "kuiper/math.h" }));
@@ -762,6 +777,13 @@ let _ =
   B.register_rule (Ident.lid_of_str "Kuiper.Float32.rsqrt_approx_ftz")
                   (B.Rule_extern ({ x_name = Some "kpr_f32_rsqrt_approx_ftz";
                                     x_header = Some "kuiper/math.h" }));
+  (* CUDA's fast-math intrinsics (Kuiper.Float32.FastMath). *)
+  List.iter (fun (f, c) ->
+      B.register_rule (Ident.lid_of_str ("Kuiper.Float32.FastMath." ^ f))
+                      (B.Rule_extern ({ x_name = Some c;
+                                        x_header = Some "kuiper/math.h" })))
+    [ "sin", "__sinf"; "cos", "__cosf"; "log", "__logf"; "exp", "__expf";
+      "divide", "__fdividef"; "fma_rn", "__fmaf_rn"; "sub_rn", "__fsub_rn" ];
   B.register_rule (Ident.lid_of_str "Kuiper.TensorCore.Base.mma_sync'")
                   (B.Rule_prim (7, mma_sync));
   B.register_rule (Ident.lid_of_str "Kuiper.TensorCore.Base.mma_loadA_map")
@@ -835,8 +857,8 @@ let _ =
                   (B.Rule_prim (3, wgmma_mem "kpr_wgmma_store"));
   B.register_rule (Ident.lid_of_str "Kuiper.TensorCore.WGMMA.mma_sync")
                   (B.Rule_prim (3, wgmma_mma_sync));
-  B.register_rule (Ident.lid_of_str "Kuiper.Array.Core.get_ref_of_array_cell")
-                  (B.Rule_prim (2, get_ref_of_array_cell));
+  B.register_rule (Ident.lid_of_str "Kuiper.Array.Core.get_ref_of_cell")
+                  (B.Rule_prim (2, get_ref_of_cell));
   B.register_rule (Ident.lid_of_str "Kuiper.Assert.dguard")
                   (B.Rule_prim (1, assert_like "kpr_guard"));
   B.register_rule (Ident.lid_of_str "Kuiper.Assert.dassert")

@@ -11,30 +11,25 @@ Kuiper_Example_OnlineSoftmax__testh_kernel_1(
 __global__ __launch_bounds__(1024) static void
 Kuiper_Example_OnlineSoftmax__test_kernel_0(uint32_t len, float *a, float *b)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < len) {
         uint32_t i = 0;
         float sum = 0.0f;
-        float max = (0.0f - INFINITY);
+        float max = (kpr_f32_neg((INFINITY)));
         while (i < len) {
-            uint32_t vk = i;
-            float x = a[vk];
-            float __anf0 = max;
-            float max_ = fmaxf(__anf0, x);
-            float __anf01 = max;
-            float y1 = expf((__anf01 - max_));
-            float y2 = expf((x - max_));
-            float __anf02 = sum;
-            float sum_ = ((__anf02 * y1) + y2);
+            float x = a[i];
+            float max_ = (fmaxf(max, x));
+            float y1 = (expf((max - max_)));
+            float y2 = (expf((x - max_)));
+            float sum_ = ((sum * y1) + y2);
             max = max_;
             sum = sum_;
-            uint32_t __anf03 = i;
-            i = (__anf03 + 1);
+            uint32_t __anf0 = i;
+            i = (__anf0 + 1);
         }
-        float x_1 = a[gid];
-        float y = (expf((x_1 - max)) / sum);
+        float y = ((expf((a[gid] - max))) / sum);
         b[gid] = y;
     }
 }
@@ -44,43 +39,39 @@ __global__ __launch_bounds__(1024) static void
 Kuiper_Example_OnlineSoftmax__testh_kernel_1(
     uint32_t len, custard_f16 *a, custard_f16 *b)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < len) {
         uint32_t i = 0;
         custard_f16 sum = CUSTARD_F16_LIT(0U);
-        custard_f16 max = custard_f16_sub(CUSTARD_F16_LIT(0U), HLF_INFINITY);
+        custard_f16 max = (kpr_f16_neg((HLF_INFINITY)));
         while (i < len) {
-            uint32_t vk = i;
-            custard_f16 x = a[vk];
-            custard_f16 __anf0 = max;
-            custard_f16 max_ = kpr_hfmax(__anf0, x);
-            custard_f16 __anf01 = max;
-            custard_f16 y1 = hexp(custard_f16_sub(__anf01, max_));
-            custard_f16 y2 = hexp(custard_f16_sub(x, max_));
-            custard_f16 __anf02 = sum;
-            custard_f16 sum_ =
-                custard_f16_add(custard_f16_mul(__anf02, y1), y2);
+            custard_f16 x = a[i];
+            custard_f16 max_ = (kpr_hfmax(max, x));
+            custard_f16 y1 = (hexp(custard_f16_sub(max, max_)));
+            custard_f16 y2 = (hexp(custard_f16_sub(x, max_)));
+            custard_f16 sum_ = custard_f16_add(custard_f16_mul(sum, y1), y2);
             max = max_;
             sum = sum_;
-            uint32_t __anf03 = i;
-            i = (__anf03 + 1);
+            uint32_t __anf0 = i;
+            i = (__anf0 + 1);
         }
-        custard_f16 x_1 = a[gid];
-        custard_f16 y = custard_f16_div(hexp(custard_f16_sub(x_1, max)), sum);
+        custard_f16 y =
+            custard_f16_div((hexp(custard_f16_sub(a[gid], max))), sum);
         b[gid] = y;
     }
 }
 
 void Kuiper_Example_OnlineSoftmax__test(uint32_t len, float *a, float *b)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if ((len % 1024) != 0)
+    if ((len % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Kuiper_Example_OnlineSoftmax__test_kernel_0,
         ((len / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, len, a,
         b);
@@ -91,12 +82,13 @@ void Kuiper_Example_OnlineSoftmax__test(uint32_t len, float *a, float *b)
 void Kuiper_Example_OnlineSoftmax__testh(
     uint32_t len, custard_f16 *a, custard_f16 *b)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if ((len % 1024) != 0)
+    if ((len % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Kuiper_Example_OnlineSoftmax__testh_kernel_1,
         ((len / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, len, a,
         b);

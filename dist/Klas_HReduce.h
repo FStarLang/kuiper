@@ -20,33 +20,6 @@
 extern "C" {
 #endif
 
-typedef struct FStar_Pervasives_Native_tuple2__float16_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit;
-typedef struct FStar_Pervasives_Native_tuple2__float32_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit;
-typedef struct FStar_Pervasives_Native_tuple2__float64_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit;
-typedef struct FStar_Pervasives_Native_tuple2__uint32_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__uint32_ptr_unit;
-typedef struct FStar_Pervasives_Native_tuple2__uint64_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__uint64_ptr_unit;
-
-struct FStar_Pervasives_Native_tuple2__float16_ptr_unit_s {
-    custard_f16 *_1;
-};
-struct FStar_Pervasives_Native_tuple2__float32_ptr_unit_s {
-    float *_1;
-};
-struct FStar_Pervasives_Native_tuple2__float64_ptr_unit_s {
-    double *_1;
-};
-struct FStar_Pervasives_Native_tuple2__uint32_ptr_unit_s {
-    uint32_t *_1;
-};
-struct FStar_Pervasives_Native_tuple2__uint64_ptr_unit_s {
-    uint64_t *_1;
-};
-
 custard_f16 Klas_HReduce_reduce_f16_plus(
     uint32_t nth, uint32_t lena, custard_f16 *a);
 float Klas_HReduce_reduce_f32_plus(uint32_t nth, uint32_t lena, float *a);

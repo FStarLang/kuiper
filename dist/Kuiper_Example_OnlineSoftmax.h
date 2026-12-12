@@ -8,6 +8,7 @@
 #include <string.h>
 
 #include "kuiper.h"
+#include "kuiper/float_bits.h"
 #include "math.h"
 #include "kuiper/math.h"
 #include "kuiper/tensorcores.h"

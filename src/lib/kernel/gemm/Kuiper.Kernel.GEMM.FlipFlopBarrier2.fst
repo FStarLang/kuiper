@@ -56,7 +56,7 @@ fn split_array2_into_strided_chunks
   fn aux (tid : natlt nthr)
     requires
       forall+ (ij : (natlt rows & natlt cols){CV.in_chunk (chunk et #_ #hvc) rows cols nthr tid ij}).
-        tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2)
+        pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2)
     ensures
       own_strided_chunks m em nthr tid
   {
@@ -86,10 +86,10 @@ fn join_array2_from_strided_chunks
   forevery_map
     (fun tid -> own_strided_chunks m em nthr tid)
     (fun tid -> forall+ (ij : (natlt rows & natlt cols){CV.in_chunk (chunk et #_ #hvc) rows cols nthr tid ij}).
-        tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2))
+        pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2))
     fn tid { unfold own_strided_chunks m em nthr tid };
   forevery_join_or_n (fun (tid : natlt nthr) ij -> CV.in_chunk (chunk et #_ #hvc) rows cols nthr tid ij)
-    (fun ij -> tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2));
+    (fun ij -> pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2));
   Classical.forall_intro (CV.in_chunk_covers_all (chunk et #_ #hvc) rows cols nthr);
   Classical.forall_intro_3 (fun ij tid1 -> Classical.move_requires
                              (CV.in_chunk_no_overlap (chunk et #_ #hvc) rows cols nthr ij tid1));
@@ -138,8 +138,8 @@ fn join_array2_from_strided_chunks_underspec
       unfold own_strided_chunks m (ff tid) nthr tid;
       forevery_map
         #(ij : (natlt rows & natlt cols){CV.in_chunk (chunk et #_ #hvc) rows cols nthr tid ij})
-        (fun ij -> tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 (ff tid) ij._1 ij._2))
-        (fun ij -> tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em' ij._1 ij._2))
+        (fun ij -> pts_to_cell m (idx2 ij._1 ij._2) (acc2 (ff tid) ij._1 ij._2))
+        (fun ij -> pts_to_cell m (idx2 ij._1 ij._2) (acc2 em' ij._1 ij._2))
         fn ij { () };
       fold own_strided_chunks m em' nthr tid;
     };
@@ -295,6 +295,14 @@ fn even_barrier_p_to_q
       live_strided_chunks (from_array l1 sar1) nthr tid) _;
 }
 
+(* [it < 2 * n ==> it / 2 < n].  Triggered, because it is needed to typecheck
+   [it/2] as an index in the specs below, where no explicit call can be made;
+   Z3 no longer finds this division bound on its own there. *)
+let half_lt_pat (it n : nat)
+  : Lemma (requires it < 2 * n) (ensures 0 <= it / 2 /\ it / 2 < n)
+          [SMTPat (it / 2); SMTPat (2 * n)]
+  = ()
+
 #push-options "--z3rlimit 80"
 ghost
 fn odd_barrier_p_to_q
@@ -328,6 +336,7 @@ fn odd_barrier_p_to_q
       bp_sharing (from_array l1 sar1) (ematrix_subtile eA bm bk (bid/(cols/bn)) (it/2)) nthr **
       bp_sharing (from_array l2 sar2) (ematrix_subtile eB bk bn (it/2) (bid%(cols/bn))) nthr
 {
+  half_lt_pat it (shared / bk);
   forevery_unzip _ _;
   own_strided_chunks_to_bp_sharing l1 sar1 _ nthr;
   own_strided_chunks_to_bp_sharing l2 sar2 _ nthr;
@@ -339,6 +348,17 @@ fn odd_barrier_p_to_q
 #pop-options
 
 (* ---- Main barrier_p_to_q_transform ---- *)
+
+(* The barrier guard [2 * shared / bk] equals [2 * (shared / bk)] when bk divides shared. *)
+#push-options "--fuel 0 --ifuel 0"
+let two_mul_div_exact (shared : nat) (bk : pos)
+  : Lemma (requires shared % bk = 0) (ensures 2 * shared / bk == 2 * (shared / bk))
+  = FStar.Math.Lemmas.lemma_div_exact shared bk;
+    FStar.Math.Lemmas.paren_mul_right 2 (shared / bk) bk;
+    FStar.Math.Lemmas.swap_mul bk (shared / bk);
+    FStar.Math.Lemmas.multiple_division_lemma (2 * (shared / bk)) bk
+#pop-options
+
 
 ghost
 fn barrier_p_to_q_transform
@@ -370,6 +390,8 @@ fn barrier_p_to_q_transform
     forall+ (tid : natlt nthr).
       barrier_q eA eB (from_array l1 sar1) (from_array l2 sar2) nthr bid it tid
 {
+  two_mul_div_exact shared bk;
+  div_lt_mul_pat bid (rows/bm) (cols/bn);
   if (it >= 2 * (shared / bk)) {
     forevery_map
       (fun (tid : natlt nthr) ->

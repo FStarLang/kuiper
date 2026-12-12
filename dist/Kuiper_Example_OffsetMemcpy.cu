@@ -18,7 +18,8 @@ uint64_t Kuiper_Example_OffsetMemcpy_main(void)
     src[5] = 60;
     src[6] = 70;
     src[7] = 80;
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 8U));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 8U)));
     uint64_t *ga = (uint64_t *) tmp1;
     uint64_t *zeros = (uint64_t *) malloc(8 * sizeof(uint64_t));
     if (zeros == NULL) {
@@ -27,9 +28,9 @@ uint64_t Kuiper_Example_OffsetMemcpy_main(void)
     for (size_t _ci2 = 0; _ci2 < (size_t) 8; _ci2++) {
         zeros[_ci2] = 0;
     }
-    KPR_MEMCPY_H2D(ga, zeros, (((uint32_t) 8U) * ((uint32_t) 8U)));
+    KPR_MEMCPY_H2D(ga, zeros, ((uint64_t) 8 * (uint64_t) 8));
     free(zeros);
-    KPR_MEMCPY_H2D((ga + 2), (src + 1), (((uint32_t) 8U) * ((uint32_t) 3U)));
+    KPR_MEMCPY_H2D((ga + 2), (src + 1), ((uint64_t) 8 * (uint64_t) 3));
     free(src);
     uint64_t *dst = (uint64_t *) malloc(8 * sizeof(uint64_t));
     if (dst == NULL) {
@@ -38,7 +39,7 @@ uint64_t Kuiper_Example_OffsetMemcpy_main(void)
     for (size_t _ci3 = 0; _ci3 < (size_t) 8; _ci3++) {
         dst[_ci3] = 0;
     }
-    KPR_MEMCPY_D2H((dst + 3), (ga + 2), (((uint32_t) 8U) * ((uint32_t) 3U)));
+    KPR_MEMCPY_D2H((dst + 3), (ga + 2), ((uint64_t) 8 * (uint64_t) 3));
     KPR_GPU_FREE(ga);
     uint64_t r0 = dst[3];
     uint64_t r1 = dst[4];

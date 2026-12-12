@@ -3,18 +3,15 @@
 
 uint32_t Kuiper_Example_ArrayView_Test_EvenOdds_foo_even(uint32_t *a)
 {
-    uint32_t ni = 20;
-    return a[ni];
+    return a[20];
 }
 
 uint32_t Kuiper_Example_ArrayView_Test_EvenOdds_foo_odd(uint32_t *a)
 {
-    uint32_t ni = 21;
-    return a[ni];
+    return a[21];
 }
 
 void Kuiper_Example_ArrayView_Test_EvenOdds_foo_odd_modify(uint32_t *a)
 {
-    uint32_t ni = 21;
-    a[ni] = 42;
+    a[21] = 42;
 }

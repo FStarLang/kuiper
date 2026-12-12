@@ -31,8 +31,9 @@ let _helper (et st : Type) (vw : aview et st)
           [SMTPat (len vw)]
   = ()
 
+(* Not an instance: it would match every container goal. *)
 unfold
-instance is_container_view_igm (#et:Type) (#st:Type0)
+let is_container_view_igm (#et:Type) (#st:Type0)
   (vw : aview et st)
   : container st vw.iview.ait et
   = vw.ctn
@@ -165,12 +166,12 @@ let ai_to_ci
 
 (* Operating over the abstract view. *)
 
-let is_full_view #et #st (vw : aview et st) : prop =
-  IView.is_full_view vw.iview
+let is_full #et #st (vw : aview et st) : prop =
+  IView.is_full vw.iview
 
 let to_seq
   (#a:Type) (#st : Type0)
-  (vw : aview a st { is_full_view vw })
+  (vw : aview a st { is_full vw })
   (v : st)
   : GTot (lseq a (len vw))
   = Seq.init_ghost (len vw) fun (i : natlt (len vw)) ->
@@ -184,34 +185,34 @@ let from_seq
   = vw.ctn.from_fun (fun i -> s @! it_to_nat vw i)
 
 val to_from (#a #st : Type)
-  (vw : aview a st { is_full_view vw })
+  (vw : aview a st { is_full vw })
   (s : lseq a (len vw))
   : Lemma (ensures to_seq vw (from_seq vw s) == s)
           [SMTPat (to_seq vw (from_seq vw s))]
 
 val from_to (#a #st : Type)
-  (vw : aview a st { is_full_view vw })
+  (vw : aview a st { is_full vw })
   (v : st)
   : Lemma (ensures from_seq vw (to_seq vw v) == v)
           [SMTPat (from_seq vw (to_seq vw v))]
 
 val to_seq_upd (#a #st : Type)
-  (vw : aview a st { is_full_view vw })
+  (vw : aview a st { is_full vw })
   (v : st)
   (i : vw.iview.ait)
   (x : a)
   : Lemma (ensures to_seq vw (vw.ctn.upd v i x) == Seq.upd (to_seq vw v) (it_to_nat vw i) x)
           [SMTPat (to_seq vw (vw.ctn.upd v i x))]
 
-let sum_aview
+let sum_view
   (#et : Type) (#st1 #st2 : Type)
   (vw1 : aview et st1)
   (vw2 : aview et st2)
   (#_ : squash (no_overlap vw1.iview.step.imap.f vw2.iview.step.imap.f))
   : aview et (st1 & st2) =
 {
-  iview = sum_aiview vw1.iview vw2.iview;
-  ctn   = solve;
+  iview = sum_view vw1.iview vw2.iview;
+  ctn   = Kuiper.Container.container_prod vw1.ctn vw2.ctn;
 }
 
 let no_overlap_fam
@@ -229,5 +230,5 @@ let sum_aview_fam
   : aview et (natlt n ^->> st) =
 {
   iview = sum_aiview_fam n (fun i -> (vws i).iview);
-  ctn   = solve;
+  ctn   = Kuiper.Container.dep_ghost_map_container _ _ _ _ #(fun i -> (vws i).ctn);
 }

@@ -12,8 +12,8 @@ Kuiper_Example_Async_GEMM_main_kernel_2(float *s1, float *s2, float *r);
 __global__ __launch_bounds__(1024) static void
 Kuiper_Example_Async_GEMM_main_kernel_0(float *a, float *b, float *s1)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < 1048576U) {
         uint32_t rest = (gid / 1);
@@ -29,11 +29,10 @@ Kuiper_Example_Async_GEMM_main_kernel_0(float *a, float *b, float *s1)
             uint32_t ni1 = ((vk * 1024) + tcol);
             float __anf0 = b[ni1];
             sum = (__anf2 + (__anf1 * __anf0));
-            uint32_t __anf01 = k;
-            k = (__anf01 + 1);
+            k = (k + 1);
         }
-        uint32_t ni1_1 = ((trow * 1024) + tcol);
-        s1[ni1_1] = sum;
+        uint32_t ni_1 = ((trow * 1024) + tcol);
+        s1[ni_1] = sum;
     }
 }
 
@@ -41,8 +40,8 @@ Kuiper_Example_Async_GEMM_main_kernel_0(float *a, float *b, float *s1)
 __global__ __launch_bounds__(1024) static void
 Kuiper_Example_Async_GEMM_main_kernel_1(float *c, float *d, float *s2)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < 1048576U) {
         uint32_t rest = (gid / 1);
@@ -58,11 +57,10 @@ Kuiper_Example_Async_GEMM_main_kernel_1(float *c, float *d, float *s2)
             uint32_t ni1 = ((vk * 1024) + tcol);
             float __anf0 = d[ni1];
             sum = (__anf2 + (__anf1 * __anf0));
-            uint32_t __anf01 = k;
-            k = (__anf01 + 1);
+            k = (k + 1);
         }
-        uint32_t ni1_1 = ((trow * 1024) + tcol);
-        s2[ni1_1] = sum;
+        uint32_t ni_1 = ((trow * 1024) + tcol);
+        s2[ni_1] = sum;
     }
 }
 
@@ -70,8 +68,8 @@ Kuiper_Example_Async_GEMM_main_kernel_1(float *c, float *d, float *s2)
 __global__ __launch_bounds__(1024) static void
 Kuiper_Example_Async_GEMM_main_kernel_2(float *s1, float *s2, float *r)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < 1048576U) {
         uint32_t rest = (gid / 1);
@@ -87,32 +85,31 @@ Kuiper_Example_Async_GEMM_main_kernel_2(float *s1, float *s2, float *r)
             uint32_t ni1 = ((vk * 1024) + tcol);
             float __anf0 = s2[ni1];
             sum = (__anf2 + (__anf1 * __anf0));
-            uint32_t __anf01 = k;
-            k = (__anf01 + 1);
+            k = (k + 1);
         }
-        uint32_t ni1_1 = ((trow * 1024) + tcol);
-        r[ni1_1] = sum;
+        uint32_t ni_1 = ((trow * 1024) + tcol);
+        r[ni_1] = sum;
     }
 }
 
 void Kuiper_Example_Async_GEMM_main(
     float *a, float *b, float *c, float *d, float *r)
 {
-    cudaStream_t str1 = KPR_FRESH_STREAM();
-    cudaStream_t str2 = KPR_FRESH_STREAM();
+    cudaStream_t str1 = (KPR_FRESH_STREAM());
+    cudaStream_t str2 = (KPR_FRESH_STREAM());
     uint8_t *tmp =
-        (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1048576U));
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1048576U)));
     float *s1 = (float *) tmp;
     KPR_KCALL(Kuiper_Example_Async_GEMM_main_kernel_0, ((uint32_t) 1024U),
         ((uint32_t) 1024U), ((uint32_t) 0U), str1, a, b, s1);
     uint8_t *tmp1 =
-        (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1048576U));
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1048576U)));
     float *s2 = (float *) tmp1;
     KPR_KCALL(Kuiper_Example_Async_GEMM_main_kernel_1, ((uint32_t) 1024U),
         ((uint32_t) 1024U), ((uint32_t) 0U), str2, c, d, s2);
     KPR_MUST_stream_sync(str1);
     KPR_MUST_stream_sync(str2);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Async_GEMM_main_kernel_2, ((uint32_t) 1024U),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, s1, s2, r);
     KPR_MUST_stream_sync(s);

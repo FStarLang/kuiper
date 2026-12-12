@@ -6,9 +6,9 @@ bool Kuiper_Example_FloatEquality_ieee_f16(custard_f16 x, custard_f16 y)
     return custard_f16_eq(x, y);
 }
 
-bool Kuiper_Example_FloatEquality_bits_f16(custard_f16 x, custard_f16 eta)
+bool Kuiper_Example_FloatEquality_bits_f16(custard_f16 x, custard_f16 y)
 {
-    return kpr_f16_bit_eq(x, eta);
+    return (kpr_f16_bit_eq(x, y));
 }
 
 bool Kuiper_Example_FloatEquality_eq_f16(custard_f16 x, custard_f16 y)
@@ -21,9 +21,9 @@ bool Kuiper_Example_FloatEquality_ieee_bf16(custard_bf16 x, custard_bf16 y)
     return custard_bf16_eq(x, y);
 }
 
-bool Kuiper_Example_FloatEquality_bits_bf16(custard_bf16 x, custard_bf16 eta)
+bool Kuiper_Example_FloatEquality_bits_bf16(custard_bf16 x, custard_bf16 y)
 {
-    return kpr_bf16_bit_eq(x, eta);
+    return (kpr_bf16_bit_eq(x, y));
 }
 
 bool Kuiper_Example_FloatEquality_eq_bf16(custard_bf16 x, custard_bf16 y)
@@ -36,9 +36,9 @@ bool Kuiper_Example_FloatEquality_ieee_f32(float x, float y)
     return (x == y);
 }
 
-bool Kuiper_Example_FloatEquality_bits_f32(float x, float eta)
+bool Kuiper_Example_FloatEquality_bits_f32(float x, float y)
 {
-    return kpr_f32_bit_eq(x, eta);
+    return (kpr_f32_bit_eq(x, y));
 }
 
 bool Kuiper_Example_FloatEquality_eq_f32(float x, float y) { return (x == y); }
@@ -57,9 +57,9 @@ bool Kuiper_Example_FloatEquality_ieee_f64(double x, double y)
     return (x == y);
 }
 
-bool Kuiper_Example_FloatEquality_bits_f64(double x, double eta)
+bool Kuiper_Example_FloatEquality_bits_f64(double x, double y)
 {
-    return kpr_f64_bit_eq(x, eta);
+    return (kpr_f64_bit_eq(x, y));
 }
 
 bool Kuiper_Example_FloatEquality_eq_f64(double x, double y)

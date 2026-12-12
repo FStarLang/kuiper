@@ -10,24 +10,13 @@ Kuiper_Example_TMap_incr_all_1d2_kernel_1(uint32_t *a);
 __global__ __launch_bounds__(1024) static void
 Kuiper_Example_TMap_incr_all_1d_kernel_0(uint32_t *a)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < 1024) {
-        uint32_t ni;
-        FStar_Pervasives_Native_tuple2__uintsize_unit _ct1;
-        uint32_t major = (gid / 1);
-        _ct1 = (FStar_Pervasives_Native_tuple2__uintsize_unit) {._1 = major};
-        FStar_Pervasives_Native_tuple2__uintsize_unit _cs2 = _ct1;
-        ni = _cs2._1;
-        uint32_t x = a[ni];
-        uint32_t __anf0 = (1 + x);
-        uint32_t ni1;
-        FStar_Pervasives_Native_tuple2__uintsize_unit _ct3;
-        uint32_t major_1 = (gid / 1);
-        _ct3 = (FStar_Pervasives_Native_tuple2__uintsize_unit) {._1 = major_1};
-        FStar_Pervasives_Native_tuple2__uintsize_unit _cs4 = _ct3;
-        ni1 = _cs4._1;
+        uint32_t ni = (gid / 1);
+        uint32_t __anf0 = (1 + a[ni]);
+        uint32_t ni1 = (gid / 1);
         a[ni1] = __anf0;
     }
 }
@@ -36,43 +25,42 @@ Kuiper_Example_TMap_incr_all_1d_kernel_0(uint32_t *a)
 __global__ __launch_bounds__(1024) static void
 Kuiper_Example_TMap_incr_all_1d2_kernel_1(uint32_t *a)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < 1048576U) {
         uint32_t ni;
         FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _ct1;
         uint32_t major = (gid / 1024);
         uint32_t minor = (gid % 1024);
-        FStar_Pervasives_Native_tuple2__uintsize_unit _ct2;
         uint32_t major1 = (minor / 1);
-        _ct2 = (FStar_Pervasives_Native_tuple2__uintsize_unit) {._1 = major1};
+        FStar_Pervasives_Native_tuple2__uintsize_unit rest =
+            (FStar_Pervasives_Native_tuple2__uintsize_unit) {._1 = major1};
         _ct1 = (FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit) {
-            ._1 = major, ._2 = _ct2};
-        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _cs3 =
+            ._1 = major, ._2 = rest};
+        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _cs2 =
             _ct1;
-        ni = ((_cs3._1 * 1024) + _cs3._2._1);
-        uint32_t x = a[ni];
-        uint32_t __anf0 = (1 + x);
+        ni = ((_cs2._1 * 1024) + _cs2._2._1);
+        uint32_t __anf0 = (1 + a[ni]);
         uint32_t ni1;
-        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _ct4;
+        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _ct3;
         uint32_t major_1 = (gid / 1024);
         uint32_t minor_1 = (gid % 1024);
-        FStar_Pervasives_Native_tuple2__uintsize_unit _ct5;
         uint32_t major1_1 = (minor_1 / 1);
-        _ct5 = (FStar_Pervasives_Native_tuple2__uintsize_unit) {._1 = major1_1};
-        _ct4 = (FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit) {
-            ._1 = major_1, ._2 = _ct5};
-        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _cs6 =
-            _ct4;
-        ni1 = ((_cs6._1 * 1024) + _cs6._2._1);
+        FStar_Pervasives_Native_tuple2__uintsize_unit rest_1 =
+            (FStar_Pervasives_Native_tuple2__uintsize_unit) {._1 = major1_1};
+        _ct3 = (FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit) {
+            ._1 = major_1, ._2 = rest_1};
+        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _cs4 =
+            _ct3;
+        ni1 = ((_cs4._1 * 1024) + _cs4._2._1);
         a[ni1] = __anf0;
     }
 }
 
 void Kuiper_Example_TMap_incr_all_1d(uint32_t *a)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_TMap_incr_all_1d_kernel_0, ((uint32_t) 1U),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, a);
     KPR_MUST_stream_sync(s);
@@ -81,7 +69,7 @@ void Kuiper_Example_TMap_incr_all_1d(uint32_t *a)
 
 void Kuiper_Example_TMap_incr_all_1d2(uint32_t *a)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_TMap_incr_all_1d2_kernel_1, ((uint32_t) 1024U),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, a);
     KPR_MUST_stream_sync(s);

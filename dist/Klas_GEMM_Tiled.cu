@@ -87,8 +87,8 @@ __global__ static void Klas_GEMM_Tiled_g_matmul_f32_rrr_kernel_0(uint32_t nn,
     uint32_t tile, uint32_t kk, float *gA, float *gB, uint32_t k, uint32_t n,
     float *gC)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -111,484 +111,7 @@ __global__ static void Klas_GEMM_Tiled_g_matmul_f32_rrr_kernel_0(uint32_t nn,
                 ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
             float __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        float s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ static void Klas_GEMM_Tiled_g_matmul_f64_rrr_kernel_1(uint32_t nn,
-    uint32_t tile, uint32_t kk, double *gA, double *gB, uint32_t k, uint32_t n,
-    double *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / tile);
-    uint32_t bcol = (tid % tile);
-    double sum = 0.0;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        double sum1 = 0.0;
-        while (k1 < tile) {
-            uint32_t vk = k1;
-            double __anf2 = sum1;
-            uint32_t ni =
-                ((((mrow * tile) + brow) * k) + ((__anf0 * tile) + vk));
-            double __anf1 = gA[ni];
-            uint32_t ni1 =
-                ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
-            double __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        double s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ static void Klas_GEMM_Tiled_g_matmul_u32_rrr_kernel_2(uint32_t nn,
-    uint32_t tile, uint32_t kk, uint32_t *gA, uint32_t *gB, uint32_t k,
-    uint32_t n, uint32_t *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / tile);
-    uint32_t bcol = (tid % tile);
-    uint32_t sum = 0;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        uint32_t sum1 = 0;
-        while (k1 < tile) {
-            uint32_t vk = k1;
-            uint32_t __anf2 = sum1;
-            uint32_t ni =
-                ((((mrow * tile) + brow) * k) + ((__anf0 * tile) + vk));
-            uint32_t __anf1 = gA[ni];
-            uint32_t ni1 =
-                ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
-            uint32_t __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        uint32_t s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ static void Klas_GEMM_Tiled_g_matmul_u64_rrr_kernel_3(uint32_t nn,
-    uint32_t tile, uint32_t kk, uint64_t *gA, uint64_t *gB, uint32_t k,
-    uint32_t n, uint64_t *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / tile);
-    uint32_t bcol = (tid % tile);
-    uint64_t sum = 0;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        uint64_t sum1 = 0;
-        while (k1 < tile) {
-            uint32_t vk = k1;
-            uint64_t __anf2 = sum1;
-            uint32_t ni =
-                ((((mrow * tile) + brow) * k) + ((__anf0 * tile) + vk));
-            uint64_t __anf1 = gA[ni];
-            uint32_t ni1 =
-                ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
-            uint64_t __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        uint64_t s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ __launch_bounds__(1024) static void
-Klas_GEMM_Tiled_g_matmul_f32_tile32_rrr_kernel_4(uint32_t nn, uint32_t kk,
-    float *gA, float *gB, uint32_t k, uint32_t n, float *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / 32);
-    uint32_t bcol = (tid % 32);
-    float sum = 0.0f;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        float sum1 = 0.0f;
-        while (k1 < 32) {
-            uint32_t vk = k1;
-            float __anf2 = sum1;
-            uint32_t ni = ((((mrow * 32) + brow) * k) + ((__anf0 * 32) + vk));
-            float __anf1 = gA[ni];
-            uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
-            float __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        float s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ __launch_bounds__(1024) static void
-Klas_GEMM_Tiled_g_matmul_f64_tile32_rrr_kernel_5(uint32_t nn, uint32_t kk,
-    double *gA, double *gB, uint32_t k, uint32_t n, double *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / 32);
-    uint32_t bcol = (tid % 32);
-    double sum = 0.0;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        double sum1 = 0.0;
-        while (k1 < 32) {
-            uint32_t vk = k1;
-            double __anf2 = sum1;
-            uint32_t ni = ((((mrow * 32) + brow) * k) + ((__anf0 * 32) + vk));
-            double __anf1 = gA[ni];
-            uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
-            double __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        double s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ __launch_bounds__(1024) static void
-Klas_GEMM_Tiled_g_matmul_u32_tile32_rrr_kernel_6(uint32_t nn, uint32_t kk,
-    uint32_t *gA, uint32_t *gB, uint32_t k, uint32_t n, uint32_t *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / 32);
-    uint32_t bcol = (tid % 32);
-    uint32_t sum = 0;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        uint32_t sum1 = 0;
-        while (k1 < 32) {
-            uint32_t vk = k1;
-            uint32_t __anf2 = sum1;
-            uint32_t ni = ((((mrow * 32) + brow) * k) + ((__anf0 * 32) + vk));
-            uint32_t __anf1 = gA[ni];
-            uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
-            uint32_t __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        uint32_t s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ __launch_bounds__(1024) static void
-Klas_GEMM_Tiled_g_matmul_u64_tile32_rrr_kernel_7(uint32_t nn, uint32_t kk,
-    uint64_t *gA, uint64_t *gB, uint32_t k, uint32_t n, uint64_t *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / 32);
-    uint32_t bcol = (tid % 32);
-    uint64_t sum = 0;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        uint64_t sum1 = 0;
-        while (k1 < 32) {
-            uint32_t vk = k1;
-            uint64_t __anf2 = sum1;
-            uint32_t ni = ((((mrow * 32) + brow) * k) + ((__anf0 * 32) + vk));
-            uint64_t __anf1 = gA[ni];
-            uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
-            uint64_t __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        uint64_t s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ __launch_bounds__(256) static void
-Klas_GEMM_Tiled_g_matmul_f32_tile16_rrr_kernel_8(uint32_t nn, uint32_t kk,
-    float *gA, float *gB, uint32_t k, uint32_t n, float *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / 16);
-    uint32_t bcol = (tid % 16);
-    float sum = 0.0f;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        float sum1 = 0.0f;
-        while (k1 < 16) {
-            uint32_t vk = k1;
-            float __anf2 = sum1;
-            uint32_t ni = ((((mrow * 16) + brow) * k) + ((__anf0 * 16) + vk));
-            float __anf1 = gA[ni];
-            uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
-            float __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        float s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ __launch_bounds__(256) static void
-Klas_GEMM_Tiled_g_matmul_f64_tile16_rrr_kernel_9(uint32_t nn, uint32_t kk,
-    double *gA, double *gB, uint32_t k, uint32_t n, double *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / 16);
-    uint32_t bcol = (tid % 16);
-    double sum = 0.0;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        double sum1 = 0.0;
-        while (k1 < 16) {
-            uint32_t vk = k1;
-            double __anf2 = sum1;
-            uint32_t ni = ((((mrow * 16) + brow) * k) + ((__anf0 * 16) + vk));
-            double __anf1 = gA[ni];
-            uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
-            double __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        double s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ __launch_bounds__(256) static void
-Klas_GEMM_Tiled_g_matmul_u32_tile16_rrr_kernel_10(uint32_t nn, uint32_t kk,
-    uint32_t *gA, uint32_t *gB, uint32_t k, uint32_t n, uint32_t *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / 16);
-    uint32_t bcol = (tid % 16);
-    uint32_t sum = 0;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        uint32_t sum1 = 0;
-        while (k1 < 16) {
-            uint32_t vk = k1;
-            uint32_t __anf2 = sum1;
-            uint32_t ni = ((((mrow * 16) + brow) * k) + ((__anf0 * 16) + vk));
-            uint32_t __anf1 = gA[ni];
-            uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
-            uint32_t __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        uint32_t s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ __launch_bounds__(256) static void
-Klas_GEMM_Tiled_g_matmul_u64_tile16_rrr_kernel_11(uint32_t nn, uint32_t kk,
-    uint64_t *gA, uint64_t *gB, uint32_t k, uint32_t n, uint64_t *gC)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / 16);
-    uint32_t bcol = (tid % 16);
-    uint64_t sum = 0;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        uint64_t sum1 = 0;
-        while (k1 < 16) {
-            uint32_t vk = k1;
-            uint64_t __anf2 = sum1;
-            uint32_t ni = ((((mrow * 16) + brow) * k) + ((__anf0 * 16) + vk));
-            uint64_t __anf1 = gA[ni];
-            uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
-            uint64_t __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
-        }
-        uint64_t s = sum;
-        sum = (s + sum1);
-        uint32_t __anf02_1 = bk;
-        bk = (__anf02_1 + 1);
-    }
-    uint32_t ni1_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
-    gC[ni1_1] = sum;
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ static void Klas_GEMM_Tiled_g_gemm_f32_rrr_kernel_12(uint32_t nn,
-    uint32_t tile, uint32_t kk, float *gA, float *gB, uint32_t k, uint32_t n,
-    float *gC, float beta, float alpha)
-{
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    uint32_t rest = (bid / 1);
-    uint32_t mrow = (rest / nn);
-    uint32_t mcol = (rest % nn);
-    uint32_t brow = (tid / tile);
-    uint32_t bcol = (tid % tile);
-    float sum = 0.0f;
-    uint32_t bk = 0;
-    while (bk < kk) {
-        uint32_t __anf0 = bk;
-        uint32_t __anf01 = bk;
-        uint32_t k1 = 0;
-        float sum1 = 0.0f;
-        while (k1 < tile) {
-            uint32_t vk = k1;
-            float __anf2 = sum1;
-            uint32_t ni =
-                ((((mrow * tile) + brow) * k) + ((__anf0 * tile) + vk));
-            float __anf1 = gA[ni];
-            uint32_t ni1 =
-                ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
-            float __anf02 = gB[ni1];
-            sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         float s = sum;
         sum = (s + sum1);
@@ -596,8 +119,471 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_f32_rrr_kernel_12(uint32_t nn,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
-    float v0 = gC[ni_1];
-    float v1 = ((beta * v0) + (alpha * sum));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ static void Klas_GEMM_Tiled_g_matmul_f64_rrr_kernel_1(uint32_t nn,
+    uint32_t tile, uint32_t kk, double *gA, double *gB, uint32_t k, uint32_t n,
+    double *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / tile);
+    uint32_t bcol = (tid % tile);
+    double sum = 0.0;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        double sum1 = 0.0;
+        while (k1 < tile) {
+            uint32_t vk = k1;
+            double __anf2 = sum1;
+            uint32_t ni =
+                ((((mrow * tile) + brow) * k) + ((__anf0 * tile) + vk));
+            double __anf1 = gA[ni];
+            uint32_t ni1 =
+                ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
+            double __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        double s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ static void Klas_GEMM_Tiled_g_matmul_u32_rrr_kernel_2(uint32_t nn,
+    uint32_t tile, uint32_t kk, uint32_t *gA, uint32_t *gB, uint32_t k,
+    uint32_t n, uint32_t *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / tile);
+    uint32_t bcol = (tid % tile);
+    uint32_t sum = 0;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        uint32_t sum1 = 0;
+        while (k1 < tile) {
+            uint32_t vk = k1;
+            uint32_t __anf2 = sum1;
+            uint32_t ni =
+                ((((mrow * tile) + brow) * k) + ((__anf0 * tile) + vk));
+            uint32_t __anf1 = gA[ni];
+            uint32_t ni1 =
+                ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
+            uint32_t __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        uint32_t s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ static void Klas_GEMM_Tiled_g_matmul_u64_rrr_kernel_3(uint32_t nn,
+    uint32_t tile, uint32_t kk, uint64_t *gA, uint64_t *gB, uint32_t k,
+    uint32_t n, uint64_t *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / tile);
+    uint32_t bcol = (tid % tile);
+    uint64_t sum = 0;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        uint64_t sum1 = 0;
+        while (k1 < tile) {
+            uint32_t vk = k1;
+            uint64_t __anf2 = sum1;
+            uint32_t ni =
+                ((((mrow * tile) + brow) * k) + ((__anf0 * tile) + vk));
+            uint64_t __anf1 = gA[ni];
+            uint32_t ni1 =
+                ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
+            uint64_t __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        uint64_t s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ __launch_bounds__(1024) static void
+Klas_GEMM_Tiled_g_matmul_f32_tile32_rrr_kernel_4(uint32_t nn, uint32_t kk,
+    float *gA, float *gB, uint32_t k, uint32_t n, float *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / 32);
+    uint32_t bcol = (tid % 32);
+    float sum = 0.0f;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        float sum1 = 0.0f;
+        while (k1 < 32) {
+            uint32_t vk = k1;
+            float __anf2 = sum1;
+            uint32_t ni = ((((mrow * 32) + brow) * k) + ((__anf0 * 32) + vk));
+            float __anf1 = gA[ni];
+            uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
+            float __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        float s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ __launch_bounds__(1024) static void
+Klas_GEMM_Tiled_g_matmul_f64_tile32_rrr_kernel_5(uint32_t nn, uint32_t kk,
+    double *gA, double *gB, uint32_t k, uint32_t n, double *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / 32);
+    uint32_t bcol = (tid % 32);
+    double sum = 0.0;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        double sum1 = 0.0;
+        while (k1 < 32) {
+            uint32_t vk = k1;
+            double __anf2 = sum1;
+            uint32_t ni = ((((mrow * 32) + brow) * k) + ((__anf0 * 32) + vk));
+            double __anf1 = gA[ni];
+            uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
+            double __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        double s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ __launch_bounds__(1024) static void
+Klas_GEMM_Tiled_g_matmul_u32_tile32_rrr_kernel_6(uint32_t nn, uint32_t kk,
+    uint32_t *gA, uint32_t *gB, uint32_t k, uint32_t n, uint32_t *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / 32);
+    uint32_t bcol = (tid % 32);
+    uint32_t sum = 0;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        uint32_t sum1 = 0;
+        while (k1 < 32) {
+            uint32_t vk = k1;
+            uint32_t __anf2 = sum1;
+            uint32_t ni = ((((mrow * 32) + brow) * k) + ((__anf0 * 32) + vk));
+            uint32_t __anf1 = gA[ni];
+            uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
+            uint32_t __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        uint32_t s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ __launch_bounds__(1024) static void
+Klas_GEMM_Tiled_g_matmul_u64_tile32_rrr_kernel_7(uint32_t nn, uint32_t kk,
+    uint64_t *gA, uint64_t *gB, uint32_t k, uint32_t n, uint64_t *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / 32);
+    uint32_t bcol = (tid % 32);
+    uint64_t sum = 0;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        uint64_t sum1 = 0;
+        while (k1 < 32) {
+            uint32_t vk = k1;
+            uint64_t __anf2 = sum1;
+            uint32_t ni = ((((mrow * 32) + brow) * k) + ((__anf0 * 32) + vk));
+            uint64_t __anf1 = gA[ni];
+            uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
+            uint64_t __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        uint64_t s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ __launch_bounds__(256) static void
+Klas_GEMM_Tiled_g_matmul_f32_tile16_rrr_kernel_8(uint32_t nn, uint32_t kk,
+    float *gA, float *gB, uint32_t k, uint32_t n, float *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / 16);
+    uint32_t bcol = (tid % 16);
+    float sum = 0.0f;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        float sum1 = 0.0f;
+        while (k1 < 16) {
+            uint32_t vk = k1;
+            float __anf2 = sum1;
+            uint32_t ni = ((((mrow * 16) + brow) * k) + ((__anf0 * 16) + vk));
+            float __anf1 = gA[ni];
+            uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
+            float __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        float s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ __launch_bounds__(256) static void
+Klas_GEMM_Tiled_g_matmul_f64_tile16_rrr_kernel_9(uint32_t nn, uint32_t kk,
+    double *gA, double *gB, uint32_t k, uint32_t n, double *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / 16);
+    uint32_t bcol = (tid % 16);
+    double sum = 0.0;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        double sum1 = 0.0;
+        while (k1 < 16) {
+            uint32_t vk = k1;
+            double __anf2 = sum1;
+            uint32_t ni = ((((mrow * 16) + brow) * k) + ((__anf0 * 16) + vk));
+            double __anf1 = gA[ni];
+            uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
+            double __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        double s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ __launch_bounds__(256) static void
+Klas_GEMM_Tiled_g_matmul_u32_tile16_rrr_kernel_10(uint32_t nn, uint32_t kk,
+    uint32_t *gA, uint32_t *gB, uint32_t k, uint32_t n, uint32_t *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / 16);
+    uint32_t bcol = (tid % 16);
+    uint32_t sum = 0;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        uint32_t sum1 = 0;
+        while (k1 < 16) {
+            uint32_t vk = k1;
+            uint32_t __anf2 = sum1;
+            uint32_t ni = ((((mrow * 16) + brow) * k) + ((__anf0 * 16) + vk));
+            uint32_t __anf1 = gA[ni];
+            uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
+            uint32_t __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        uint32_t s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ __launch_bounds__(256) static void
+Klas_GEMM_Tiled_g_matmul_u64_tile16_rrr_kernel_11(uint32_t nn, uint32_t kk,
+    uint64_t *gA, uint64_t *gB, uint32_t k, uint32_t n, uint64_t *gC)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / 16);
+    uint32_t bcol = (tid % 16);
+    uint64_t sum = 0;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        uint64_t sum1 = 0;
+        while (k1 < 16) {
+            uint32_t vk = k1;
+            uint64_t __anf2 = sum1;
+            uint32_t ni = ((((mrow * 16) + brow) * k) + ((__anf0 * 16) + vk));
+            uint64_t __anf1 = gA[ni];
+            uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
+            uint64_t __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        uint64_t s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
+    gC[ni_1] = sum;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ static void Klas_GEMM_Tiled_g_gemm_f32_rrr_kernel_12(uint32_t nn,
+    uint32_t tile, uint32_t kk, float *gA, float *gB, uint32_t k, uint32_t n,
+    float *gC, float beta, float alpha)
+{
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    uint32_t rest = (bid / 1);
+    uint32_t mrow = (rest / nn);
+    uint32_t mcol = (rest % nn);
+    uint32_t brow = (tid / tile);
+    uint32_t bcol = (tid % tile);
+    float sum = 0.0f;
+    uint32_t bk = 0;
+    while (bk < kk) {
+        uint32_t __anf0 = bk;
+        uint32_t __anf01 = bk;
+        uint32_t k1 = 0;
+        float sum1 = 0.0f;
+        while (k1 < tile) {
+            uint32_t vk = k1;
+            float __anf2 = sum1;
+            uint32_t ni =
+                ((((mrow * tile) + brow) * k) + ((__anf0 * tile) + vk));
+            float __anf1 = gA[ni];
+            uint32_t ni1 =
+                ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
+            float __anf02 = gB[ni1];
+            sum1 = (__anf2 + (__anf1 * __anf02));
+            k1 = (k1 + 1);
+        }
+        float s = sum;
+        sum = (s + sum1);
+        uint32_t __anf02_1 = bk;
+        bk = (__anf02_1 + 1);
+    }
+    uint32_t ni_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
+    float v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
     gC[ni1_1] = v1;
 }
@@ -607,8 +593,8 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_f64_rrr_kernel_13(uint32_t nn,
     uint32_t tile, uint32_t kk, double *gA, double *gB, uint32_t k, uint32_t n,
     double *gC, double beta, double alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -631,8 +617,7 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_f64_rrr_kernel_13(uint32_t nn,
                 ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
             double __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         double s = sum;
         sum = (s + sum1);
@@ -640,8 +625,7 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_f64_rrr_kernel_13(uint32_t nn,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
-    double v0 = gC[ni_1];
-    double v1 = ((beta * v0) + (alpha * sum));
+    double v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
     gC[ni1_1] = v1;
 }
@@ -651,8 +635,8 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_u32_rrr_kernel_14(uint32_t nn,
     uint32_t tile, uint32_t kk, uint32_t *gA, uint32_t *gB, uint32_t k,
     uint32_t n, uint32_t *gC, uint32_t beta, uint32_t alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -675,8 +659,7 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_u32_rrr_kernel_14(uint32_t nn,
                 ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
             uint32_t __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         uint32_t s = sum;
         sum = (s + sum1);
@@ -684,8 +667,7 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_u32_rrr_kernel_14(uint32_t nn,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
-    uint32_t v0 = gC[ni_1];
-    uint32_t v1 = ((beta * v0) + (alpha * sum));
+    uint32_t v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
     gC[ni1_1] = v1;
 }
@@ -695,8 +677,8 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_u64_rrr_kernel_15(uint32_t nn,
     uint32_t tile, uint32_t kk, uint64_t *gA, uint64_t *gB, uint32_t k,
     uint32_t n, uint64_t *gC, uint64_t beta, uint64_t alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -719,8 +701,7 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_u64_rrr_kernel_15(uint32_t nn,
                 ((((__anf01 * tile) + vk) * n) + ((mcol * tile) + bcol));
             uint64_t __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         uint64_t s = sum;
         sum = (s + sum1);
@@ -728,8 +709,7 @@ __global__ static void Klas_GEMM_Tiled_g_gemm_u64_rrr_kernel_15(uint32_t nn,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
-    uint64_t v0 = gC[ni_1];
-    uint64_t v1 = ((beta * v0) + (alpha * sum));
+    uint64_t v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * tile) + brow) * n) + ((mcol * tile) + bcol));
     gC[ni1_1] = v1;
 }
@@ -740,8 +720,8 @@ Klas_GEMM_Tiled_g_gemm_f32_tile32_rrr_kernel_16(uint32_t nn, uint32_t kk,
     float *gA, float *gB, uint32_t k, uint32_t n, float *gC, float beta,
     float alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -762,8 +742,7 @@ Klas_GEMM_Tiled_g_gemm_f32_tile32_rrr_kernel_16(uint32_t nn, uint32_t kk,
             uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
             float __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         float s = sum;
         sum = (s + sum1);
@@ -771,8 +750,7 @@ Klas_GEMM_Tiled_g_gemm_f32_tile32_rrr_kernel_16(uint32_t nn, uint32_t kk,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
-    float v0 = gC[ni_1];
-    float v1 = ((beta * v0) + (alpha * sum));
+    float v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
     gC[ni1_1] = v1;
 }
@@ -783,8 +761,8 @@ Klas_GEMM_Tiled_g_gemm_f64_tile32_rrr_kernel_17(uint32_t nn, uint32_t kk,
     double *gA, double *gB, uint32_t k, uint32_t n, double *gC, double beta,
     double alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -805,8 +783,7 @@ Klas_GEMM_Tiled_g_gemm_f64_tile32_rrr_kernel_17(uint32_t nn, uint32_t kk,
             uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
             double __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         double s = sum;
         sum = (s + sum1);
@@ -814,8 +791,7 @@ Klas_GEMM_Tiled_g_gemm_f64_tile32_rrr_kernel_17(uint32_t nn, uint32_t kk,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
-    double v0 = gC[ni_1];
-    double v1 = ((beta * v0) + (alpha * sum));
+    double v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
     gC[ni1_1] = v1;
 }
@@ -826,8 +802,8 @@ Klas_GEMM_Tiled_g_gemm_u32_tile32_rrr_kernel_18(uint32_t nn, uint32_t kk,
     uint32_t *gA, uint32_t *gB, uint32_t k, uint32_t n, uint32_t *gC,
     uint32_t beta, uint32_t alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -848,8 +824,7 @@ Klas_GEMM_Tiled_g_gemm_u32_tile32_rrr_kernel_18(uint32_t nn, uint32_t kk,
             uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
             uint32_t __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         uint32_t s = sum;
         sum = (s + sum1);
@@ -857,8 +832,7 @@ Klas_GEMM_Tiled_g_gemm_u32_tile32_rrr_kernel_18(uint32_t nn, uint32_t kk,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
-    uint32_t v0 = gC[ni_1];
-    uint32_t v1 = ((beta * v0) + (alpha * sum));
+    uint32_t v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
     gC[ni1_1] = v1;
 }
@@ -869,8 +843,8 @@ Klas_GEMM_Tiled_g_gemm_u64_tile32_rrr_kernel_19(uint32_t nn, uint32_t kk,
     uint64_t *gA, uint64_t *gB, uint32_t k, uint32_t n, uint64_t *gC,
     uint64_t beta, uint64_t alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -891,8 +865,7 @@ Klas_GEMM_Tiled_g_gemm_u64_tile32_rrr_kernel_19(uint32_t nn, uint32_t kk,
             uint32_t ni1 = ((((__anf01 * 32) + vk) * n) + ((mcol * 32) + bcol));
             uint64_t __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         uint64_t s = sum;
         sum = (s + sum1);
@@ -900,8 +873,7 @@ Klas_GEMM_Tiled_g_gemm_u64_tile32_rrr_kernel_19(uint32_t nn, uint32_t kk,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
-    uint64_t v0 = gC[ni_1];
-    uint64_t v1 = ((beta * v0) + (alpha * sum));
+    uint64_t v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * 32) + brow) * n) + ((mcol * 32) + bcol));
     gC[ni1_1] = v1;
 }
@@ -912,8 +884,8 @@ Klas_GEMM_Tiled_g_gemm_f32_tile16_rrr_kernel_20(uint32_t nn, uint32_t kk,
     float *gA, float *gB, uint32_t k, uint32_t n, float *gC, float beta,
     float alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -934,8 +906,7 @@ Klas_GEMM_Tiled_g_gemm_f32_tile16_rrr_kernel_20(uint32_t nn, uint32_t kk,
             uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
             float __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         float s = sum;
         sum = (s + sum1);
@@ -943,8 +914,7 @@ Klas_GEMM_Tiled_g_gemm_f32_tile16_rrr_kernel_20(uint32_t nn, uint32_t kk,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
-    float v0 = gC[ni_1];
-    float v1 = ((beta * v0) + (alpha * sum));
+    float v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
     gC[ni1_1] = v1;
 }
@@ -955,8 +925,8 @@ Klas_GEMM_Tiled_g_gemm_f64_tile16_rrr_kernel_21(uint32_t nn, uint32_t kk,
     double *gA, double *gB, uint32_t k, uint32_t n, double *gC, double beta,
     double alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -977,8 +947,7 @@ Klas_GEMM_Tiled_g_gemm_f64_tile16_rrr_kernel_21(uint32_t nn, uint32_t kk,
             uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
             double __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         double s = sum;
         sum = (s + sum1);
@@ -986,8 +955,7 @@ Klas_GEMM_Tiled_g_gemm_f64_tile16_rrr_kernel_21(uint32_t nn, uint32_t kk,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
-    double v0 = gC[ni_1];
-    double v1 = ((beta * v0) + (alpha * sum));
+    double v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
     gC[ni1_1] = v1;
 }
@@ -998,8 +966,8 @@ Klas_GEMM_Tiled_g_gemm_u32_tile16_rrr_kernel_22(uint32_t nn, uint32_t kk,
     uint32_t *gA, uint32_t *gB, uint32_t k, uint32_t n, uint32_t *gC,
     uint32_t beta, uint32_t alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -1020,8 +988,7 @@ Klas_GEMM_Tiled_g_gemm_u32_tile16_rrr_kernel_22(uint32_t nn, uint32_t kk,
             uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
             uint32_t __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         uint32_t s = sum;
         sum = (s + sum1);
@@ -1029,8 +996,7 @@ Klas_GEMM_Tiled_g_gemm_u32_tile16_rrr_kernel_22(uint32_t nn, uint32_t kk,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
-    uint32_t v0 = gC[ni_1];
-    uint32_t v1 = ((beta * v0) + (alpha * sum));
+    uint32_t v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
     gC[ni1_1] = v1;
 }
@@ -1041,8 +1007,8 @@ Klas_GEMM_Tiled_g_gemm_u64_tile16_rrr_kernel_23(uint32_t nn, uint32_t kk,
     uint64_t *gA, uint64_t *gB, uint32_t k, uint32_t n, uint64_t *gC,
     uint64_t beta, uint64_t alpha)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
@@ -1063,8 +1029,7 @@ Klas_GEMM_Tiled_g_gemm_u64_tile16_rrr_kernel_23(uint32_t nn, uint32_t kk,
             uint32_t ni1 = ((((__anf01 * 16) + vk) * n) + ((mcol * 16) + bcol));
             uint64_t __anf02 = gB[ni1];
             sum1 = (__anf2 + (__anf1 * __anf02));
-            uint32_t __anf03 = k1;
-            k1 = (__anf03 + 1);
+            k1 = (k1 + 1);
         }
         uint64_t s = sum;
         sum = (s + sum1);
@@ -1072,8 +1037,7 @@ Klas_GEMM_Tiled_g_gemm_u64_tile16_rrr_kernel_23(uint32_t nn, uint32_t kk,
         bk = (__anf02_1 + 1);
     }
     uint32_t ni_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
-    uint64_t v0 = gC[ni_1];
-    uint64_t v1 = ((beta * v0) + (alpha * sum));
+    uint64_t v1 = ((beta * gC[ni_1]) + (alpha * sum));
     uint32_t ni1_1 = ((((mrow * 16) + brow) * n) + ((mcol * 16) + bcol));
     gC[ni1_1] = v1;
 }
@@ -1084,7 +1048,7 @@ void Klas_GEMM_Tiled_g_matmul_f32_rrr(uint32_t tile, uint32_t m, uint32_t n,
     uint32_t mm = (m / tile);
     uint32_t nn = (n / tile);
     uint32_t kk = (k / tile);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_f32_rrr_kernel_0, (1 * (mm * nn)),
         (tile * tile), ((uint32_t) 0U), s, nn, tile, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1097,7 +1061,7 @@ void Klas_GEMM_Tiled_g_matmul_f64_rrr(uint32_t tile, uint32_t m, uint32_t n,
     uint32_t mm = (m / tile);
     uint32_t nn = (n / tile);
     uint32_t kk = (k / tile);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_f64_rrr_kernel_1, (1 * (mm * nn)),
         (tile * tile), ((uint32_t) 0U), s, nn, tile, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1110,7 +1074,7 @@ void Klas_GEMM_Tiled_g_matmul_u32_rrr(uint32_t tile, uint32_t m, uint32_t n,
     uint32_t mm = (m / tile);
     uint32_t nn = (n / tile);
     uint32_t kk = (k / tile);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_u32_rrr_kernel_2, (1 * (mm * nn)),
         (tile * tile), ((uint32_t) 0U), s, nn, tile, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1123,7 +1087,7 @@ void Klas_GEMM_Tiled_g_matmul_u64_rrr(uint32_t tile, uint32_t m, uint32_t n,
     uint32_t mm = (m / tile);
     uint32_t nn = (n / tile);
     uint32_t kk = (k / tile);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_u64_rrr_kernel_3, (1 * (mm * nn)),
         (tile * tile), ((uint32_t) 0U), s, nn, tile, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1136,7 +1100,7 @@ void Klas_GEMM_Tiled_g_matmul_f32_tile32_rrr(
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_f32_tile32_rrr_kernel_4, (1 * (mm * nn)),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1149,7 +1113,7 @@ void Klas_GEMM_Tiled_g_matmul_f64_tile32_rrr(
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_f64_tile32_rrr_kernel_5, (1 * (mm * nn)),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1162,7 +1126,7 @@ void Klas_GEMM_Tiled_g_matmul_u32_tile32_rrr(uint32_t m, uint32_t n, uint32_t k,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_u32_tile32_rrr_kernel_6, (1 * (mm * nn)),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1175,7 +1139,7 @@ void Klas_GEMM_Tiled_g_matmul_u64_tile32_rrr(uint32_t m, uint32_t n, uint32_t k,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_u64_tile32_rrr_kernel_7, (1 * (mm * nn)),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1188,7 +1152,7 @@ void Klas_GEMM_Tiled_g_matmul_f32_tile16_rrr(
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_f32_tile16_rrr_kernel_8, (1 * (mm * nn)),
         ((uint32_t) 256U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1201,7 +1165,7 @@ void Klas_GEMM_Tiled_g_matmul_f64_tile16_rrr(
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_f64_tile16_rrr_kernel_9, (1 * (mm * nn)),
         ((uint32_t) 256U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC);
     KPR_MUST_stream_sync(s);
@@ -1214,7 +1178,7 @@ void Klas_GEMM_Tiled_g_matmul_u32_tile16_rrr(uint32_t m, uint32_t n, uint32_t k,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_u32_tile16_rrr_kernel_10,
         (1 * (mm * nn)), ((uint32_t) 256U), ((uint32_t) 0U), s, nn, kk, gA, gB,
         k, n, gC);
@@ -1228,7 +1192,7 @@ void Klas_GEMM_Tiled_g_matmul_u64_tile16_rrr(uint32_t m, uint32_t n, uint32_t k,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_matmul_u64_tile16_rrr_kernel_11,
         (1 * (mm * nn)), ((uint32_t) 256U), ((uint32_t) 0U), s, nn, kk, gA, gB,
         k, n, gC);
@@ -1242,7 +1206,7 @@ void Klas_GEMM_Tiled_g_gemm_f32_rrr(uint32_t tile, float alpha, float beta,
     uint32_t mm = (m / tile);
     uint32_t nn = (n / tile);
     uint32_t kk = (k / tile);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_f32_rrr_kernel_12, (1 * (mm * nn)),
         (tile * tile), ((uint32_t) 0U), s, nn, tile, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1256,7 +1220,7 @@ void Klas_GEMM_Tiled_g_gemm_f64_rrr(uint32_t tile, double alpha, double beta,
     uint32_t mm = (m / tile);
     uint32_t nn = (n / tile);
     uint32_t kk = (k / tile);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_f64_rrr_kernel_13, (1 * (mm * nn)),
         (tile * tile), ((uint32_t) 0U), s, nn, tile, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1271,7 +1235,7 @@ void Klas_GEMM_Tiled_g_gemm_u32_rrr(uint32_t tile, uint32_t alpha,
     uint32_t mm = (m / tile);
     uint32_t nn = (n / tile);
     uint32_t kk = (k / tile);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_u32_rrr_kernel_14, (1 * (mm * nn)),
         (tile * tile), ((uint32_t) 0U), s, nn, tile, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1286,7 +1250,7 @@ void Klas_GEMM_Tiled_g_gemm_u64_rrr(uint32_t tile, uint64_t alpha,
     uint32_t mm = (m / tile);
     uint32_t nn = (n / tile);
     uint32_t kk = (k / tile);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_u64_rrr_kernel_15, (1 * (mm * nn)),
         (tile * tile), ((uint32_t) 0U), s, nn, tile, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1300,7 +1264,7 @@ void Klas_GEMM_Tiled_g_gemm_f32_tile32_rrr(float alpha, float beta, uint32_t m,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_f32_tile32_rrr_kernel_16, (1 * (mm * nn)),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1314,7 +1278,7 @@ void Klas_GEMM_Tiled_g_gemm_f64_tile32_rrr(double alpha, double beta,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_f64_tile32_rrr_kernel_17, (1 * (mm * nn)),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1329,7 +1293,7 @@ void Klas_GEMM_Tiled_g_gemm_u32_tile32_rrr(uint32_t alpha, uint32_t beta,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_u32_tile32_rrr_kernel_18, (1 * (mm * nn)),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1344,7 +1308,7 @@ void Klas_GEMM_Tiled_g_gemm_u64_tile32_rrr(uint64_t alpha, uint64_t beta,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_u64_tile32_rrr_kernel_19, (1 * (mm * nn)),
         ((uint32_t) 1024U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1358,7 +1322,7 @@ void Klas_GEMM_Tiled_g_gemm_f32_tile16_rrr(float alpha, float beta, uint32_t m,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_f32_tile16_rrr_kernel_20, (1 * (mm * nn)),
         ((uint32_t) 256U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1372,7 +1336,7 @@ void Klas_GEMM_Tiled_g_gemm_f64_tile16_rrr(double alpha, double beta,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_f64_tile16_rrr_kernel_21, (1 * (mm * nn)),
         ((uint32_t) 256U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1387,7 +1351,7 @@ void Klas_GEMM_Tiled_g_gemm_u32_tile16_rrr(uint32_t alpha, uint32_t beta,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_u32_tile16_rrr_kernel_22, (1 * (mm * nn)),
         ((uint32_t) 256U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC, beta,
         alpha);
@@ -1402,7 +1366,7 @@ void Klas_GEMM_Tiled_g_gemm_u64_tile16_rrr(uint64_t alpha, uint64_t beta,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Klas_GEMM_Tiled_g_gemm_u64_tile16_rrr_kernel_23, (1 * (mm * nn)),
         ((uint32_t) 256U), ((uint32_t) 0U), s, nn, kk, gA, gB, k, n, gC, beta,
         alpha);

@@ -15,15 +15,16 @@ __global__ __launch_bounds__(1) static void Kuiper_Example1_main_kernel_0(
 uint64_t Kuiper_Example1_main(void)
 {
     uint64_t r = 1;
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     uint64_t *gr = (uint64_t *) tmp1;
-    KPR_MEMCPY_H2D(gr, &r, ((uint32_t) 8U));
-    cudaStream_t s = KPR_FRESH_STREAM();
+    KPR_MEMCPY_H2D(gr, &r, (uint64_t) 8);
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example1_main_kernel_0, ((uint32_t) 1U), ((uint32_t) 1U),
         ((uint32_t) 0U), s, gr);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    KPR_MEMCPY_D2H(&r, gr, ((uint32_t) 8U));
+    KPR_MEMCPY_D2H(&r, gr, (uint64_t) 8);
     KPR_GPU_FREE(gr);
     return r;
 }

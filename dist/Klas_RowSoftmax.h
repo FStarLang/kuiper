@@ -16,18 +16,6 @@
 extern "C" {
 #endif
 
-typedef struct FStar_Pervasives_Native_tuple2__float32_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit;
-typedef struct FStar_Pervasives_Native_tuple2__float64_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit;
-
-struct FStar_Pervasives_Native_tuple2__float32_ptr_unit_s {
-    float *_1;
-};
-struct FStar_Pervasives_Native_tuple2__float64_ptr_unit_s {
-    double *_1;
-};
-
 void Klas_RowSoftmax_row_softmax_rm_f32(
     uint32_t m, uint32_t n, uint32_t nth, float *a);
 void Klas_RowSoftmax_row_softmax_rm_f64(

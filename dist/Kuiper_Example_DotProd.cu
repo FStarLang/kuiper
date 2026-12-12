@@ -18,8 +18,7 @@ float Kuiper_Example_DotProd_matmul_dotprod_via_slice_f32(uint32_t m,
         uint32_t ni1 = ((vk * n) + j);
         float __anf0 = gB[ni1];
         sum = (__anf2 + (__anf1 * __anf0));
-        uint32_t __anf01 = k1;
-        k1 = (__anf01 + 1);
+        k1 = (k1 + 1);
     }
     return sum;
 }

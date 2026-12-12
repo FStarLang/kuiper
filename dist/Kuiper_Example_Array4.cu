@@ -5,28 +5,18 @@ void Kuiper_Example_Array4_test0(uint32_t *m) { (void) m; }
 
 uint32_t Kuiper_Example_Array4_test1(uint32_t *m)
 {
-    uint32_t sub_i = 0;
-    uint32_t offset = 4;
-    uint32_t sub_i1 = (offset + sub_i);
-    uint32_t offset1 = 30;
-    uint32_t sub_i2 = (offset1 + sub_i1);
-    uint32_t offset2 = 200;
-    uint32_t sub_i3 = (offset2 + sub_i2);
-    uint32_t offset3 = 1000;
-    uint32_t ni = (offset3 + sub_i3);
+    uint32_t sub_i = (((uint32_t) 4U) + ((uint32_t) 0U));
+    uint32_t sub_i1 = (30 + sub_i);
+    uint32_t sub_i2 = (200 + sub_i1);
+    uint32_t ni = (1000 + sub_i2);
     return m[ni];
 }
 
 void Kuiper_Example_Array4_test2(uint32_t *m)
 {
-    uint32_t sub_i = 0;
-    uint32_t offset = 4;
-    uint32_t sub_i1 = (offset + sub_i);
-    uint32_t offset1 = 30;
-    uint32_t sub_i2 = (offset1 + sub_i1);
-    uint32_t offset2 = 200;
-    uint32_t sub_i3 = (offset2 + sub_i2);
-    uint32_t offset3 = 1000;
-    uint32_t ni = (offset3 + sub_i3);
+    uint32_t sub_i = (((uint32_t) 4U) + ((uint32_t) 0U));
+    uint32_t sub_i1 = (30 + sub_i);
+    uint32_t sub_i2 = (200 + sub_i1);
+    uint32_t ni = (1000 + sub_i2);
     m[ni] = 42;
 }

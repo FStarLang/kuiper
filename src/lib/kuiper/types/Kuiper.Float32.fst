@@ -11,8 +11,10 @@ open Kuiper.Scalars.Base
 open Kuiper.Floating.Base
 open Kuiper.Approximates.Base
 open Kuiper.Real
-module Pow = FStar.Math.Pow
+open Kuiper.Float.Realops
 module Sqrt = FStar.Math.Sqrt
+module Pow = FStar.Math.Pow
+module Trig = Kuiper.Real.Trigonometry
 
 open Kuiper.Float32.Base
 
@@ -32,7 +34,7 @@ instance _ : scalar t = {
 inline_for_extraction noextract
 instance is_floating : floating t = {
   is_scalar = solve;
-  sub; div; bit_eq;
+  neg; sub; div; bit_eq;
   of_int; of_literal; of_int_zero; of_int_one;
   kind; is_zero;
   largest; infinity;
@@ -48,30 +50,40 @@ instance is_floating : floating t = {
 instance is_real_like          : real_like t = magic()
 instance is_floating_real_like : floating_real_like t = magic()
 
+let lt_ordered (x y : t) = Kuiper.Float32.Base.lt_ordered x y
+let lt_transitive (x y z : t) = Kuiper.Float32.Base.lt_transitive x y z
+
 inline_for_extraction noextract
 let fexpm1 = Kuiper.Float32.Base.fexpm1
 
 inline_for_extraction noextract
 let flog1p = Kuiper.Float32.Base.flog1p
 
-(* Approximation semantics for these CUDA math operations is assumed. *)
-let expm1_approx
-  (x : t)
-  (r : real)
-  : Lemma
-      (requires v_approximates x r)
-      (ensures v_approximates (fexpm1 x) (exp r -. 1.0R))
-= admit()
-
-let log1p_approx
-  (x : t)
-  (r : real { r >. 0.0R -. 1.0R })
-  : Lemma
-      (requires v_approximates x r)
-      (ensures v_approximates (flog1p x) (log (1.0R +. r)))
-= admit()
-
 (* Extracted primitively; the approximation contracts are trusted. *)
+noextract
+fn add_rn_ftz (x y : t)
+  preserves gpu
+  returns result : t
+  ensures pure (
+    forall (xr yr : real).
+      v_approximates x xr /\ v_approximates y yr ==>
+      v_approximates result (r_add xr yr))
+{
+  admit()
+}
+
+noextract
+fn fma_rn_ftz (x y z : t)
+  preserves gpu
+  returns result : t
+  ensures pure (
+    forall (xr yr zr : real).
+      v_approximates x xr /\ v_approximates y yr /\ v_approximates z zr ==>
+      v_approximates result (r_fma xr yr zr))
+{
+  admit()
+}
+
 noextract
 fn mul_rn_ftz (x y : t)
   preserves gpu
@@ -79,7 +91,7 @@ fn mul_rn_ftz (x y : t)
   ensures pure (
     forall (xr yr : real).
       v_approximates x xr /\ v_approximates y yr ==>
-      v_approximates result (xr *. yr))
+      v_approximates result (r_mul xr yr))
 {
   admit()
 }
@@ -91,7 +103,7 @@ fn exp2_approx_ftz (x : t)
   ensures pure (
     forall (xr : real).
       v_approximates x xr ==>
-      v_approximates result (Pow.exp2 xr))
+      v_approximates result (r_exp2 xr))
 {
   admit()
 }
@@ -103,7 +115,7 @@ fn rcp_approx_ftz (x : t)
   ensures pure (
     forall (xr : real{xr =!= 0.0R}).
       v_approximates x xr ==>
-      v_approximates result (1.0R /. xr))
+      v_approximates result (r_rcp xr))
 {
   admit()
 }
@@ -115,9 +127,34 @@ fn rsqrt_approx_ftz (x : t)
   ensures pure (
     forall (xr : Sqrt.rpos).
       v_approximates x xr ==>
-      v_approximates result (1.0R /. Sqrt.sqrt xr))
+      v_approximates result (r_rsqrt xr))
 {
   admit()
 }
+
+let pow_approx
+  (x y : t)
+  (xr : Pow.rpos)
+  (yr : real)
+  : Lemma
+      (requires v_approximates x xr /\ v_approximates y yr)
+      (ensures v_approximates (pow x y) (Pow.pow xr yr))
+= admit()
+
+let sin_approx
+  (x : t)
+  (xr : real)
+  : Lemma
+      (requires v_approximates x xr)
+      (ensures v_approximates (sin x) (Trig.sin xr))
+= admit()
+
+let cos_approx
+  (x : t)
+  (xr : real)
+  : Lemma
+      (requires v_approximates x xr)
+      (ensures v_approximates (cos x) (Trig.cos xr))
+= admit()
 
 let lem_sizeof () = ()

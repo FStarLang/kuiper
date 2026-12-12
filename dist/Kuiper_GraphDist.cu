@@ -7,18 +7,20 @@ Kuiper_GraphDist_matmul_dist_gpu_kernel_0(
 
 __device__ uint16_t Kuiper_GraphDist_add_(uint16_t x, uint16_t y)
 {
-    if ((x == 0) || ((!(y == 0)) && (y < x)))
+    if ((x == 0) || ((!(y == 0)) && (y < x))) {
         return y;
-    else
+    } else {
         return x;
+    }
 }
 
 __device__ uint16_t Kuiper_GraphDist_mult(uint16_t x, uint16_t y)
 {
-    if ((x == 0) || (y == 0))
+    if ((x == 0) || (y == 0)) {
         return 0;
-    else
+    } else {
         return ((uint16_t) ((unsigned int) (x) + (unsigned int) (y)));
+    }
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -26,8 +28,8 @@ __global__ __launch_bounds__(1024) static void
 Kuiper_GraphDist_matmul_dist_gpu_kernel_0(
     uint32_t size, uint16_t *a, uint16_t *b)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * (size * size))) {
         uint32_t rest = (gid / 1);
@@ -44,12 +46,10 @@ Kuiper_GraphDist_matmul_dist_gpu_kernel_0(
             uint16_t __anf0 = a[ni1];
             sum = Kuiper_GraphDist_add_(
                 __anf2, Kuiper_GraphDist_mult(__anf1, __anf0));
-            uint32_t __anf01 = k;
-            k = (__anf01 + 1);
+            k = (k + 1);
         }
         uint32_t ni_1 = ((trow * size) + tcol);
-        uint16_t v0 = b[ni_1];
-        uint16_t v1 = Kuiper_GraphDist_add_(v0, sum);
+        uint16_t v1 = Kuiper_GraphDist_add_(b[ni_1], sum);
         uint32_t ni1_1 = ((trow * size) + tcol);
         b[ni1_1] = v1;
     }
@@ -57,12 +57,13 @@ Kuiper_GraphDist_matmul_dist_gpu_kernel_0(
 
 void Kuiper_GraphDist_matmul_dist_gpu(uint32_t size, uint16_t *a, uint16_t *b)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * (size * size)) % 1024) != 0)
+    if (((1 * (size * size)) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Kuiper_GraphDist_matmul_dist_gpu_kernel_0,
         (((1 * (size * size)) / 1024) + _ct1), ((uint32_t) 1024U),
         ((uint32_t) 0U), s, size, a, b);

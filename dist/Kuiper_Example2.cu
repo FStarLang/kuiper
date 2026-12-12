@@ -10,7 +10,7 @@ __global__ __launch_bounds__(1) static void Kuiper_Example2_main_kernel_0(void)
 
 uint64_t Kuiper_Example2_main(void)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example2_main_kernel_0, ((uint32_t) 1U), ((uint32_t) 1U),
         ((uint32_t) 0U), s);
     KPR_MUST_stream_sync(s);

@@ -35,23 +35,24 @@ Kuiper_Example_Async_Chain_main_kernel_2(uint64_t *r)
 uint64_t *Kuiper_Example_Async_Chain_galloc(uint64_t x)
 {
     uint64_t r = x;
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     uint64_t *gr = (uint64_t *) tmp;
-    KPR_MEMCPY_H2D(gr, &r, ((uint32_t) 8U));
+    KPR_MEMCPY_H2D(gr, &r, (uint64_t) 8);
     return gr;
 }
 
 uint64_t Kuiper_Example_Async_Chain_gread(uint64_t *gr)
 {
     uint64_t r = 0;
-    KPR_MEMCPY_D2H(&r, gr, ((uint32_t) 8U));
+    KPR_MEMCPY_D2H(&r, gr, (uint64_t) 8);
     return r;
 }
 
 uint64_t Kuiper_Example_Async_Chain_main(void)
 {
     uint64_t *r = Kuiper_Example_Async_Chain_galloc(1);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Async_Chain_main_kernel_0, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, r);
     KPR_KCALL(Kuiper_Example_Async_Chain_main_kernel_1, ((uint32_t) 1U),

@@ -65,16 +65,17 @@ __global__ __launch_bounds__(1) static void Kuiper_Example_Async1_main_kernel_5(
 uint64_t *Kuiper_Example_Async1_galloc(uint64_t x)
 {
     uint64_t r = x;
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     uint64_t *gr = (uint64_t *) tmp;
-    KPR_MEMCPY_H2D(gr, &r, ((uint32_t) 8U));
+    KPR_MEMCPY_H2D(gr, &r, (uint64_t) 8);
     return gr;
 }
 
 uint64_t Kuiper_Example_Async1_gread(uint64_t *gr)
 {
     uint64_t r = 0;
-    KPR_MEMCPY_D2H(&r, gr, ((uint32_t) 8U));
+    KPR_MEMCPY_D2H(&r, gr, (uint64_t) 8);
     return r;
 }
 
@@ -86,12 +87,12 @@ uint64_t Kuiper_Example_Async1_main(void)
     uint64_t *r4 = Kuiper_Example_Async1_galloc(4);
     uint64_t *r5 = Kuiper_Example_Async1_galloc(5);
     uint64_t *r6 = Kuiper_Example_Async1_galloc(6);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
-    cudaStream_t s2 = KPR_FRESH_STREAM();
-    cudaStream_t s3 = KPR_FRESH_STREAM();
-    cudaStream_t s4 = KPR_FRESH_STREAM();
-    cudaStream_t s5 = KPR_FRESH_STREAM();
-    cudaStream_t s6 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
+    cudaStream_t s4 = (KPR_FRESH_STREAM());
+    cudaStream_t s5 = (KPR_FRESH_STREAM());
+    cudaStream_t s6 = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Async1_main_kernel_0, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s1, r1);
     KPR_KCALL(Kuiper_Example_Async1_main_kernel_1, ((uint32_t) 1U),

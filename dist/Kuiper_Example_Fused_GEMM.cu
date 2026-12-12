@@ -10,8 +10,8 @@ __global__ __launch_bounds__(1024) static void
 Kuiper_Example_Fused_GEMM_gemm_sqrt_fused_kernel_0(uint32_t m, uint32_t n,
     uint32_t k, custard_f16 *gA, custard_f16 *gB, custard_f16 *gC)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * (m * n))) {
         uint32_t rest = (gid / 1);
@@ -26,14 +26,13 @@ Kuiper_Example_Fused_GEMM_gemm_sqrt_fused_kernel_0(uint32_t m, uint32_t n,
             custard_f16 __anf1 = gA[ni];
             uint32_t ni1 = ((vk * n) + tcol);
             custard_f16 __anf0 = gB[ni1];
-            sum = (__anf2 + (sqrtf(kpr_cast_f16_to_f32(__anf1)) *
-                                kpr_cast_f16_to_f32(__anf0)));
-            uint32_t __anf01 = k1;
-            k1 = (__anf01 + 1);
+            sum = (__anf2 + ((sqrtf((kpr_cast_f16_to_f32(__anf1)))) *
+                                (kpr_cast_f16_to_f32(__anf0))));
+            k1 = (k1 + 1);
         }
-        custard_f16 v1 = kpr_cast_f32_to_f16(sum);
-        uint32_t ni1_1 = ((trow * n) + tcol);
-        gC[ni1_1] = v1;
+        custard_f16 v1 = (kpr_cast_f32_to_f16(sum));
+        uint32_t ni_1 = ((trow * n) + tcol);
+        gC[ni_1] = v1;
     }
 }
 
@@ -41,12 +40,13 @@ Kuiper_Example_Fused_GEMM_gemm_sqrt_fused_kernel_0(uint32_t m, uint32_t n,
 void Kuiper_Example_Fused_GEMM_gemm_sqrt_fused(uint32_t m, uint32_t n,
     uint32_t k, custard_f16 *gA, custard_f16 *gB, custard_f16 *gC)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * (m * n)) % 1024) != 0)
+    if (((1 * (m * n)) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Kuiper_Example_Fused_GEMM_gemm_sqrt_fused_kernel_0,
         (((1 * (m * n)) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s,
         m, n, k, gA, gB, gC);

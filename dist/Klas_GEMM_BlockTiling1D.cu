@@ -73,9 +73,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_f32_tile32_rrr_kernel_0(uint32_t nn,
     float *gC)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
     float *ar2 =
         (float *) (shmem_base + (0 + (((uint32_t) 4U) * ((uint32_t) 1024U))));
@@ -101,45 +101,35 @@ Klas_GEMM_BlockTiling1D_g_matmul_f32_tile32_rrr_kernel_0(uint32_t nn,
             float v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 32) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 32) + tid);
+            uint32_t ni_1 = ((sk * 32) + tid);
             float v2_1 = ar2[ni_1];
             while (i1 < 32) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 32) + sk);
+                uint32_t ni1_1 = ((i1 * 32) + sk);
                 float v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                float __anf1 = sums[__anf01_1];
+                float __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 32) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 32) + crow);
+        uint32_t grow_sz = ((mrow * 32) + row);
         uint32_t gcol_sz = ((mcol * 32) + tid);
-        uint32_t __anf0_1 = row;
-        float v1_2 = sums[__anf0_1];
-        uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
-        gC[ni1_2] = v1_2;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        float v1_2 = sums[row];
+        uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
+        gC[ni_2] = v1_2;
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -151,9 +141,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_f64_tile32_rrr_kernel_1(uint32_t nn,
     double *gC)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
     double *ar2 =
         (double *) (shmem_base + (0 + (((uint32_t) 8U) * ((uint32_t) 1024U))));
@@ -179,45 +169,35 @@ Klas_GEMM_BlockTiling1D_g_matmul_f64_tile32_rrr_kernel_1(uint32_t nn,
             double v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 32) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 32) + tid);
+            uint32_t ni_1 = ((sk * 32) + tid);
             double v2_1 = ar2[ni_1];
             while (i1 < 32) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 32) + sk);
+                uint32_t ni1_1 = ((i1 * 32) + sk);
                 double v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                double __anf1 = sums[__anf01_1];
+                double __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 32) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 32) + crow);
+        uint32_t grow_sz = ((mrow * 32) + row);
         uint32_t gcol_sz = ((mcol * 32) + tid);
-        uint32_t __anf0_1 = row;
-        double v1_2 = sums[__anf0_1];
-        uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
-        gC[ni1_2] = v1_2;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        double v1_2 = sums[row];
+        uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
+        gC[ni_2] = v1_2;
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -229,9 +209,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_u32_tile32_rrr_kernel_2(uint32_t nn,
     uint32_t n, uint32_t *gC)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
     uint32_t *ar2 = (uint32_t *) (shmem_base +
                                   (0 + (((uint32_t) 4U) * ((uint32_t) 1024U))));
@@ -255,45 +235,35 @@ Klas_GEMM_BlockTiling1D_g_matmul_u32_tile32_rrr_kernel_2(uint32_t nn,
             uint32_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 32) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 32) + tid);
+            uint32_t ni_1 = ((sk * 32) + tid);
             uint32_t v2_1 = ar2[ni_1];
             while (i1 < 32) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 32) + sk);
+                uint32_t ni1_1 = ((i1 * 32) + sk);
                 uint32_t v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                uint32_t __anf1 = sums[__anf01_1];
+                uint32_t __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 32) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 32) + crow);
+        uint32_t grow_sz = ((mrow * 32) + row);
         uint32_t gcol_sz = ((mcol * 32) + tid);
-        uint32_t __anf0_1 = row;
-        uint32_t v1_2 = sums[__anf0_1];
-        uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
-        gC[ni1_2] = v1_2;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t v1_2 = sums[row];
+        uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
+        gC[ni_2] = v1_2;
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -305,9 +275,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_u64_tile32_rrr_kernel_3(uint32_t nn,
     uint32_t n, uint64_t *gC)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);
     uint64_t *ar2 = (uint64_t *) (shmem_base +
                                   (0 + (((uint32_t) 8U) * ((uint32_t) 1024U))));
@@ -331,45 +301,35 @@ Klas_GEMM_BlockTiling1D_g_matmul_u64_tile32_rrr_kernel_3(uint32_t nn,
             uint64_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 32) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 32) + tid);
+            uint32_t ni_1 = ((sk * 32) + tid);
             uint64_t v2_1 = ar2[ni_1];
             while (i1 < 32) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 32) + sk);
+                uint32_t ni1_1 = ((i1 * 32) + sk);
                 uint64_t v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                uint64_t __anf1 = sums[__anf01_1];
+                uint64_t __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 32) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 32) + crow);
+        uint32_t grow_sz = ((mrow * 32) + row);
         uint32_t gcol_sz = ((mcol * 32) + tid);
-        uint32_t __anf0_1 = row;
-        uint64_t v1_2 = sums[__anf0_1];
-        uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
-        gC[ni1_2] = v1_2;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint64_t v1_2 = sums[row];
+        uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
+        gC[ni_2] = v1_2;
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -381,9 +341,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_f32_tile16_rrr_kernel_4(uint32_t nn,
     float *gC)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
     float *ar2 =
         (float *) (shmem_base + (0 + (((uint32_t) 4U) * ((uint32_t) 256U))));
@@ -408,45 +368,35 @@ Klas_GEMM_BlockTiling1D_g_matmul_f32_tile16_rrr_kernel_4(uint32_t nn,
             float v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 16) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 16) + tid);
+            uint32_t ni_1 = ((sk * 16) + tid);
             float v2_1 = ar2[ni_1];
             while (i1 < 16) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 16) + sk);
+                uint32_t ni1_1 = ((i1 * 16) + sk);
                 float v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                float __anf1 = sums[__anf01_1];
+                float __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 16) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 16) + crow);
+        uint32_t grow_sz = ((mrow * 16) + row);
         uint32_t gcol_sz = ((mcol * 16) + tid);
-        uint32_t __anf0_1 = row;
-        float v1_2 = sums[__anf0_1];
-        uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
-        gC[ni1_2] = v1_2;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        float v1_2 = sums[row];
+        uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
+        gC[ni_2] = v1_2;
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -458,9 +408,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_f64_tile16_rrr_kernel_5(uint32_t nn,
     double *gC)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
     double *ar2 =
         (double *) (shmem_base + (0 + (((uint32_t) 8U) * ((uint32_t) 256U))));
@@ -485,45 +435,35 @@ Klas_GEMM_BlockTiling1D_g_matmul_f64_tile16_rrr_kernel_5(uint32_t nn,
             double v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 16) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 16) + tid);
+            uint32_t ni_1 = ((sk * 16) + tid);
             double v2_1 = ar2[ni_1];
             while (i1 < 16) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 16) + sk);
+                uint32_t ni1_1 = ((i1 * 16) + sk);
                 double v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                double __anf1 = sums[__anf01_1];
+                double __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 16) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 16) + crow);
+        uint32_t grow_sz = ((mrow * 16) + row);
         uint32_t gcol_sz = ((mcol * 16) + tid);
-        uint32_t __anf0_1 = row;
-        double v1_2 = sums[__anf0_1];
-        uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
-        gC[ni1_2] = v1_2;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        double v1_2 = sums[row];
+        uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
+        gC[ni_2] = v1_2;
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -535,9 +475,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_u32_tile16_rrr_kernel_6(uint32_t nn,
     uint32_t n, uint32_t *gC)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
     uint32_t *ar2 =
         (uint32_t *) (shmem_base + (0 + (((uint32_t) 4U) * ((uint32_t) 256U))));
@@ -561,45 +501,35 @@ Klas_GEMM_BlockTiling1D_g_matmul_u32_tile16_rrr_kernel_6(uint32_t nn,
             uint32_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 16) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 16) + tid);
+            uint32_t ni_1 = ((sk * 16) + tid);
             uint32_t v2_1 = ar2[ni_1];
             while (i1 < 16) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 16) + sk);
+                uint32_t ni1_1 = ((i1 * 16) + sk);
                 uint32_t v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                uint32_t __anf1 = sums[__anf01_1];
+                uint32_t __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 16) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 16) + crow);
+        uint32_t grow_sz = ((mrow * 16) + row);
         uint32_t gcol_sz = ((mcol * 16) + tid);
-        uint32_t __anf0_1 = row;
-        uint32_t v1_2 = sums[__anf0_1];
-        uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
-        gC[ni1_2] = v1_2;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t v1_2 = sums[row];
+        uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
+        gC[ni_2] = v1_2;
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -611,9 +541,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_u64_tile16_rrr_kernel_7(uint32_t nn,
     uint32_t n, uint64_t *gC)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);
     uint64_t *ar2 =
         (uint64_t *) (shmem_base + (0 + (((uint32_t) 8U) * ((uint32_t) 256U))));
@@ -637,45 +567,35 @@ Klas_GEMM_BlockTiling1D_g_matmul_u64_tile16_rrr_kernel_7(uint32_t nn,
             uint64_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 16) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 16) + tid);
+            uint32_t ni_1 = ((sk * 16) + tid);
             uint64_t v2_1 = ar2[ni_1];
             while (i1 < 16) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 16) + sk);
+                uint32_t ni1_1 = ((i1 * 16) + sk);
                 uint64_t v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                uint64_t __anf1 = sums[__anf01_1];
+                uint64_t __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 16) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 16) + crow);
+        uint32_t grow_sz = ((mrow * 16) + row);
         uint32_t gcol_sz = ((mcol * 16) + tid);
-        uint32_t __anf0_1 = row;
-        uint64_t v1_2 = sums[__anf0_1];
-        uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
-        gC[ni1_2] = v1_2;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint64_t v1_2 = sums[row];
+        uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
+        gC[ni_2] = v1_2;
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -687,9 +607,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_f32_tile32_rrr_kernel_8(uint32_t nn, uint32_t mm,
     float beta, float alpha)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
     float *ar2 =
         (float *) (shmem_base + (0 + (((uint32_t) 4U) * ((uint32_t) 1024U))));
@@ -715,48 +635,36 @@ Klas_GEMM_BlockTiling1D_g_gemm_f32_tile32_rrr_kernel_8(uint32_t nn, uint32_t mm,
             float v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 32) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 32) + tid);
+            uint32_t ni_1 = ((sk * 32) + tid);
             float v2_1 = ar2[ni_1];
             while (i1 < 32) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 32) + sk);
+                uint32_t ni1_1 = ((i1 * 32) + sk);
                 float v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                float __anf1 = sums[__anf01_1];
+                float __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 32) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 32) + crow);
+        uint32_t grow_sz = ((mrow * 32) + row);
         uint32_t gcol_sz = ((mcol * 32) + tid);
         uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
-        float v0 = gC[ni_2];
-        uint32_t __anf0_1 = row;
-        float v1_2 = sums[__anf0_1];
-        float v_ = ((beta * v0) + (alpha * v1_2));
+        float v_ = ((beta * gC[ni_2]) + (alpha * sums[row]));
         uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
         gC[ni1_2] = v_;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -768,9 +676,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_f64_tile32_rrr_kernel_9(uint32_t nn, uint32_t mm,
     double beta, double alpha)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
     double *ar2 =
         (double *) (shmem_base + (0 + (((uint32_t) 8U) * ((uint32_t) 1024U))));
@@ -796,48 +704,36 @@ Klas_GEMM_BlockTiling1D_g_gemm_f64_tile32_rrr_kernel_9(uint32_t nn, uint32_t mm,
             double v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 32) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 32) + tid);
+            uint32_t ni_1 = ((sk * 32) + tid);
             double v2_1 = ar2[ni_1];
             while (i1 < 32) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 32) + sk);
+                uint32_t ni1_1 = ((i1 * 32) + sk);
                 double v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                double __anf1 = sums[__anf01_1];
+                double __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 32) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 32) + crow);
+        uint32_t grow_sz = ((mrow * 32) + row);
         uint32_t gcol_sz = ((mcol * 32) + tid);
         uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
-        double v0 = gC[ni_2];
-        uint32_t __anf0_1 = row;
-        double v1_2 = sums[__anf0_1];
-        double v_ = ((beta * v0) + (alpha * v1_2));
+        double v_ = ((beta * gC[ni_2]) + (alpha * sums[row]));
         uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
         gC[ni1_2] = v_;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -849,9 +745,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_u32_tile32_rrr_kernel_10(uint32_t nn,
     uint32_t n, uint32_t *gC, uint32_t beta, uint32_t alpha)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
     uint32_t *ar2 = (uint32_t *) (shmem_base +
                                   (0 + (((uint32_t) 4U) * ((uint32_t) 1024U))));
@@ -875,48 +771,36 @@ Klas_GEMM_BlockTiling1D_g_gemm_u32_tile32_rrr_kernel_10(uint32_t nn,
             uint32_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 32) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 32) + tid);
+            uint32_t ni_1 = ((sk * 32) + tid);
             uint32_t v2_1 = ar2[ni_1];
             while (i1 < 32) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 32) + sk);
+                uint32_t ni1_1 = ((i1 * 32) + sk);
                 uint32_t v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                uint32_t __anf1 = sums[__anf01_1];
+                uint32_t __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 32) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 32) + crow);
+        uint32_t grow_sz = ((mrow * 32) + row);
         uint32_t gcol_sz = ((mcol * 32) + tid);
         uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
-        uint32_t v0 = gC[ni_2];
-        uint32_t __anf0_1 = row;
-        uint32_t v1_2 = sums[__anf0_1];
-        uint32_t v_ = ((beta * v0) + (alpha * v1_2));
+        uint32_t v_ = ((beta * gC[ni_2]) + (alpha * sums[row]));
         uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
         gC[ni1_2] = v_;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -928,9 +812,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_u64_tile32_rrr_kernel_11(uint32_t nn,
     uint32_t n, uint64_t *gC, uint64_t beta, uint64_t alpha)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);
     uint64_t *ar2 = (uint64_t *) (shmem_base +
                                   (0 + (((uint32_t) 8U) * ((uint32_t) 1024U))));
@@ -954,48 +838,36 @@ Klas_GEMM_BlockTiling1D_g_gemm_u64_tile32_rrr_kernel_11(uint32_t nn,
             uint64_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 32) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 32) + tid);
+            uint32_t ni_1 = ((sk * 32) + tid);
             uint64_t v2_1 = ar2[ni_1];
             while (i1 < 32) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 32) + sk);
+                uint32_t ni1_1 = ((i1 * 32) + sk);
                 uint64_t v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                uint64_t __anf1 = sums[__anf01_1];
+                uint64_t __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 32) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 32) + crow);
+        uint32_t grow_sz = ((mrow * 32) + row);
         uint32_t gcol_sz = ((mcol * 32) + tid);
         uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
-        uint64_t v0 = gC[ni_2];
-        uint32_t __anf0_1 = row;
-        uint64_t v1_2 = sums[__anf0_1];
-        uint64_t v_ = ((beta * v0) + (alpha * v1_2));
+        uint64_t v_ = ((beta * gC[ni_2]) + (alpha * sums[row]));
         uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
         gC[ni1_2] = v_;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -1007,9 +879,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_f32_tile16_rrr_kernel_12(uint32_t nn,
     float *gC, float beta, float alpha)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
     float *ar2 =
         (float *) (shmem_base + (0 + (((uint32_t) 4U) * ((uint32_t) 256U))));
@@ -1034,48 +906,36 @@ Klas_GEMM_BlockTiling1D_g_gemm_f32_tile16_rrr_kernel_12(uint32_t nn,
             float v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 16) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 16) + tid);
+            uint32_t ni_1 = ((sk * 16) + tid);
             float v2_1 = ar2[ni_1];
             while (i1 < 16) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 16) + sk);
+                uint32_t ni1_1 = ((i1 * 16) + sk);
                 float v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                float __anf1 = sums[__anf01_1];
+                float __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 16) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 16) + crow);
+        uint32_t grow_sz = ((mrow * 16) + row);
         uint32_t gcol_sz = ((mcol * 16) + tid);
         uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
-        float v0 = gC[ni_2];
-        uint32_t __anf0_1 = row;
-        float v1_2 = sums[__anf0_1];
-        float v_ = ((beta * v0) + (alpha * v1_2));
+        float v_ = ((beta * gC[ni_2]) + (alpha * sums[row]));
         uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
         gC[ni1_2] = v_;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -1087,9 +947,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_f64_tile16_rrr_kernel_13(uint32_t nn,
     double *gC, double beta, double alpha)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
     double *ar2 =
         (double *) (shmem_base + (0 + (((uint32_t) 8U) * ((uint32_t) 256U))));
@@ -1114,48 +974,36 @@ Klas_GEMM_BlockTiling1D_g_gemm_f64_tile16_rrr_kernel_13(uint32_t nn,
             double v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 16) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 16) + tid);
+            uint32_t ni_1 = ((sk * 16) + tid);
             double v2_1 = ar2[ni_1];
             while (i1 < 16) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 16) + sk);
+                uint32_t ni1_1 = ((i1 * 16) + sk);
                 double v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                double __anf1 = sums[__anf01_1];
+                double __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 16) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 16) + crow);
+        uint32_t grow_sz = ((mrow * 16) + row);
         uint32_t gcol_sz = ((mcol * 16) + tid);
         uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
-        double v0 = gC[ni_2];
-        uint32_t __anf0_1 = row;
-        double v1_2 = sums[__anf0_1];
-        double v_ = ((beta * v0) + (alpha * v1_2));
+        double v_ = ((beta * gC[ni_2]) + (alpha * sums[row]));
         uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
         gC[ni1_2] = v_;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -1167,9 +1015,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_u32_tile16_rrr_kernel_14(uint32_t nn,
     uint32_t n, uint32_t *gC, uint32_t beta, uint32_t alpha)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
     uint32_t *ar2 =
         (uint32_t *) (shmem_base + (0 + (((uint32_t) 4U) * ((uint32_t) 256U))));
@@ -1193,48 +1041,36 @@ Klas_GEMM_BlockTiling1D_g_gemm_u32_tile16_rrr_kernel_14(uint32_t nn,
             uint32_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 16) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 16) + tid);
+            uint32_t ni_1 = ((sk * 16) + tid);
             uint32_t v2_1 = ar2[ni_1];
             while (i1 < 16) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 16) + sk);
+                uint32_t ni1_1 = ((i1 * 16) + sk);
                 uint32_t v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                uint32_t __anf1 = sums[__anf01_1];
+                uint32_t __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 16) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 16) + crow);
+        uint32_t grow_sz = ((mrow * 16) + row);
         uint32_t gcol_sz = ((mcol * 16) + tid);
         uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
-        uint32_t v0 = gC[ni_2];
-        uint32_t __anf0_1 = row;
-        uint32_t v1_2 = sums[__anf0_1];
-        uint32_t v_ = ((beta * v0) + (alpha * v1_2));
+        uint32_t v_ = ((beta * gC[ni_2]) + (alpha * sums[row]));
         uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
         gC[ni1_2] = v_;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -1246,9 +1082,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_u64_tile16_rrr_kernel_15(uint32_t nn,
     uint32_t n, uint64_t *gC, uint64_t beta, uint64_t alpha)
 {
     (void) mm;
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);
     uint64_t *ar2 =
         (uint64_t *) (shmem_base + (0 + (((uint32_t) 8U) * ((uint32_t) 256U))));
@@ -1272,48 +1108,36 @@ Klas_GEMM_BlockTiling1D_g_gemm_u64_tile16_rrr_kernel_15(uint32_t nn,
             uint64_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
-            uint32_t __anf01 = i;
-            uint32_t next = (__anf01 + 1);
+            uint32_t next = (i + 1);
             i = next;
         }
         __syncthreads();
         uint32_t sk = 0;
         while (sk < 16) {
             uint32_t i1 = 0;
-            uint32_t csk = sk;
-            uint32_t ni_1 = ((csk * 16) + tid);
+            uint32_t ni_1 = ((sk * 16) + tid);
             uint64_t v2_1 = ar2[ni_1];
             while (i1 < 16) {
-                uint32_t ci_1 = i1;
-                uint32_t ni1_1 = ((ci_1 * 16) + sk);
+                uint32_t ni1_1 = ((i1 * 16) + sk);
                 uint64_t v1_1 = ar1[ni1_1];
                 uint32_t __anf2 = i1;
-                uint32_t __anf01_1 = i1;
-                uint64_t __anf1 = sums[__anf01_1];
+                uint64_t __anf1 = sums[i1];
                 sums[__anf2] = (__anf1 + (v1_1 * v2_1));
-                uint32_t __anf02 = i1;
-                i1 = (__anf02 + 1);
+                i1 = (i1 + 1);
             }
-            uint32_t __anf01_2 = sk;
-            sk = (__anf01_2 + 1);
+            sk = (sk + 1);
         }
-        uint32_t __anf01_3 = bk;
-        bk = (__anf01_3 + 1);
+        bk = (bk + 1);
     }
     uint32_t row = 0;
     while (row < 16) {
-        uint32_t crow = row;
-        uint32_t grow_sz = ((mrow * 16) + crow);
+        uint32_t grow_sz = ((mrow * 16) + row);
         uint32_t gcol_sz = ((mcol * 16) + tid);
         uint32_t ni_2 = ((grow_sz * n) + gcol_sz);
-        uint64_t v0 = gC[ni_2];
-        uint32_t __anf0_1 = row;
-        uint64_t v1_2 = sums[__anf0_1];
-        uint64_t v_ = ((beta * v0) + (alpha * v1_2));
+        uint64_t v_ = ((beta * gC[ni_2]) + (alpha * sums[row]));
         uint32_t ni1_2 = ((grow_sz * n) + gcol_sz);
         gC[ni1_2] = v_;
-        uint32_t __anf01_4 = row;
-        uint32_t next_1 = (__anf01_4 + 1);
+        uint32_t next_1 = (row + 1);
         row = next_1;
     }
 }
@@ -1324,7 +1148,7 @@ void Klas_GEMM_BlockTiling1D_g_matmul_f32_tile32_rrr(
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 4U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 4U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1346,7 +1170,7 @@ void Klas_GEMM_BlockTiling1D_g_matmul_f64_tile32_rrr(
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 8U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 8U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1368,7 +1192,7 @@ void Klas_GEMM_BlockTiling1D_g_matmul_u32_tile32_rrr(uint32_t m, uint32_t n,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 4U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 4U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1390,7 +1214,7 @@ void Klas_GEMM_BlockTiling1D_g_matmul_u64_tile32_rrr(uint32_t m, uint32_t n,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 8U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 8U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1412,7 +1236,7 @@ void Klas_GEMM_BlockTiling1D_g_matmul_f32_tile16_rrr(
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 4U) * ((uint32_t) 256U))) +
                     (((uint32_t) 4U) * ((uint32_t) 256U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1434,7 +1258,7 @@ void Klas_GEMM_BlockTiling1D_g_matmul_f64_tile16_rrr(
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 8U) * ((uint32_t) 256U))) +
                     (((uint32_t) 8U) * ((uint32_t) 256U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1456,7 +1280,7 @@ void Klas_GEMM_BlockTiling1D_g_matmul_u32_tile16_rrr(uint32_t m, uint32_t n,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 4U) * ((uint32_t) 256U))) +
                     (((uint32_t) 4U) * ((uint32_t) 256U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1478,7 +1302,7 @@ void Klas_GEMM_BlockTiling1D_g_matmul_u64_tile16_rrr(uint32_t m, uint32_t n,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 8U) * ((uint32_t) 256U))) +
                     (((uint32_t) 8U) * ((uint32_t) 256U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1500,7 +1324,7 @@ void Klas_GEMM_BlockTiling1D_g_gemm_f32_tile32_rrr(float alpha, float beta,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 4U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 4U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1522,7 +1346,7 @@ void Klas_GEMM_BlockTiling1D_g_gemm_f64_tile32_rrr(double alpha, double beta,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 8U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 8U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1545,7 +1369,7 @@ void Klas_GEMM_BlockTiling1D_g_gemm_u32_tile32_rrr(uint32_t alpha,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 4U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 4U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1568,7 +1392,7 @@ void Klas_GEMM_BlockTiling1D_g_gemm_u64_tile32_rrr(uint64_t alpha,
     uint32_t mm = (m / 32);
     uint32_t nn = (n / 32);
     uint32_t kk = (k / 32);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 8U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 8U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1590,7 +1414,7 @@ void Klas_GEMM_BlockTiling1D_g_gemm_f32_tile16_rrr(float alpha, float beta,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 4U) * ((uint32_t) 256U))) +
                     (((uint32_t) 4U) * ((uint32_t) 256U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1612,7 +1436,7 @@ void Klas_GEMM_BlockTiling1D_g_gemm_f64_tile16_rrr(double alpha, double beta,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 8U) * ((uint32_t) 256U))) +
                     (((uint32_t) 8U) * ((uint32_t) 256U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1635,7 +1459,7 @@ void Klas_GEMM_BlockTiling1D_g_gemm_u32_tile16_rrr(uint32_t alpha,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 4U) * ((uint32_t) 256U))) +
                     (((uint32_t) 4U) * ((uint32_t) 256U))));
     KPR_SET_MAX_DYN_SHMEM(
@@ -1658,7 +1482,7 @@ void Klas_GEMM_BlockTiling1D_g_gemm_u64_tile16_rrr(uint64_t alpha,
     uint32_t mm = (m / 16);
     uint32_t nn = (n / 16);
     uint32_t kk = (k / 16);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 8U) * ((uint32_t) 256U))) +
                     (((uint32_t) 8U) * ((uint32_t) 256U))));
     KPR_SET_MAX_DYN_SHMEM(

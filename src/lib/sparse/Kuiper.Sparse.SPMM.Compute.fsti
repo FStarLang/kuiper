@@ -3,207 +3,156 @@ module Kuiper.Sparse.SPMM.Compute
 #lang-pulse
 
 open Kuiper
+module MU = Kuiper.Kernel.GEMM.Util
+open Kuiper.Sparse.SPMM.Maps
 open Kuiper.EMatrix
 open Kuiper.Seq.Common { (@+) }
 open Kuiper.Spec.GEMM
 open Kuiper.Sparse.DotProduct
 open Kuiper.Sparse.Common
-open Kuiper.Sparse.SPMM.Defs { chest2_tile_prop }
+open Kuiper.Sparse.Approx
 open Kuiper.Array.Vectorized
 open Kuiper.Tensor
 open Kuiper.Seq.Common { op_At_Bang }
 
 
-val tile_vmprod_prop
-  (#et : Type0) {| scalar et, sized et, has_vec_cpy et |}
-  (#m1 #n1 : nat { chunk et /? n1 })
-  (acc : erased (lseq et n1))
-  (elems : erased (lseq et m1))
-  (row_ind : erased (lseq nat m1))
-  (#m2 #n2 : nat {  chunk et /? n2 })
-  (em2 : chest2 et m2 n2)
-  (j : nat { chunk et /? j })
+let tile_mm_result
+  (#et : Type0) {| scalar et, real_like et |}
+  (rmapA rmapB : real -> real)
+  (ch : pos)
+  (#shared #cols : nat {  ch /? cols })
+  (#ly : nat { ch /? ly })
+  (y0 : erased (lseq real ly))
+  (#lA : nat)
+  (elems : erased (lseq real lA))
+  (row_ind : erased (lseq nat lA) { in_bounds 0 shared row_ind })
+  (eB : chest2 real shared cols)
+  (j : nat { ch /? j })
   (step : nat)
-  (#_ : squash (in_bounds 0 m2 row_ind))
-  (y : lseq et n1)
+  (y : lseq et ly)
   : prop
+  = forall (i : natlt ly).
+      let col = j + i / ch * step * ch + i % ch in
+      col < cols ==> (y @! i) %~
+        sparse_dprod_acc (y0 @! i) (Seq.map_seq rmapA elems) row_ind (ematrix_col (Kuiper.Chest.chest_map rmapB eB) col)
 
-val tile_vmprod_prop_lemma0
-  (#et : Type0) {| scalar et, sized et, has_vec_cpy et |}
-  (#n1 : nat { chunk et /? n1 })
-  (acc : erased (lseq et n1))
-  (#m2 #n2 : nat {  chunk et /? n2 })
-  (em2 : chest2 et m2 n2)
-  (j : nat { chunk et /? j })
+val intro_tile_mm_result
+  (#et : Type0) {| scalar et, real_like et |}
+  (rmapA rmapB : real -> real)
+  (ch : pos)
+  (#shared #cols : nat {  ch /? cols })
+  (#ly : nat { ch /? ly })
+  (y0 : erased (lseq real ly))
+  (eB : chest2 real shared cols)
+  (j : nat { ch /? j })
   (step : nat)
-: Lemma
-  (requires true)
-  (ensures
-    tile_vmprod_prop
-      acc
-      (Seq.empty <: lseq et 0) Seq.empty
-      em2 j step acc
-  )
+  (y : lseq et ly)
+: Lemma (requires y %~ y0)
+        (ensures tile_mm_result rmapA rmapB ch y0 (Seq.empty <: lseq real 0) Seq.empty eB j step y)
 
-val tile_mask_lemma
-  (#et : Type0) {| scalar et, sized et, has_vec_cpy et |}
-  (#shared #cols : nat { chunk et /? cols })
+val mask_tile_mm_result
+  (#et : Type0) {| scalar et, real_like et |}
+  (rmapA rmapB : real -> real)
+  (ch : pos)
+  (#shared #cols : nat { ch /? cols })
+  (#ly : nat { ch /? ly })
+  (y0 : lseq real ly)
   (nnz : nat)
   (mask_len : natle nnz)
-  (elems : erased (lseq et (nnz - mask_len)))
-  (row_ind : erased (lseq nat nnz))
-  (#_ : squash (in_bounds 0 shared row_ind))
-  (em2 : chest2 et shared cols)
-  (j : nat { chunk et /? j })
+  (elems : erased (lseq real (nnz - mask_len)))
+  (row_ind : erased (lseq nat nnz) { in_bounds 0 shared row_ind })
+  (eB : chest2 real shared cols)
+  (j : nat { ch /? j })
   (step : nat)
-  (#tlen : nat { chunk et /? tlen })
-  (tile0 tile : lseq et tlen)
+  (y : lseq et ly)
 : Lemma
-  (requires
-    tile_vmprod_prop
-      tile0
-      (Seq.create mask_len zero @+ elems) row_ind
-      em2 j step tile
-  )
-  (ensures
-    tile_vmprod_prop #_ #_ #_ #solve
-      tile0
-      elems (Seq.slice row_ind mask_len nnz)
-      em2 j step tile
-  )
+  (requires rmapA 0.0R == 0.0R /\
+    tile_mm_result rmapA rmapB ch y0 (Seq.create mask_len zero @+ elems) row_ind eB j step y)
+  (ensures  tile_mm_result rmapA rmapB ch y0 elems (Seq.slice row_ind mask_len nnz) eB j step y)
 
-val vmprod_is_tile
-  (#et : Type0) {| scalar et, sized et, has_vec_cpy et |}
-  (#rows #shared #cols : nat { chunk et /? cols })
-  (em1 : chest2 et rows shared)
+val tile_mm_result_lemma
+  (#et : Type0) {| scalar et, real_like et |}
+  (rmapA : real -> real { rmapA 0.0R == 0.0R })
+  (rmapB : real -> real)
+  (ch : pos)
+  (#rows #shared #cols : nat { ch /? cols })
+  (eA : chest2 real rows shared)
   (i : natlt rows)
   (#nnz : nat)
-  (elems : erased (lseq et nnz))
+  (elems : erased (lseq real nnz))
   (row_ind : erased (lseq nat nnz))
   (#_ : squash (in_bounds 0 shared row_ind /\ sorted row_ind))
-  (em2 : chest2 et shared cols)
-  (j : nat { chunk et /? j })
+  (eB : chest2 real shared cols)
+  (j : nat { ch /? j })
   (step : nat)
-  (#tlen : nat { chunk et /? tlen })
-  (tile : lseq et tlen)
+  (#ly : nat { ch /? ly })
+  (y : lseq et ly)
 : Lemma
   (requires
-    unsparse _ _ elems row_ind == ematrix_row em1 i /\
-    tile_vmprod_prop
-      (Seq.create tlen zero)
+    seq_unsparse _ _ elems row_ind == ematrix_row eA i /\
+    tile_mm_result rmapA rmapB ch
+      (Seq.create ly zero)
       elems row_ind
-      em2
+      eB
       j step
-      tile
+      y
   )
-  (ensures is_ematrix_tile #_ #_ #solve (matmul em1 em2) i j tile step)
-
-inline_for_extraction noextract
-fn tile_vmprod
-  (#et : Type0) {| scalar et, sized et, hvc : has_vec_cpy et |}
-  (#m1 #n1 : sz { chunk et /? n1 })
-  // (#ly : layout1 n1) {| ctlayout ly |}
-  (y : larray et n1)
-  (#vy : erased (lseq et n1))
-  (vy0 : erased (lseq et n1))
-  // (#lx : layout1 m1) {| ctlayout lx |}
-  (x : larray et m1)
-  (#fx : perm)
-  (#nnz : erased nat)
-  (elems : erased (lseq et nnz))
-  (row_ind : erased (lseq nat nnz))
-  (to : erased nat { to + m1 <= nnz })
-  (#ltm : layout2 m1 n1) {| ctlayout ltm |}
-  (tm : array2 et ltm)
-  (#tem : chest2 et m1 n1)
-  (#ftm : perm)
-  (#m2 #n2 : erased nat { chunk et /? n2 })
-  (gem : chest2 et m2 n2)
-  (j : sz { chunk et /? j })
-  (step : sz)
-  (#_ : squash (in_bounds 0 m2 row_ind))
-  norewrite
-  preserves gpu
-  // preserves x  |-> Frac fx (seq_to_chest1 (Seq.slice elems to (to + m1) <: lseq et m1))
-  preserves x  |-> Frac fx (Seq.slice elems to (to + m1) <: lseq et m1)
-  preserves tm |-> Frac ftm tem
-  requires  pure (chest2_tile_prop #_ #_ #hvc gem (Seq.slice row_ind to (to + m1)) j step tem)
-  requires  y  |-> vy
-  requires
-    pure (
-      tile_vmprod_prop
-        vy0
-        (Seq.slice elems 0 to <: lseq et to) (Seq.slice row_ind 0 to)
-        gem
-        j step
-        // (chest1_to_seq vy)
-        vy
-    )
-  ensures exists* (vy' : lseq et n1).
-    y |-> vy' **
-    pure (
-      tile_vmprod_prop
-        vy0
-        (Seq.slice elems 0 (to + m1) <: lseq et (to + m1)) (Seq.slice row_ind 0 (to + m1))
-        gem
-        j step
-        // (chest1_to_seq vy')
-        vy'
-    )
+  (ensures tile_values_approx ch (matmul (Kuiper.Chest.chest_map rmapA eA) (Kuiper.Chest.chest_map rmapB eB)) i j y step)
 
 open Kuiper.Array2.Strided { strided_row_major, aligned_strided_row_major }
 
 inline_for_extraction noextract
-fn tile_fused_vmprod
-  (#et : Type0) {| scalar et, sized et, has_vec_cpy et |}
-  (#m1 #n1 : sz { chunk et /? n1 })
-  (y : larray et n1)
-  (#vy : erased (lseq et n1))
-  (vy0 : erased (lseq et n1))
-  (elems : larray et m1)
-  (row_ind : larray sz m1)
-  (#fx : perm)
+fn tile_mm
+  (#ta #tb #et : Type0)
+  {| scalar ta, real_like ta, scalar tb, real_like tb, sized tb, has_vec_cpy tb,
+     scalar et, real_like et |}
+  (mapA : ta -> et)
+  (mapB : tb -> et)
+  (rmapA : real -> real { MU.approx1 mapA rmapA })
+  (rmapB : real -> real { MU.approx1 mapB rmapB })
+  (ch : szp)
+  (#shared #cols : szp { ch /? cols } )
+  (#ly : sz { ch /? ly })
+  (y : larray et ly)
+  (vy0 : erased (lseq real ly))
+  (#vy : erased (lseq et ly))
+  (#lA : sz) (elems : larray ta lA) (row_ind : larray sz lA) (#fA : perm)
   (#nnz : erased nat)
-  (velems : erased (lseq et nnz))
-  (vrow_ind : erased (lseq sz nnz))
-  (#m2 #n2 : szp { chunk et /? n2 })
-  (#lm : layout2 m2 n2) {| ctlayout lm, srm : strided_row_major lm |}
-  (m : array2 et lm)
-  (#fm : perm)
-  (#em : chest2 et m2 n2)
-  (j : sz { chunk et /? j })
+  (velems : erased (lseq ta nnz))
+  (vrow_ind : erased (lseq sz nnz) { in_bounds 0 shared (cast_pos vrow_ind) })
+  (relems : erased (lseq real nnz))
+  (#lB : layout2 shared cols) {| ctlayout lB, srm : strided_row_major lB |}
+  (mB : array2 tb lB) (#fB : perm) (#eB : chest2 tb shared cols)
+  (#rB : chest2 real shared cols)
+  (j : sz { ch /? j })
   (step : sz)
-  (#_ : squash (in_bounds 0 m2 (cast_pos vrow_ind)))
   (from to : erased nat { to <= nnz })
-  (cant : szle m1 { v cant == to - from })
+  (cant : szle lA { v cant == to - from })
   preserves gpu
-  // TODO aca solo tenemos una slice de estos arreglos
-  // cambiar slprop
-  // preserves elems   |-> Frac fx (Seq.slice velems from (from + m1) <: lseq et m1)
-  preserves pts_to_slice elems #fx 0 cant (Seq.slice velems from to <: lseq et cant)
-  preserves pts_to_slice row_ind #fx 0 cant (Seq.slice vrow_ind from to <: lseq sz cant)
-  preserves m |-> Frac fm em
-  requires  pure (aligned 16 (core m) /\ aligned_strided_row_major (chunk et) srm)
-  requires  pure (fits (j + n1 * step))
-  requires  y |-> vy
+  preserves pts_to_slice elems   #fA 0 cant (Seq.slice velems from to <: lseq ta cant)
+  preserves pts_to_slice row_ind #fA 0 cant (Seq.slice vrow_ind from to <: lseq sz cant)
+  preserves mB |-> Frac fB eB
+  requires  pure (chunk tb /? ch)
+  requires  pure (aligned 16 (core mB) /\ aligned_strided_row_major (chunk tb) srm)
+  requires  pure (fits (j + ly * step))
+  requires  pure (velems %~ relems /\ eB %~ rB)
   requires
+    y |-> vy **
     pure (
-      tile_vmprod_prop
+      tile_mm_result rmapA rmapB ch
         vy0
-        (Seq.slice velems 0 from <: lseq et from)
+        (Seq.slice relems 0 from <: lseq real from)
         (Seq.slice (cast_pos vrow_ind) 0 from)
-        em
+        rB
         j step
-        // (chest1_to_seq vy)
         vy
     )
-  ensures exists* (vy' : lseq et n1).
+  ensures exists* (vy' : lseq et ly).
     y |-> vy' **
     pure (
-      tile_vmprod_prop
+      tile_mm_result rmapA rmapB ch
         vy0
-        (Seq.slice velems 0 to <: lseq et to)
+        (Seq.slice relems 0 to <: lseq real to)
         (Seq.slice (cast_pos vrow_ind) 0 to <: lseq nat to)
-        // em j step (chest1_to_seq vy')
-        em j step vy'
+        rB j step vy'
     )

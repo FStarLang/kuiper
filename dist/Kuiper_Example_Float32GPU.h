@@ -20,6 +20,8 @@ float Kuiper_Example_Float32GPU_multiply(float x, float y);
 float Kuiper_Example_Float32GPU_exponentiate(float x);
 float Kuiper_Example_Float32GPU_reciprocal(float x);
 float Kuiper_Example_Float32GPU_inverse_root(float x);
+void Kuiper_Example_Float32GPU_arithmetic(
+    uint32_t n, float *inputs, float *outputs);
 
 #ifdef __cplusplus
 }

@@ -13,34 +13,26 @@ __global__ __launch_bounds__(1) static void
 Kuiper_Example_Stencil_stencil3x3_f32_add_rr_kernel_0(
     uint32_t cols_sub2, float *gIn, float *gOut)
 {
-    uint32_t bid = blockIdx.x;
+    uint32_t bid = (blockIdx.x);
     uint32_t i = (bid / cols_sub2);
     uint32_t j = (bid % cols_sub2);
     uint32_t ni = ((i * (cols_sub2 + 2)) + j);
-    float tl = gIn[ni];
     uint32_t ni1 = ((i * (cols_sub2 + 2)) + (j + 1));
-    float tm = gIn[ni1];
     uint32_t ni2 = ((i * (cols_sub2 + 2)) + (j + 2));
-    float tr = gIn[ni2];
     uint32_t ni3 = (((i + 1) * (cols_sub2 + 2)) + j);
-    float ml = gIn[ni3];
     uint32_t ni4 = (((i + 1) * (cols_sub2 + 2)) + (j + 1));
-    float mm = gIn[ni4];
     uint32_t ni5 = (((i + 1) * (cols_sub2 + 2)) + (j + 2));
-    float mr = gIn[ni5];
     uint32_t ni6 = (((i + 2) * (cols_sub2 + 2)) + j);
-    float bl = gIn[ni6];
     uint32_t ni7 = (((i + 2) * (cols_sub2 + 2)) + (j + 1));
-    float bm = gIn[ni7];
     uint32_t ni8 = (((i + 2) * (cols_sub2 + 2)) + (j + 2));
-    float br = gIn[ni8];
     float sv =
-        (((((((((tl * 1.0f) + (tm * 1.0f)) + (tr * 1.0f)) + (ml * 1.0f)) +
-                (mm * 1.0f)) +
-               (mr * 1.0f)) +
-              (bl * 1.0f)) +
-             (bm * 1.0f)) +
-            (br * 1.0f));
+        (((((((((gIn[ni] * 1.0f) + (gIn[ni1] * 1.0f)) + (gIn[ni2] * 1.0f)) +
+                 (gIn[ni3] * 1.0f)) +
+                (gIn[ni4] * 1.0f)) +
+               (gIn[ni5] * 1.0f)) +
+              (gIn[ni6] * 1.0f)) +
+             (gIn[ni7] * 1.0f)) +
+            (gIn[ni8] * 1.0f));
     uint32_t ni9 = ((i * cols_sub2) + j);
     gOut[ni9] = sv;
 }
@@ -50,33 +42,25 @@ __global__ __launch_bounds__(1) static void
 Kuiper_Example_Stencil_stencil3x3_i32_add_mul2_rc_kernel_1(
     uint32_t cols_sub2, uint32_t *gIn, uint32_t rows_sub2, uint32_t *gOut)
 {
-    uint32_t bid = blockIdx.x;
+    uint32_t bid = (blockIdx.x);
     uint32_t i = (bid / cols_sub2);
     uint32_t j = (bid % cols_sub2);
     uint32_t ni = ((i * (cols_sub2 + 2)) + j);
-    uint32_t tl = gIn[ni];
     uint32_t ni1 = ((i * (cols_sub2 + 2)) + (j + 1));
-    uint32_t tm = gIn[ni1];
     uint32_t ni2 = ((i * (cols_sub2 + 2)) + (j + 2));
-    uint32_t tr = gIn[ni2];
     uint32_t ni3 = (((i + 1) * (cols_sub2 + 2)) + j);
-    uint32_t ml = gIn[ni3];
     uint32_t ni4 = (((i + 1) * (cols_sub2 + 2)) + (j + 1));
-    uint32_t mm = gIn[ni4];
     uint32_t ni5 = (((i + 1) * (cols_sub2 + 2)) + (j + 2));
-    uint32_t mr = gIn[ni5];
     uint32_t ni6 = (((i + 2) * (cols_sub2 + 2)) + j);
-    uint32_t bl = gIn[ni6];
     uint32_t ni7 = (((i + 2) * (cols_sub2 + 2)) + (j + 1));
-    uint32_t bm = gIn[ni7];
     uint32_t ni8 = (((i + 2) * (cols_sub2 + 2)) + (j + 2));
-    uint32_t br = gIn[ni8];
-    uint32_t sv =
-        (((((((((tl * 1) + (tm * 1)) + (tr * 1)) + (ml * 1)) + (mm * 8)) +
-               (mr * 1)) +
-              (bl * 1)) +
-             (bm * 1)) +
-            (br * 1));
+    uint32_t sv = (((((((((gIn[ni] * 1) + (gIn[ni1] * 1)) + (gIn[ni2] * 1)) +
+                           (gIn[ni3] * 1)) +
+                          (gIn[ni4] * 8)) +
+                         (gIn[ni5] * 1)) +
+                        (gIn[ni6] * 1)) +
+                       (gIn[ni7] * 1)) +
+                   (gIn[ni8] * 1));
     uint32_t ni9 = ((j * rows_sub2) + i);
     gOut[ni9] = sv;
 }
@@ -86,7 +70,7 @@ void Kuiper_Example_Stencil_stencil3x3_f32_add_rr(
 {
     uint32_t rows_sub2 = (rows - 2);
     uint32_t cols_sub2 = (cols - 2);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Stencil_stencil3x3_f32_add_rr_kernel_0,
         (rows_sub2 * cols_sub2), ((uint32_t) 1U), ((uint32_t) 0U), s, cols_sub2,
         gIn, gOut);
@@ -99,7 +83,7 @@ void Kuiper_Example_Stencil_stencil3x3_i32_add_mul2_rc(
 {
     uint32_t rows_sub2 = (rows - 2);
     uint32_t cols_sub2 = (cols - 2);
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Stencil_stencil3x3_i32_add_mul2_rc_kernel_1,
         (rows_sub2 * cols_sub2), ((uint32_t) 1U), ((uint32_t) 0U), s, cols_sub2,
         gIn, rows_sub2, gOut);

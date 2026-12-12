@@ -15,18 +15,18 @@
 extern "C" {
 #endif
 
-typedef struct Kuiper_Sparse_Matrix_smatrix__uint32_s
-    Kuiper_Sparse_Matrix_smatrix__uint32;
+typedef struct Kuiper_Sparse_Matrix_csr_matrix__uint32_s
+    Kuiper_Sparse_Matrix_csr_matrix__uint32;
 
-struct Kuiper_Sparse_Matrix_smatrix__uint32_s {
+struct Kuiper_Sparse_Matrix_csr_matrix__uint32_s {
     uint32_t nnz;
     uint32_t *elems;
     uint32_t *col_ind;
     uint32_t *row_off;
 };
 
-void Kuiper_Example_Sparse_GEMM__gemm_u32_rr(uint32_t rows, uint32_t shared,
-    uint32_t cols, Kuiper_Sparse_Matrix_smatrix__uint32 gA, uint32_t *gB,
+void Kuiper_Example_Sparse_GEMM__mm_u32_rr(uint32_t rows, uint32_t shared,
+    uint32_t cols, Kuiper_Sparse_Matrix_csr_matrix__uint32 gA, uint32_t *gB,
     uint32_t *gC);
 
 #ifdef __cplusplus

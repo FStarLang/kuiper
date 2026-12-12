@@ -25,8 +25,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_Naive3_g_matmul_bf16_rrr_kernel_0(uint32_t m, uint32_t n, uint32_t k,
     custard_bf16 *gA, custard_bf16 *gB, custard_bf16 *gC)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t trow = (gid / n);
@@ -37,23 +37,19 @@ Klas_GEMM_Naive3_g_matmul_bf16_rrr_kernel_0(uint32_t m, uint32_t n, uint32_t k,
         while (k1 < k) {
             uint32_t __anf0 = k1;
             uint32_t ni = ((trow * k) + __anf0);
-            custard_bf16 __anf1 = gA[ni];
             uint32_t ni1 = ((__anf0 * n) + tcol);
-            custard_bf16 __anf01 = gB[ni1];
-            custard_bf16 y = custard_bf16_mul(__anf1, __anf01);
-            custard_bf16 old_c = c;
+            custard_bf16 y = custard_bf16_mul(gA[ni], gB[ni1]);
             custard_bf16 old_acc = acc;
-            custard_bf16 yc = custard_bf16_sub(y, old_c);
+            custard_bf16 yc = custard_bf16_sub(y, c);
             custard_bf16 t = custard_bf16_add(old_acc, yc);
             custard_bf16 delta = custard_bf16_sub(t, old_acc);
             custard_bf16 new_c = custard_bf16_sub(delta, yc);
             c = new_c;
             acc = t;
-            uint32_t __anf02 = k1;
-            k1 = (__anf02 + 1);
+            k1 = (k1 + 1);
         }
-        uint32_t ni1_1 = ((trow * n) + tcol);
-        gC[ni1_1] = acc;
+        uint32_t ni_1 = ((trow * n) + tcol);
+        gC[ni_1] = acc;
     }
 }
 
@@ -62,8 +58,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_Naive3_g_matmul_f32_rrr_kernel_1(
     uint32_t m, uint32_t n, uint32_t k, float *gA, float *gB, float *gC)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t trow = (gid / n);
@@ -74,23 +70,19 @@ Klas_GEMM_Naive3_g_matmul_f32_rrr_kernel_1(
         while (k1 < k) {
             uint32_t __anf0 = k1;
             uint32_t ni = ((trow * k) + __anf0);
-            float __anf1 = gA[ni];
             uint32_t ni1 = ((__anf0 * n) + tcol);
-            float __anf01 = gB[ni1];
-            float y = (__anf1 * __anf01);
-            float old_c = c;
+            float y = (gA[ni] * gB[ni1]);
             float old_acc = acc;
-            float yc = (y - old_c);
+            float yc = (y - c);
             float t = (old_acc + yc);
             float delta = (t - old_acc);
             float new_c = (delta - yc);
             c = new_c;
             acc = t;
-            uint32_t __anf02 = k1;
-            k1 = (__anf02 + 1);
+            k1 = (k1 + 1);
         }
-        uint32_t ni1_1 = ((trow * n) + tcol);
-        gC[ni1_1] = acc;
+        uint32_t ni_1 = ((trow * n) + tcol);
+        gC[ni_1] = acc;
     }
 }
 
@@ -99,8 +91,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_Naive3_g_matmul_f64_rrr_kernel_2(
     uint32_t m, uint32_t n, uint32_t k, double *gA, double *gB, double *gC)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t trow = (gid / n);
@@ -111,23 +103,19 @@ Klas_GEMM_Naive3_g_matmul_f64_rrr_kernel_2(
         while (k1 < k) {
             uint32_t __anf0 = k1;
             uint32_t ni = ((trow * k) + __anf0);
-            double __anf1 = gA[ni];
             uint32_t ni1 = ((__anf0 * n) + tcol);
-            double __anf01 = gB[ni1];
-            double y = (__anf1 * __anf01);
-            double old_c = c;
+            double y = (gA[ni] * gB[ni1]);
             double old_acc = acc;
-            double yc = (y - old_c);
+            double yc = (y - c);
             double t = (old_acc + yc);
             double delta = (t - old_acc);
             double new_c = (delta - yc);
             c = new_c;
             acc = t;
-            uint32_t __anf02 = k1;
-            k1 = (__anf02 + 1);
+            k1 = (k1 + 1);
         }
-        uint32_t ni1_1 = ((trow * n) + tcol);
-        gC[ni1_1] = acc;
+        uint32_t ni_1 = ((trow * n) + tcol);
+        gC[ni_1] = acc;
     }
 }
 
@@ -136,8 +124,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_Naive3_g_matmul_bf16_ccc_kernel_3(uint32_t m, uint32_t n,
     custard_bf16 *gA, uint32_t k, custard_bf16 *gB, custard_bf16 *gC)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t trow = (gid / n);
@@ -148,23 +136,19 @@ Klas_GEMM_Naive3_g_matmul_bf16_ccc_kernel_3(uint32_t m, uint32_t n,
         while (k1 < k) {
             uint32_t __anf0 = k1;
             uint32_t ni = ((__anf0 * m) + trow);
-            custard_bf16 __anf1 = gA[ni];
             uint32_t ni1 = ((tcol * k) + __anf0);
-            custard_bf16 __anf01 = gB[ni1];
-            custard_bf16 y = custard_bf16_mul(__anf1, __anf01);
-            custard_bf16 old_c = c;
+            custard_bf16 y = custard_bf16_mul(gA[ni], gB[ni1]);
             custard_bf16 old_acc = acc;
-            custard_bf16 yc = custard_bf16_sub(y, old_c);
+            custard_bf16 yc = custard_bf16_sub(y, c);
             custard_bf16 t = custard_bf16_add(old_acc, yc);
             custard_bf16 delta = custard_bf16_sub(t, old_acc);
             custard_bf16 new_c = custard_bf16_sub(delta, yc);
             c = new_c;
             acc = t;
-            uint32_t __anf02 = k1;
-            k1 = (__anf02 + 1);
+            k1 = (k1 + 1);
         }
-        uint32_t ni1_1 = ((tcol * m) + trow);
-        gC[ni1_1] = acc;
+        uint32_t ni_1 = ((tcol * m) + trow);
+        gC[ni_1] = acc;
     }
 }
 
@@ -173,8 +157,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_Naive3_g_matmul_f32_ccc_kernel_4(
     uint32_t m, uint32_t n, float *gA, uint32_t k, float *gB, float *gC)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t trow = (gid / n);
@@ -185,23 +169,19 @@ Klas_GEMM_Naive3_g_matmul_f32_ccc_kernel_4(
         while (k1 < k) {
             uint32_t __anf0 = k1;
             uint32_t ni = ((__anf0 * m) + trow);
-            float __anf1 = gA[ni];
             uint32_t ni1 = ((tcol * k) + __anf0);
-            float __anf01 = gB[ni1];
-            float y = (__anf1 * __anf01);
-            float old_c = c;
+            float y = (gA[ni] * gB[ni1]);
             float old_acc = acc;
-            float yc = (y - old_c);
+            float yc = (y - c);
             float t = (old_acc + yc);
             float delta = (t - old_acc);
             float new_c = (delta - yc);
             c = new_c;
             acc = t;
-            uint32_t __anf02 = k1;
-            k1 = (__anf02 + 1);
+            k1 = (k1 + 1);
         }
-        uint32_t ni1_1 = ((tcol * m) + trow);
-        gC[ni1_1] = acc;
+        uint32_t ni_1 = ((tcol * m) + trow);
+        gC[ni_1] = acc;
     }
 }
 
@@ -210,8 +190,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_Naive3_g_matmul_f64_ccc_kernel_5(
     uint32_t m, uint32_t n, double *gA, uint32_t k, double *gB, double *gC)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (m * n)) {
         uint32_t trow = (gid / n);
@@ -222,35 +202,32 @@ Klas_GEMM_Naive3_g_matmul_f64_ccc_kernel_5(
         while (k1 < k) {
             uint32_t __anf0 = k1;
             uint32_t ni = ((__anf0 * m) + trow);
-            double __anf1 = gA[ni];
             uint32_t ni1 = ((tcol * k) + __anf0);
-            double __anf01 = gB[ni1];
-            double y = (__anf1 * __anf01);
-            double old_c = c;
+            double y = (gA[ni] * gB[ni1]);
             double old_acc = acc;
-            double yc = (y - old_c);
+            double yc = (y - c);
             double t = (old_acc + yc);
             double delta = (t - old_acc);
             double new_c = (delta - yc);
             c = new_c;
             acc = t;
-            uint32_t __anf02 = k1;
-            k1 = (__anf02 + 1);
+            k1 = (k1 + 1);
         }
-        uint32_t ni1_1 = ((tcol * m) + trow);
-        gC[ni1_1] = acc;
+        uint32_t ni_1 = ((tcol * m) + trow);
+        gC[ni_1] = acc;
     }
 }
 
 void Klas_GEMM_Naive3_g_matmul_bf16_rrr(uint32_t m, uint32_t n, uint32_t k,
     custard_bf16 *gA, custard_bf16 *gB, custard_bf16 *gC)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_GEMM_Naive3_g_matmul_bf16_rrr_kernel_0,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         k, gA, gB, gC);
@@ -261,12 +238,13 @@ void Klas_GEMM_Naive3_g_matmul_bf16_rrr(uint32_t m, uint32_t n, uint32_t k,
 void Klas_GEMM_Naive3_g_matmul_f32_rrr(
     uint32_t m, uint32_t n, uint32_t k, float *gA, float *gB, float *gC)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_GEMM_Naive3_g_matmul_f32_rrr_kernel_1,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         k, gA, gB, gC);
@@ -277,12 +255,13 @@ void Klas_GEMM_Naive3_g_matmul_f32_rrr(
 void Klas_GEMM_Naive3_g_matmul_f64_rrr(
     uint32_t m, uint32_t n, uint32_t k, double *gA, double *gB, double *gC)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_GEMM_Naive3_g_matmul_f64_rrr_kernel_2,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         k, gA, gB, gC);
@@ -293,12 +272,13 @@ void Klas_GEMM_Naive3_g_matmul_f64_rrr(
 void Klas_GEMM_Naive3_g_matmul_bf16_ccc(uint32_t m, uint32_t n, uint32_t k,
     custard_bf16 *gA, custard_bf16 *gB, custard_bf16 *gC)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_GEMM_Naive3_g_matmul_bf16_ccc_kernel_3,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         gA, k, gB, gC);
@@ -309,12 +289,13 @@ void Klas_GEMM_Naive3_g_matmul_bf16_ccc(uint32_t m, uint32_t n, uint32_t k,
 void Klas_GEMM_Naive3_g_matmul_f32_ccc(
     uint32_t m, uint32_t n, uint32_t k, float *gA, float *gB, float *gC)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_GEMM_Naive3_g_matmul_f32_ccc_kernel_4,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         gA, k, gB, gC);
@@ -325,12 +306,13 @@ void Klas_GEMM_Naive3_g_matmul_f32_ccc(
 void Klas_GEMM_Naive3_g_matmul_f64_ccc(
     uint32_t m, uint32_t n, uint32_t k, double *gA, double *gB, double *gC)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((m * n) % 1024) != 0)
+    if (((m * n) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_GEMM_Naive3_g_matmul_f64_ccc_kernel_5,
         (((m * n) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s, m, n,
         gA, k, gB, gC);

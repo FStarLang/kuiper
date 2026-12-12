@@ -8,7 +8,7 @@ __global__ static void Kuiper_Example_ZeroKernel_test_kernel_0(void) {}
 
 void Kuiper_Example_ZeroKernel_test(void)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_ZeroKernel_test_kernel_0, ((uint32_t) 1U),
         ((uint32_t) 0U), ((uint32_t) 0U), s);
     KPR_MUST_stream_sync(s);

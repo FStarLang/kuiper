@@ -134,6 +134,80 @@ let tile_prefix_bound
     FStar.Math.Lemmas.lemma_mult_le_right
       tile (tile_idx + 1) (whole / tile)
 
+(* Global index [tile_idx * tile + i] of a tile prefix, returned with its
+   range facts so callers need no nonlinear reasoning. *)
+let tile_glob
+  (whole : nat)
+  (tile : pos {tile /? whole})
+  (tile_idx : natlt (whole / tile))
+  (i : nat {i <= tile})
+  : r:nat{r == tile_idx * tile + i /\ r <= whole}
+  = tile_prefix_bound whole tile tile_idx i;
+    tile_idx * tile + i
+
+(* Global index [tile_idx * tile + i] of an in-tile position, strictly in range. *)
+let tile_glob_lt
+  (whole : nat)
+  (tile : pos {tile /? whole})
+  (tile_idx : natlt (whole / tile))
+  (i : natlt tile)
+  : r:natlt whole{r == tile_idx * tile + i}
+  = tile_prefix_bound whole tile tile_idx (i + 1);
+    tile_idx * tile + i
+
+(* Subtile element accesses at inner index [j] of K tile [bkIdx].  The global
+   indices are passed in already range-refined, so typing the statement needs
+   no nonlinear tile arithmetic. *)
+let __gms_tile_acc
+  (#ta #tb : Type0)
+  (#m #n #k : nat)
+  (eA : chest2 ta m k)
+  (eB : chest2 tb k n)
+  (bm : pos{bm /?+ m})
+  (bn : pos{bn /?+ n})
+  (bk : pos{bk /?+ k})
+  (mrow : natlt (m/bm))
+  (mcol : natlt (n/bn))
+  (local_r : natlt bm)
+  (local_c : natlt bn)
+  (bkIdx : natlt (k/bk))
+  (j : natlt bk)
+  (gr : natlt m) (gc : natlt n) (gk : natlt k)
+  : Lemma
+    (requires gr == mrow * bm + local_r /\ gc == mcol * bn + local_c /\ gk == bkIdx * bk + j)
+    (ensures
+     acc2 (ematrix_subtile eA bm bk mrow bkIdx) local_r j == acc2 eA gr gk /\
+     acc2 (ematrix_subtile eB bk bn bkIdx mcol) j local_c == acc2 eB gk gc)
+  = Kuiper.EMatrix.Tiling.subtile_acc2 eA bm bk mrow bkIdx local_r j;
+    Kuiper.EMatrix.Tiling.subtile_acc2 eB bk bn bkIdx mcol j local_c
+
+(* One inductive step of [__gms_tiled_step], stated over abstract indices
+   (no tile arithmetic): unfold both sums one step and combine with the IH. *)
+let __gms_tiled_step_aux
+  (#ta #tb #tacc : Type0) {| scalar tacc |}
+  (mapA : ta -> tacc) (mapB : tb -> tacc)
+  (#m #n #k #bm #bn #bk : nat)
+  (z : tacc)
+  (sA : chest2 ta bm bk)
+  (sB : chest2 tb bk bn)
+  (eA : chest2 ta m k)
+  (eB : chest2 tb k n)
+  (lr : natlt bm) (lc : natlt bn)
+  (gr : natlt m) (gc : natlt n)
+  (base : nat)
+  (d : pos{d <= bk /\ base + d <= k})
+  : Lemma
+    (requires
+      __gms mapA mapB z sA sB lr lc (d - 1)
+        == __gms mapA mapB (zero #tacc) eA eB gr gc (base + (d - 1)) /\
+      acc2 sA lr (d - 1) == acc2 eA gr (base + (d - 1)) /\
+      acc2 sB (d - 1) lc == acc2 eB (base + (d - 1)) gc)
+    (ensures
+      __gms mapA mapB z sA sB lr lc d
+        == __gms mapA mapB (zero #tacc) eA eB gr gc (base + d))
+  = __gms_fwd mapA mapB z sA sB lr lc (d - 1);
+    __gms_fwd mapA mapB (zero #tacc) eA eB gr gc (base + (d - 1))
+
 (* Tiled accumulation step: computing __gms on a subtile with the previous
    accumulation equals advancing the full accumulation by d more elements. *)
 let rec __gms_tiled_step
@@ -164,17 +238,17 @@ let rec __gms_tiled_step
   = if d = 0 then ()
     else (
       __gms_tiled_step mapA mapB eA eB bm bn bk mrow mcol local_r local_c bkIdx (d - 1);
-      MS.__gmatmul_single_lemma
-        (__gms mapA mapB (zero #tacc) eA eB (mrow * bm + local_r) (mcol * bn + local_c) (bkIdx * bk))
-        (__mulm mapA mapB) add
+      let gr = tile_glob_lt m bm mrow local_r in
+      let gc = tile_glob_lt n bn mcol local_c in
+      let base = tile_glob k bk bkIdx 0 in
+      let gk = tile_glob_lt k bk bkIdx (d - 1) in
+      tile_prefix_bound k bk bkIdx d;
+      __gms_tile_acc eA eB bm bn bk mrow mcol local_r local_c bkIdx (d - 1) gr gc gk;
+      __gms_tiled_step_aux mapA mapB
+        (__gms mapA mapB (zero #tacc) eA eB gr gc base)
         (ematrix_subtile eA bm bk mrow bkIdx)
         (ematrix_subtile eB bk bn bkIdx mcol)
-        local_r local_c d;
-      tile_prefix_bound k bk bkIdx d;
-      MS.__gmatmul_single_lemma
-        (zero #tacc) (__mulm mapA mapB) add eA eB
-        (mrow * bm + local_r) (mcol * bn + local_c)
-        (bkIdx * bk + d)
+        eA eB local_r local_c gr gc base d
     )
 
 (* Non-recursive wrapper for d=bk with SMTPat: the full tile step. *)
@@ -306,9 +380,160 @@ let __bkIdx_loop_step
       = let local_r : natlt bm = tm * threadRow + idx / tn in
         let local_c : natlt bn = tn * threadCol + idx % tn in
         __gms_tiled_step mapA mapB eA eB bm bn bk mrow mcol local_r local_c bkIdx bk;
+        FStar.Math.Lemmas.distributivity_add_left bkIdx 1 bk;
         assert (bkIdx * bk + bk == (bkIdx + 1) * bk)
     in
     FStar.Classical.forall_intro aux
+
+(* Register-tile product invariant of [subproducts2d]: the first [bound]
+   entries of [v] hold [v_cur] plus their rank-1 update, the rest equal
+   [v_cur].  Opaque so the loop VCs reason about it only through the lemmas
+   below (the inlined quantifier with [idx / tn], [idx % tn] was seed-fragile). *)
+(* Every row/column of register tile [a] lies inside the block:
+   [t * a + j < b] for all [j < t], when [t] divides [b] and [a < b / t]. *)
+let reg_tile_bound (b t : pos) (a : nat)
+  : Lemma (requires b % t == 0 /\ a < b / t)
+          (ensures t * a + t <= b /\ (forall (j : natlt t). t * a + j < b))
+  = FStar.Math.Lemmas.lemma_div_exact b t;
+    FStar.Math.Lemmas.lemma_mult_le_left t (a + 1) (b / t);
+    FStar.Math.Lemmas.distributivity_add_right t a 1
+
+(* Opaque prefix invariants for the register caches of [subproducts2d]:
+   [v] holds the first [bound] entries of column [d] (resp. row [d]) of
+   register tile [a] of [e]. Kept opaque so that the loop VCs only see
+   the step lemmas below. *)
+[@@"opaque_to_smt"]
+let cacheA (#t : Type) (#d0 #d1 : nat) (e : chest2 t d0 d1)
+  (tm : pos) (a d : nat) (v : seq t) (bound : nat) : prop
+  = d < d1 /\ tm * a + tm <= d0 /\ bound <= tm /\ len v == tm /\
+    (forall (k : natlt bound). v @! k == acc2 e (tm * a + k) d)
+
+[@@"opaque_to_smt"]
+let cacheB (#t : Type) (#d0 #d1 : nat) (e : chest2 t d0 d1)
+  (tn : pos) (a d : nat) (v : seq t) (bound : nat) : prop
+  = d < d0 /\ tn * a + tn <= d1 /\ bound <= tn /\ len v == tn /\
+    (forall (k : natlt bound). v @! k == acc2 e d (tn * a + k))
+
+let cacheA_init (#t : Type) (#d0 #d1 : nat) (e : chest2 t d0 d1)
+  (tm : pos) (a d : nat) (v : seq t)
+  : Lemma (requires d < d1 /\ tm * a + tm <= d0 /\ len v == tm)
+          (ensures cacheA e tm a d v 0)
+  = reveal_opaque (`%cacheA) (cacheA e tm a d v 0)
+
+let cacheA_step (#t : Type) (#d0 #d1 : nat) (e : chest2 t d0 d1)
+  (tm : pos) (a d : nat) (v : seq t) (j : nat) (x : t)
+  : Lemma (requires len v == tm /\ cacheA e tm a d v j /\ j < tm /\ tm * a + j < d0 /\ d < d1 /\
+                    x == acc2 e (tm * a + j) d)
+          (ensures cacheA e tm a d (Seq.upd v j x) (j + 1))
+  = reveal_opaque (`%cacheA) (cacheA e tm a d v j);
+    reveal_opaque (`%cacheA) (cacheA e tm a d (Seq.upd v j x) (j + 1))
+
+let cacheA_full (#t : Type) (#d0 #d1 : nat) (e : chest2 t d0 d1)
+  (tm : pos) (a d : nat) (v : seq t)
+  : Lemma (requires cacheA e tm a d v tm)
+          (ensures d < d1 /\ tm * a + tm <= d0 /\ len v == tm /\
+                   (forall (k : natlt tm). v @! k == acc2 e (tm * a + k) d))
+  = reveal_opaque (`%cacheA) (cacheA e tm a d v tm)
+
+let cacheB_init (#t : Type) (#d0 #d1 : nat) (e : chest2 t d0 d1)
+  (tn : pos) (a d : nat) (v : seq t)
+  : Lemma (requires d < d0 /\ tn * a + tn <= d1 /\ len v == tn)
+          (ensures cacheB e tn a d v 0)
+  = reveal_opaque (`%cacheB) (cacheB e tn a d v 0)
+
+let cacheB_step (#t : Type) (#d0 #d1 : nat) (e : chest2 t d0 d1)
+  (tn : pos) (a d : nat) (v : seq t) (j : nat) (x : t)
+  : Lemma (requires len v == tn /\ cacheB e tn a d v j /\ j < tn /\ tn * a + j < d1 /\ d < d0 /\
+                    x == acc2 e d (tn * a + j))
+          (ensures cacheB e tn a d (Seq.upd v j x) (j + 1))
+  = reveal_opaque (`%cacheB) (cacheB e tn a d v j);
+    reveal_opaque (`%cacheB) (cacheB e tn a d (Seq.upd v j x) (j + 1))
+
+let cacheB_full (#t : Type) (#d0 #d1 : nat) (e : chest2 t d0 d1)
+  (tn : pos) (a d : nat) (v : seq t)
+  : Lemma (requires cacheB e tn a d v tn)
+          (ensures d < d0 /\ tn * a + tn <= d1 /\ len v == tn /\
+                   (forall (k : natlt tn). v @! k == acc2 e d (tn * a + k)))
+  = reveal_opaque (`%cacheB) (cacheB e tn a d v tn)
+
+let sub_row (tm tn : pos) (idx : natlt (tm * tn)) : natlt tm =
+  FStar.Math.Lemmas.euclidean_division_definition idx tn;
+  if idx / tn >= tm then FStar.Math.Lemmas.lemma_mult_le_right tn tm (idx / tn);
+  idx / tn
+
+[@@"opaque_to_smt"]
+let sub_inv
+  (#ta #tb #tacc : Type0) {| scalar tacc |}
+  (mapA : ta -> tacc) (mapB : tb -> tacc)
+  (tm tn : pos)
+  (v_cur : seq tacc)
+  (vrAcol : lseq ta tm) (vrBrow : lseq tb tn)
+  (bound : nat) (v : seq tacc)
+  : prop
+  = len v_cur == tm * tn /\ len v == tm * tn /\
+    (forall (idx : natlt (tm * tn)).
+      v @! idx ==
+        (if idx < bound
+         then add (v_cur @! idx) (__mulm mapA mapB (vrAcol @! sub_row tm tn idx) (vrBrow @! (idx % tn)))
+         else v_cur @! idx))
+
+let sub_inv_init
+  (#ta #tb #tacc : Type0) {| scalar tacc |}
+  (mapA : ta -> tacc) (mapB : tb -> tacc)
+  (tm tn : pos) (v_cur : seq tacc)
+  (vrAcol : lseq ta tm) (vrBrow : lseq tb tn)
+  : Lemma (requires len v_cur == tm * tn)
+          (ensures sub_inv mapA mapB tm tn v_cur vrAcol vrBrow 0 v_cur)
+  = reveal_opaque (`%sub_inv) (sub_inv mapA mapB tm tn v_cur vrAcol vrBrow 0 v_cur)
+
+let sub_inv_step
+  (#ta #tb #tacc : Type0) {| scalar tacc |}
+  (mapA : ta -> tacc) (mapB : tb -> tacc)
+  (tm tn : pos) (v_cur : seq tacc)
+  (vrAcol : lseq ta tm) (vrBrow : lseq tb tn)
+  (m : natlt tm) (n : natlt tn) (v : seq tacc) (x : tacc)
+  : Lemma
+    (requires
+      sub_inv mapA mapB tm tn v_cur vrAcol vrBrow (m * tn + n) v /\
+      m * tn + n < len v /\
+      x == add (Seq.index v (m * tn + n)) (mul (mapA (vrAcol @! m)) (mapB (vrBrow @! n))))
+    (ensures
+      m * tn + n < tm * tn /\
+      sub_inv mapA mapB tm tn v_cur vrAcol vrBrow (m * tn + (n + 1))
+        (Seq.upd v (m * tn + n) x))
+  = reveal_opaque (`%sub_inv) (sub_inv mapA mapB tm tn v_cur vrAcol vrBrow (m * tn + n) v);
+    reveal_opaque (`%sub_inv) (sub_inv mapA mapB tm tn v_cur vrAcol vrBrow (m * tn + (n + 1))
+                                 (Seq.upd v (m * tn + n) x));
+    let j = m * tn + n in
+    FStar.Math.Lemmas.lemma_div_plus n m tn;
+    FStar.Math.Lemmas.small_div n tn;
+    FStar.Math.Lemmas.lemma_mod_plus n m tn;
+    FStar.Math.Lemmas.small_mod n tn;
+    assert (j / tn == m /\ j % tn == n)
+
+let sub_inv_row_done
+  (#ta #tb #tacc : Type0) {| scalar tacc |}
+  (mapA : ta -> tacc) (mapB : tb -> tacc)
+  (tm tn : pos) (v_cur : seq tacc)
+  (vrAcol : lseq ta tm) (vrBrow : lseq tb tn)
+  (m : nat) (v : seq tacc)
+  : Lemma
+    (requires sub_inv mapA mapB tm tn v_cur vrAcol vrBrow (m * tn + tn) v)
+    (ensures sub_inv mapA mapB tm tn v_cur vrAcol vrBrow ((m + 1) * tn) v)
+  = FStar.Math.Lemmas.distributivity_add_left m 1 tn
+
+let sub_inv_full
+  (#ta #tb #tacc : Type0) {| scalar tacc |}
+  (mapA : ta -> tacc) (mapB : tb -> tacc)
+  (tm tn : pos) (v_cur : seq tacc)
+  (vrAcol : lseq ta tm) (vrBrow : lseq tb tn)
+  (v : seq tacc)
+  : Lemma
+    (requires sub_inv mapA mapB tm tn v_cur vrAcol vrBrow (tm * tn) v)
+    (ensures len v_cur == tm * tn /\ len v == tm * tn /\
+      (forall (idx : natlt (tm * tn)).
+        v @! idx == add (v_cur @! idx) (__mulm mapA mapB (vrAcol @! (idx / tn)) (vrBrow @! (idx % tn)))))
+  = reveal_opaque (`%sub_inv) (sub_inv mapA mapB tm tn v_cur vrAcol vrBrow (tm * tn) v)
 
 inline_for_extraction noextract
 fn subproducts2d
@@ -342,6 +567,8 @@ fn subproducts2d
         __gms mapA mapB (vrchProd @! idx) eA eB (tm * arow + i) (tn * bcol + j) bk)
 {
   open Pulse.Lib.Array;
+  reg_tile_bound bm tm (SZ.v arow);
+  reg_tile_bound bn tn (SZ.v bcol);
 
   let mut dotIdx : sz = 0sz;
   while (!dotIdx <^ bk)
@@ -359,49 +586,59 @@ fn subproducts2d
     let mut rAcol : Pulse.Lib.Array.array ta = [| zero #ta #_ ; tm |];
     let mut rBrow : Pulse.Lib.Array.array tb = [| zero #tb #_ ; tn |];
 
+    with vrA0. assert rAcol |-> vrA0;
+    cacheA_init eA tm arow !dotIdx vrA0;
     let mut j0 = 0sz;
     while (!j0 <^ tm)
       invariant exists* (vj0 : sz{SZ.v vj0 <= tm}). j0 |-> vj0
       invariant exists* (vrAcol : lseq ta tm).
         rAcol |-> vrAcol **
-        pure (forall (k : natlt (!j0)).
-                vrAcol @! k == acc2 eA (tm * arow + k) !dotIdx)
+        pure (cacheA eA tm arow !dotIdx vrAcol !j0)
       decreases (tm - !j0)
     {
+      with vrA. assert rAcol |-> vrA;
       pts_to_len rAcol;
       let vj0r = !j0;
       let vdir = !dotIdx;
-      let va = tensor_read gA ((tm *^ arow +^ vj0r <: szlt _), ((vdir <: szlt _), ()));
-      rAcol.(!j0) <- va;
+      let va = read gA ((tm *^ arow +^ vj0r <: szlt _), ((vdir <: szlt _), ()));
+      cacheA_step eA tm arow vdir vrA (SZ.v vj0r) va;
+      rAcol.(vj0r) <- va;
       j0 := !j0 +^ 1sz;
     };
     with vrAcol. assert rAcol |-> vrAcol;
+    cacheA_full eA tm arow !dotIdx vrAcol;
     assert
         pure (forall (k : natlt tm).
                 vrAcol @! k == acc2 eA (tm * arow + k) !dotIdx);
 
+    with vrB0. assert rBrow |-> vrB0;
+    cacheB_init eB tn bcol !dotIdx vrB0;
     let mut j1 = 0sz;
     while (!j1 <^ tn)
       invariant exists* (vj1 : sz{SZ.v vj1 <= tn}). j1 |-> vj1
       invariant exists* (vrBrow : lseq tb tn).
         rBrow |-> vrBrow **
-        pure (forall (k : natlt (!j1)).
-                vrBrow @! k == acc2 eB !dotIdx (tn * bcol + k))
+        pure (cacheB eB tn bcol !dotIdx vrBrow !j1)
       decreases (tn - !j1)
     {
+      with vrB. assert rBrow |-> vrB;
       pts_to_len rBrow;
       let vdir2 = !dotIdx;
       let vj1r = !j1;
-      let vb = tensor_read gB ((vdir2 <: szlt _), ((tn *^ bcol +^ vj1r <: szlt _), ()));
-      rBrow.(!j1) <- vb;
+      let vb = read gB ((vdir2 <: szlt _), ((tn *^ bcol +^ vj1r <: szlt _), ()));
+      cacheB_step eB tn bcol vdir2 vrB (SZ.v vj1r) vb;
+      rBrow.(vj1r) <- vb;
       j1 := !j1 +^ 1sz;
     };
     with vrBrow. assert rBrow |-> vrBrow;
+    cacheB_full eB tn bcol !dotIdx vrBrow;
     assert
         pure (forall (k : natlt tn).
                 vrBrow @! k == acc2 eB !dotIdx (tn * bcol + k));
 
     with v_cur. assert rchProd |-> v_cur;
+    pts_to_len rchProd;
+    sub_inv_init mapA mapB tm tn v_cur vrAcol vrBrow;
 
     let mut resIdxM = 0sz;
     while (!resIdxM <^ tm)
@@ -409,11 +646,7 @@ fn subproducts2d
       invariant exists* (v_m : seq tacc).
         rchProd |-> v_m **
         pure (len v_m == tm * tn /\
-              (forall (idx : natlt (tm * tn)).
-                v_m @! idx ==
-                  (if idx < !resIdxM * tn
-                   then add (v_cur @! idx) (__mulm mapA mapB (vrAcol @! (idx / tn)) (vrBrow @! (idx % tn)))
-                   else v_cur @! idx)))
+              sub_inv mapA mapB tm tn v_cur vrAcol vrBrow (!resIdxM * tn) v_m)
       decreases (tm - !resIdxM)
     {
       let mut resIdxN = 0sz;
@@ -422,30 +655,34 @@ fn subproducts2d
         invariant exists* (v_n : seq tacc).
           rchProd |-> v_n **
           pure (len v_n == tm * tn /\
-                (forall (idx : natlt (tm * tn)).
-                  v_n @! idx ==
-                    (if idx < !resIdxM * tn + !resIdxN
-                     then add (v_cur @! idx) (__mulm mapA mapB (vrAcol @! (idx / tn)) (vrBrow @! (idx % tn)))
-                     else v_cur @! idx)))
+                sub_inv mapA mapB tm tn v_cur vrAcol vrBrow (!resIdxM * tn + !resIdxN) v_n)
         decreases (tn - !resIdxN)
       {
         pts_to_len rAcol;
         pts_to_len rBrow;
         pts_to_len rchProd;
+        with v_n. assert rchProd |-> v_n;
 
         (* works on arrays and therefore does not have the nice matrix abstraction *)
-        let ra = rAcol.(!resIdxM);
-        let rb = rBrow.(!resIdxN);
-        let idx = !resIdxM *^ tn +^ !resIdxN;
+        let vm = !resIdxM;
+        let vn = !resIdxN;
+        let ra = rAcol.(vm);
+        let rb = rBrow.(vn);
+        let idx = vm *^ tn +^ vn;
         let old = rchProd.(idx);
         let mad = old `add` ((mapA ra) `mul` (mapB rb));
+        sub_inv_step mapA mapB tm tn v_cur vrAcol vrBrow (SZ.v vm) (SZ.v vn) v_n mad;
         rchProd.(idx) <- mad;
 
         resIdxN := !resIdxN +^ 1sz;
       };
 
+      with v_r. assert rchProd |-> v_r;
+      sub_inv_row_done mapA mapB tm tn v_cur vrAcol vrBrow (SZ.v !resIdxM) v_r;
       resIdxM := !resIdxM +^ 1sz;
     };
+    with v_all. assert rchProd |-> v_all;
+    sub_inv_full mapA mapB tm tn v_cur vrAcol vrBrow v_all;
 
     (* After the double loop: all elements are updated.
        Re-establish the outer loop invariant for dotIdx + 1.
@@ -530,6 +767,13 @@ let div_lt_bound_pat_r (x a b : nat)
 let sz_rem_spec (a : SZ.t) (b : SZ.t{SZ.v b <> 0})
   : Lemma (SZ.v (a %^ b) == SZ.v a % SZ.v b)
   = FStar.Math.Lemmas.euclidean_division_definition (SZ.v a) (SZ.v b)
+
+(* [x*bm + (y*tm + z)] after substituting the three coordinates; stated in an
+   empty context because, inside [bkf], Z3 can diverge on this substitution. *)
+let coord_subst (x bm y tm z x' y' z' : int)
+  : Lemma (requires x == x' /\ y == y' /\ z == z')
+          (ensures x * bm + y * tm + z == x' * bm + (y' * tm + z'))
+  = ()
 
 (* Positivity of a product of positives, proved in an empty context. *)
 let mul_pos (a b : pos) : Lemma (a * b > 0) = ()
@@ -848,11 +1092,11 @@ fn epilogue
       overwrite the the cell in gC *)
       let vrm = !resIdxM;
       let vrn = !resIdxN;
-      let v0 = tensor_read t_tile ((vrm <: szlt _), ((vrn <: szlt _), ()));
+      let v0 = read t_tile ((vrm <: szlt _), ((vrn <: szlt _), ()));
       idx2d_bound (SZ.v vrm) (SZ.v vrn) (SZ.v tm) (SZ.v tn);
       let v1 = rchProd.(!resIdxM *^ tn +^ !resIdxN);
       let v' = comb v0 v1;
-      tensor_write t_tile ((vrm <: szlt _), ((vrn <: szlt _), ())) v';
+      write t_tile ((vrm <: szlt _), ((vrn <: szlt _), ())) v';
 
       (* Key arithmetic fact for the invariant step: for (i,j) in bounds,
          i*tn+j == resIdxM*tn+resIdxN iff i==resIdxM /\ j==resIdxN.
@@ -1291,15 +1535,15 @@ let bt2d_cptr_eq (batch m n : nat) (bm bn tm tn : pos)
    discharge [elim_trade]'s pure side-condition inside [bkf] (whose ambient
    context is too heavy for Z3 to re-derive even this trivial arithmetic fact).
    For [x =!= ci0] the two threshold [if]s pick the same branch, so the two
-   [tensor_pts_to_cell] slprops coincide. *)
+   [pts_to_cell] slprops coincide. *)
 let bt2d_ite_thresh_slprop
   (#et : Type0) (#r : nat) (#d : shape r) (#l : tlayout d) (a : T.tensor et l)
   (nn : pos) (ci0 : nat)
   (ptr : (natlt nn) -> GTot (abs d))
   (fA fB : (natlt nn) -> GTot et)
   : Lemma (forall (x : natlt nn). ~(x == ci0) ==>
-      T.tensor_pts_to_cell a #1.0R (ptr x) (if x < ci0 + 1 then fA x else fB x)
-      == T.tensor_pts_to_cell a #1.0R (ptr x) (if x < ci0 then fA x else fB x))
+      T.pts_to_cell a #1.0R (ptr x) (if x < ci0 + 1 then fA x else fB x)
+      == T.pts_to_cell a #1.0R (ptr x) (if x < ci0 then fA x else fB x))
   = ()
 
 #push-options "--fuel 4 --ifuel 4 --z3rlimit 40"
@@ -1509,7 +1753,7 @@ let bkpre1
   (gA |-> Frac (fA /. (Ghost.reveal (bt2d_nall_e batch m n bm bn tm tn))) eA) **
   (gB |-> Frac (fB /. (Ghost.reveal (bt2d_nall_e batch m n bm bn tm tn))) eB) **
   forall+ (ii : natlt (tm * tn)).
-    tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
+    pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
       (Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii))
 
 (* Opaque wrapper for the per-thread output-cell resource of a page.  Keeping the
@@ -1534,7 +1778,7 @@ let bt2d_c_cells
   : slprop
   =
   forall+ (ii : natlt (tm * tn)).
-    tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+    pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
       (Chest.acc e (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii))
 
 unfold
@@ -1567,7 +1811,7 @@ let bkpost1
   (gA |-> Frac (fA /. (Ghost.reveal (bt2d_nall_e batch m n bm bn tm tn))) eA) **
   (gB |-> Frac (fB /. (Ghost.reveal (bt2d_nall_e batch m n bm bn tm tn))) eB) **
   forall+ (ii : natlt (tm * tn)).
-    tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
+    pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
       (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
         (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii))
 
@@ -1908,18 +2152,18 @@ fn bkf
      scoped to each ghost step and never enters the loop's quantified goal. *)
   forevery_map
     (fun (ii : natlt (tm * tn)) ->
-      tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+      pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
         (Chest.acc eC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)))
     (fun (ii : natlt (tm * tn)) ->
-      tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+      pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
         (if ii < 0
          then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
          else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)))
     fn (ii : natlt (tm * tn)) {
       bt2d_cptr_eq batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii;
-      rewrite (tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+      rewrite (pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
                  (Chest.acc eC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)))
-           as (tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+           as (pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
                 (if ii < 0
                  then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
                  else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)));
@@ -1935,7 +2179,7 @@ fn bkf
           vr @! idx ==
             acc2 (ettile (MS.matmul (Kuiper.Chest.chest_map mapA eA_p) (Kuiper.Chest.chest_map mapB eB_p)) bm bn tm tn (SZ.v rest) (SZ.v tid)) (idx / tn) (idx % tn))) **
       (forall+ (ii : natlt (tm * tn)).
-        tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+        pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
           (if ii < c
            then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
            else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)))
@@ -1951,7 +2195,7 @@ fn bkf
     with cval vrval. assert (
       (rchProd |-> vrval) **
       (forall+ (ii : natlt (tm * tn)).
-        tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+        pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
           (if ii < cval
            then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
            else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii))));
@@ -1959,7 +2203,7 @@ fn bkf
 
     forevery_extract' #(natlt (tm * tn)) (SZ.v ci0)
       (fun (ii : natlt (tm * tn)) ->
-        tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+        pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
           (if ii < SZ.v ci0
            then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
            else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)));
@@ -2005,6 +2249,14 @@ fn bkf
     assert rewrites_to cci (page, (grow_sz, (gcol_sz, ())));
     (* Coordinate equality via a standalone lemma (clean context); [bkf]'s heavy
        VC cannot reliably re-derive the nonlinear substitution inline. *)
+    coord_subst (SZ.v br) (SZ.v bm) (SZ.v tr) (SZ.v tm) (SZ.v irow)
+      (SZ.v bid / SZ.v batch / (SZ.v n / SZ.v bn))
+      (SZ.v tid / (SZ.v bn / SZ.v tn))
+      (SZ.v ci0 / SZ.v tn);
+    coord_subst (SZ.v bc) (SZ.v bn) (SZ.v tc) (SZ.v tn) (SZ.v icol)
+      (SZ.v bid / SZ.v batch % (SZ.v n / SZ.v bn))
+      (SZ.v tid % (SZ.v bn / SZ.v tn))
+      (SZ.v ci0 % SZ.v tn);
     assert pure (SZ.v grow_sz == (SZ.v bid / SZ.v batch / (SZ.v n / SZ.v bn)) * SZ.v bm
                    + ((SZ.v tid / (SZ.v bn / SZ.v tn)) * SZ.v tm + SZ.v ci0 / SZ.v tn));
     assert pure (SZ.v gcol_sz == (SZ.v bid / SZ.v batch % (SZ.v n / SZ.v bn)) * SZ.v bn
@@ -2017,13 +2269,13 @@ fn bkf
     bt2d_cptr_eq batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0);
 
     with vold.
-      rewrite (tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0)) vold)
-           as (tensor_pts_to_cell gC (up cci) vold);
+      rewrite (pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0)) vold)
+           as (pts_to_cell gC (up cci) vold);
 
-    let v0 = tensor_read_cell gC (page, (grow_sz, (gcol_sz, ())));
+    let v0 = read_cell gC (page, (grow_sz, (gcol_sz, ())));
     let v1 = rchProd.(ci0);
     let v' = comb v0 v1;
-    tensor_write_cell gC (page, (grow_sz, (gcol_sz, ()))) v';
+    write_cell gC (page, (grow_sz, (gcol_sz, ()))) v';
 
     (* Exact reconstruction: v' == acc gbmm cell. *)
     bt2d_acc_bridge batch m n bm bn tm tn sq1 sq2 eC (SZ.v bid) (SZ.v tid) (SZ.v ci0);
@@ -2036,8 +2288,8 @@ fn bkf
       ((SZ.v rest % (n/bn)) * bn + (SZ.v tid % (bn/tn)) * tn + SZ.v ci0 % tn);
     assert pure (v' == Chest.acc gbmm (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0)));
 
-    rewrite (tensor_pts_to_cell gC (up cci) v')
-         as (tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))
+    rewrite (pts_to_cell gC (up cci) v')
+         as (pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))
               (Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))));
 
     (* Re-insert with the incremented threshold predicate (opaque [bt2d_cptr],
@@ -2045,21 +2297,21 @@ fn bkf
     Pulse.Lib.Forall.elim_forall
       #(natlt (tm * tn) -> slprop)
       (fun (ii : natlt (tm * tn)) ->
-        tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+        pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
           (if ii < SZ.v ci0 + 1
            then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
            else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)));
 
-    rewrite (tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))
+    rewrite (pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))
               (Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))))
-         as (tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))
+         as (pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))
               (if SZ.v ci0 < SZ.v ci0 + 1
                then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))
                else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) (SZ.v ci0))));
 
     (* For x =!= ci0, the two threshold conditions coincide ((x < ci0+1) iff
        (x < ci0) on nats), so the [if]-selected values are equal and hence the
-       two [tensor_pts_to_cell] slprops are equal by congruence.  Proved by a
+       two [pts_to_cell] slprops are equal by congruence.  Proved by a
        standalone lemma in a clean context; the ambient [bkf] VC is too heavy
        for Z3 to re-derive this trivial fact inline.  The lemma's conclusion is
        exactly [elim_trade]'s pure side-condition. *)
@@ -2081,7 +2333,7 @@ fn bkf
   with c vrf. assert (
     (rchProd |-> vrf) **
     (forall+ (ii : natlt (tm * tn)).
-      tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+      pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
         (if ii < c
          then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
          else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii))));
@@ -2089,20 +2341,20 @@ fn bkf
   rewrite each c as (tm * tn);
   forevery_map
     (fun (ii : natlt (tm * tn)) ->
-      tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+      pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
         (if ii < tm * tn
          then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
          else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)))
     (fun (ii : natlt (tm * tn)) ->
-      tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+      pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
         (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB) (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)))
     fn (ii : natlt (tm * tn)) {
       bt2d_cptr_eq batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii;
-      rewrite (tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+      rewrite (pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
                  (if ii < tm * tn
                   then Chest.acc gbmm (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
                   else Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)))
-           as (tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
+           as (pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)
                 (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB) (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 (SZ.v bid) (SZ.v tid) ii)));
     };
 
@@ -2358,7 +2610,7 @@ fn bsetup
   tensor_explode gC;
   forevery_iso (bt2d_idx_bij batch m n bm bn tm tn sq1 sq2)
     (fun (idx : abs (batch @| m @| n @| INil)) ->
-       tensor_pts_to_cell gC idx (Chest.acc eC idx));
+       pts_to_cell gC idx (Chest.acc eC idx));
   forevery_unflatten' _;
 
   bt2d_gg_all batch m n bm bn tm tn sq1 sq2;
@@ -2368,17 +2620,17 @@ fn bsetup
   forevery_map
     (fun (bid : natlt (batch * (m/bm * (n/bn)))) ->
        forall+ (tt : natlt (bm/tm * (bn/tn)) & natlt (tm * tn)).
-         tensor_pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, tt))
+         pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, tt))
            (Chest.acc eC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, tt))))
     (fun (bid : natlt (batch * (m/bm * (n/bn)))) ->
        forall+ (tid : natlt (bm/tm * (bn/tn))) (ii : natlt (tm * tn)).
-         tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+         pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
            (Chest.acc eC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)))
     fn bid {
       forevery_unflatten' _;
       forevery_ext_2 _
         (fun (tid : natlt (bm/tm * (bn/tn))) (ii : natlt (tm * tn)) ->
-           tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+           pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
              (Chest.acc eC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)));
     };
 
@@ -2396,7 +2648,7 @@ fn bsetup
        gB |-> Frac (fB /. n_total) eB)
     (fun (bid : natlt (batch * (m/bm * (n/bn)))) (tid : natlt (bm/tm * (bn/tn))) ->
        forall+ (ii : natlt (tm * tn)).
-         tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+         pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
            (Chest.acc eC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)));
 
   (* Step 6: fold to [bkpre1], bridge through the opaque [bt2d_cpre1] carrier so
@@ -2410,7 +2662,7 @@ fn bsetup
        gA |-> Frac (fA /. n_total) eA **
        gB |-> Frac (fB /. n_total) eB **
        (forall+ (ii : natlt (tm * tn)).
-          tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+          pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
             (Chest.acc eC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii))))
     (fun (bid : natlt (batch * (m/bm * (n/bn)))) (tid : natlt (bm/tm * (bn/tn))) ->
        bt2d_cpre1 mapA mapB comb gA eA gB eB gC eC bm bn bk tm tn sq1 sq2 fA fB bid tid)
@@ -2426,23 +2678,23 @@ fn bsetup
          [bt2d_cptr] that [bkpre1] carries (per-cell reveal via [bt2d_cptr_eq]). *)
       forevery_map
         (fun (ii : natlt (tm * tn)) ->
-           tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+           pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
              (Chest.acc eC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)))
         (fun (ii : natlt (tm * tn)) ->
-           tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
+           pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
              (Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)))
         fn (ii : natlt (tm * tn)) {
           bt2d_cptr_eq batch m n bm bn tm tn sq1 sq2 bid tid ii;
-          rewrite (tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+          rewrite (pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
                      (Chest.acc eC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)))
-               as (tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
+               as (pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
                     (Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)));
         };
       bt2d_cpre1_eq mapA mapB comb gA eA gB eB gC eC bm bn bk tm tn sq1 sq2 fA fB bid tid;
       rewrite (gA |-> Frac (fA /. (Ghost.reveal (bt2d_nall_e batch m n bm bn tm tn))) eA **
                gB |-> Frac (fB /. (Ghost.reveal (bt2d_nall_e batch m n bm bn tm tn))) eB **
                (forall+ (ii : natlt (tm * tn)).
-                  tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
+                  pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
                     (Chest.acc eC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii))))
         as (bt2d_cpre1 mapA mapB comb gA eA gB eB gC eC bm bn bk tm tn sq1 sq2 fA fB bid tid);
     };
@@ -2527,7 +2779,7 @@ fn bteardown
       gA |-> Frac (fA /. n_total) eA **
       gB |-> Frac (fB /. n_total) eB **
       forall+ (ii : natlt (tm * tn)).
-        tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+        pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
           (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
             (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)))
     fn bid tid {
@@ -2542,19 +2794,19 @@ fn bteardown
          [bt2d_cell_idx] the gather bijection consumes (per-cell [bt2d_cptr_eq]). *)
       forevery_map
         (fun (ii : natlt (tm * tn)) ->
-           tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
+           pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
              (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
                (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)))
         (fun (ii : natlt (tm * tn)) ->
-           tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+           pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
              (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
                (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)))
         fn (ii : natlt (tm * tn)) {
           bt2d_cptr_eq batch m n bm bn tm tn sq1 sq2 bid tid ii;
-          rewrite (tensor_pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
+          rewrite (pts_to_cell gC (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)
                      (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
                        (bt2d_cptr batch m n bm bn tm tn sq1 sq2 bid tid ii)))
-               as (tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+               as (pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
                     (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
                       (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)));
         };
@@ -2569,7 +2821,7 @@ fn bteardown
     (fun (bid : natlt (batch * (m/bm * (n/bn)))) (tid : natlt (bm/tm * (bn/tn))) ->
       gB |-> Frac (fB /. n_total) eB **
       (forall+ (ii : natlt (tm * tn)).
-        tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+        pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
           (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
             (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii))));
   forevery_unzip_2
@@ -2577,7 +2829,7 @@ fn bteardown
       gB |-> Frac (fB /. n_total) eB)
     (fun (bid : natlt (batch * (m/bm * (n/bn)))) (tid : natlt (bm/tm * (bn/tn))) ->
       forall+ (ii : natlt (tm * tn)).
-        tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+        pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
           (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
             (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)));
   forevery_unfactor' n_total (batch * (m/bm * (n/bn))) (bm/tm * (bn/tn))
@@ -2594,39 +2846,39 @@ fn bteardown
   forevery_map
     (fun (bid : natlt (batch * (m/bm * (n/bn)))) ->
       forall+ (tid : natlt (bm/tm * (bn/tn))) (ii : natlt (tm * tn)).
-        tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+        pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
           (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
             (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)))
     (fun (bid : natlt (batch * (m/bm * (n/bn)))) ->
       forall+ (tt : natlt (bm/tm * (bn/tn)) & natlt (tm * tn)).
-        tensor_pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, tt))
+        pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, tt))
           (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
             ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, tt))))
     fn bid {
       forevery_ext_2
         (fun (tid : natlt (bm/tm * (bn/tn))) (ii : natlt (tm * tn)) ->
-          tensor_pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
+          pts_to_cell gC (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)
             (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
               (bt2d_cell_idx batch m n bm bn tm tn sq1 sq2 bid tid ii)))
         (fun (tid : natlt (bm/tm * (bn/tn))) (ii : natlt (tm * tn)) ->
-          tensor_pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, (tid, ii)))
+          pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, (tid, ii)))
             (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
               ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, (tid, ii)))));
       forevery_flatten'
         (fun (tt : natlt (bm/tm * (bn/tn)) & natlt (tm * tn)) ->
-          tensor_pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, tt))
+          pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, tt))
             (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
               ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg (bid, tt))));
     };
 
   forevery_flatten'
     (fun (xy : natlt (batch * (m/bm * (n/bn))) & (natlt (bm/tm * (bn/tn)) & natlt (tm * tn))) ->
-      tensor_pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg xy)
+      pts_to_cell gC ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg xy)
         (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB)
           ((bt2d_idx_bij batch m n bm bn tm tn sq1 sq2).gg xy)));
   forevery_iso_back (bt2d_idx_bij batch m n bm bn tm tn sq1 sq2)
     (fun (idx : abs (batch @| m @| n @| INil)) ->
-      tensor_pts_to_cell gC idx (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB) idx));
+      pts_to_cell gC idx (Chest.acc (MS.gbmmcomb mapA mapB comb eC eA eB) idx));
   tensor_implode gC;
 }
 #pop-options

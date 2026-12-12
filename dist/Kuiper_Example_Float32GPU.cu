@@ -9,12 +9,15 @@ __global__ __launch_bounds__(1) static void
 Kuiper_Example_Float32GPU_reciprocal_kernel_2(float x, float *device);
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Float32GPU_inverse_root_kernel_3(float x, float *device);
+__global__ __launch_bounds__(1) static void
+Kuiper_Example_Float32GPU_arithmetic_kernel_4(
+    uint32_t n, float *inputs, float *outputs);
 
 /* hoisted by the Custard Kuiper rule */
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Float32GPU_multiply_kernel_0(float x, float y, float *device)
 {
-    float result = kpr_f32_mul_rn_ftz(x, y);
+    float result = (kpr_f32_mul_rn_ftz(x, y));
     device[0] = result;
 }
 
@@ -22,7 +25,7 @@ Kuiper_Example_Float32GPU_multiply_kernel_0(float x, float y, float *device)
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Float32GPU_exponentiate_kernel_1(float x, float *device)
 {
-    float result = kpr_f32_exp2_approx_ftz(x);
+    float result = (kpr_f32_exp2_approx_ftz(x));
     device[0] = result;
 }
 
@@ -30,7 +33,7 @@ Kuiper_Example_Float32GPU_exponentiate_kernel_1(float x, float *device)
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Float32GPU_reciprocal_kernel_2(float x, float *device)
 {
-    float result = kpr_f32_rcp_approx_ftz(x);
+    float result = (kpr_f32_rcp_approx_ftz(x));
     device[0] = result;
 }
 
@@ -38,21 +41,41 @@ Kuiper_Example_Float32GPU_reciprocal_kernel_2(float x, float *device)
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Float32GPU_inverse_root_kernel_3(float x, float *device)
 {
-    float result = kpr_f32_rsqrt_approx_ftz(x);
+    float result = (kpr_f32_rsqrt_approx_ftz(x));
     device[0] = result;
+}
+
+/* hoisted by the Custard Kuiper rule */
+__global__ __launch_bounds__(1) static void
+Kuiper_Example_Float32GPU_arithmetic_kernel_4(
+    uint32_t n, float *inputs, float *outputs)
+{
+    uint32_t i = 0;
+    while (i < n) {
+        uint32_t j = i;
+        float x = inputs[(3 * j)];
+        float y = inputs[((3 * j) + 1)];
+        float z = inputs[((3 * j) + 2)];
+        float sum = (kpr_f32_add_rn_ftz(x, y));
+        float fused = (kpr_f32_fma_rn_ftz(x, y, z));
+        outputs[(2 * j)] = sum;
+        outputs[((2 * j) + 1)] = fused;
+        i = (i + 1);
+    }
 }
 
 float Kuiper_Example_Float32GPU_multiply(float x, float y)
 {
     float out = 0.0f;
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *device = (float *) tmp;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Float32GPU_multiply_kernel_0, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, x, y, device);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    KPR_MEMCPY_D2H(&out, device, ((uint32_t) 4U));
+    KPR_MEMCPY_D2H(&out, device, (uint64_t) 4);
     KPR_GPU_FREE(device);
     return out;
 }
@@ -60,14 +83,15 @@ float Kuiper_Example_Float32GPU_multiply(float x, float y)
 float Kuiper_Example_Float32GPU_exponentiate(float x)
 {
     float out = 0.0f;
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *device = (float *) tmp;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Float32GPU_exponentiate_kernel_1, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, x, device);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    KPR_MEMCPY_D2H(&out, device, ((uint32_t) 4U));
+    KPR_MEMCPY_D2H(&out, device, (uint64_t) 4);
     KPR_GPU_FREE(device);
     return out;
 }
@@ -75,14 +99,15 @@ float Kuiper_Example_Float32GPU_exponentiate(float x)
 float Kuiper_Example_Float32GPU_reciprocal(float x)
 {
     float out = 0.0f;
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *device = (float *) tmp;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Float32GPU_reciprocal_kernel_2, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, x, device);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    KPR_MEMCPY_D2H(&out, device, ((uint32_t) 4U));
+    KPR_MEMCPY_D2H(&out, device, (uint64_t) 4);
     KPR_GPU_FREE(device);
     return out;
 }
@@ -90,14 +115,25 @@ float Kuiper_Example_Float32GPU_reciprocal(float x)
 float Kuiper_Example_Float32GPU_inverse_root(float x)
 {
     float out = 0.0f;
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *device = (float *) tmp;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Float32GPU_inverse_root_kernel_3, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, x, device);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    KPR_MEMCPY_D2H(&out, device, ((uint32_t) 4U));
+    KPR_MEMCPY_D2H(&out, device, (uint64_t) 4);
     KPR_GPU_FREE(device);
     return out;
+}
+
+void Kuiper_Example_Float32GPU_arithmetic(
+    uint32_t n, float *inputs, float *outputs)
+{
+    cudaStream_t s = (KPR_FRESH_STREAM());
+    KPR_KCALL(Kuiper_Example_Float32GPU_arithmetic_kernel_4, ((uint32_t) 1U),
+        ((uint32_t) 1U), ((uint32_t) 0U), s, n, inputs, outputs);
+    KPR_MUST_stream_sync(s);
+    KPR_MUST_stream_destroy(s);
 }

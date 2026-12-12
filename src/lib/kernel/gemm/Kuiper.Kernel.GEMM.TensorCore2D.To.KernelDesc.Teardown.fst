@@ -202,13 +202,13 @@ fn own_lane_cells_rw
   unfold own_lane_cells m em1 lane;
   forevery_map
     #(ij : (natlt rows & natlt cols){in_lane rows cols lane ij})
-    (fun ij -> tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em1 ij._1 ij._2))
-    (fun ij -> tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em2 ij._1 ij._2))
+    (fun ij -> pts_to_cell m (idx2 ij._1 ij._2) (acc2 em1 ij._1 ij._2))
+    (fun ij -> pts_to_cell m (idx2 ij._1 ij._2) (acc2 em2 ij._1 ij._2))
     fn ij {
       rewrite
-        tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em1 ij._1 ij._2)
+        pts_to_cell m (idx2 ij._1 ij._2) (acc2 em1 ij._1 ij._2)
       as
-        tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em2 ij._1 ij._2);
+        pts_to_cell m (idx2 ij._1 ij._2) (acc2 em2 ij._1 ij._2);
     };
   fold own_lane_cells m em2 lane;
 }
@@ -229,11 +229,11 @@ fn join_array2_from_lane_cells
     (fun lane -> own_lane_cells m em lane)
     (fun lane ->
       forall+ (ij : (natlt rows & natlt cols){in_lane rows cols lane ij}).
-        tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2))
+        pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2))
     fn lane { unfold own_lane_cells m em lane };
   forevery_join_or_n
     (fun (lane : natlt warp_size) ij -> in_lane rows cols lane ij)
-    (fun ij -> tensor_pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2));
+    (fun ij -> pts_to_cell m (idx2 ij._1 ij._2) (acc2 em ij._1 ij._2));
   Classical.forall_intro (in_lane_covers_all rows cols);
   Classical.forall_intro_3
     (fun ij lane1 -> Classical.move_requires
@@ -283,6 +283,28 @@ fn join_lane_cells_approximates
     };
   join_array2_from_lane_cells m;
 }
+
+(* Tile-wise approximation lifts to the whole matrix; proved apart from
+   [array2_untile_approximates]'s large context. *)
+let from_tiles_approximates
+  (#et : Type0) {| scalar et, real_like et |}
+  (#rows #cols : nat)
+  (trows : pos{trows /? rows})
+  (tcols : pos{tcols /? cols})
+  (ff : natlt (rows / trows) -> natlt (cols / tcols) -> chest2 et trows tcols)
+  (r : chest2 real rows cols)
+  : Lemma (requires forall (tr : natlt (rows / trows)) (tc : natlt (cols / tcols)).
+                      ff tr tc %~ ematrix_subtile r trows tcols tr tc)
+          (ensures ematrix_from_tiles trows tcols ff %~ r)
+  = let aux (i : natlt rows) (j : natlt cols)
+      : Lemma (acc2 (ematrix_from_tiles trows tcols ff) i j %~ acc2 r i j)
+      = let tr : natlt (rows / trows) = i / trows in
+        let tc : natlt (cols / tcols) = j / tcols in
+        subtile_acc2 r trows tcols tr tc (i % trows) (j % tcols);
+        FStar.Math.Lemmas.euclidean_division_definition i trows;
+        FStar.Math.Lemmas.euclidean_division_definition j tcols
+    in
+    Classical.forall_intro_2 aux
 
 ghost
 fn array2_untile_approximates
@@ -334,6 +356,7 @@ fn array2_untile_approximates
       array2_subtile m trows tcols tr tc |-> ff tr tc)
     fn tr tc { () };
   array2_untile' m trows tcols ff;
+  from_tiles_approximates trows tcols ff r;
   assert pure (ematrix_from_tiles trows tcols ff %~ r);
 }
 

@@ -3,14 +3,6 @@
 
 void Kuiper_Example_Tensor_test0(uint32_t *m) { (void) m; }
 
-uint32_t Kuiper_Example_Tensor_test1(uint32_t *m)
-{
-    uint32_t ni = 22;
-    return m[ni];
-}
+uint32_t Kuiper_Example_Tensor_test1(uint32_t *m) { return m[22]; }
 
-void Kuiper_Example_Tensor_test2(uint32_t *m)
-{
-    uint32_t ni = 22;
-    m[ni] = 42;
-}
+void Kuiper_Example_Tensor_test2(uint32_t *m) { m[22] = 42; }

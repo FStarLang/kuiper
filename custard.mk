@@ -9,10 +9,9 @@
 # their CUDA spelling (KPR_KCALL, KPR_SHMEM_AT, wmma::, the memcpy and
 # allocation intrinsics, ...) live in extraction/KuiperCustard.fst.
 
-CUSTARD_FLAGS += --codegen Custard
-CUSTARD_FLAGS += --custard_backend C
+CUSTARD_FLAGS += --codegen C
 CUSTARD_FLAGS += --custard_monomorphize_types true
-CUSTARD_FLAGS += --custard_norm_budget 200000000
+CUSTARD_FLAGS += --custard_norm_budget 1000000000 # FStarLang/FStar#4828
 # Kuiper assumes FStar.SizeT.fits_u32 (Kuiper.SizeT.fsti, SizeTFitsU32), which
 # is what licenses narrowing every index to 32 bits.  This is a performance
 # choice, not a correctness-neutral one: it is what karamel did, and without it

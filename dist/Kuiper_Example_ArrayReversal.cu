@@ -8,7 +8,7 @@ Kuiper_Example_ArrayReversal_reverse_u64_kernel_0(uint32_t size, uint64_t *a);
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_ArrayReversal_reverse_u64_kernel_0(uint32_t size, uint64_t *a)
 {
-    uint32_t bid = blockIdx.x;
+    uint32_t bid = (blockIdx.x);
     uint32_t idx_ = ((size - bid) - 1);
     uint64_t uu = a[bid];
     uint64_t vv = a[idx_];
@@ -18,7 +18,7 @@ Kuiper_Example_ArrayReversal_reverse_u64_kernel_0(uint32_t size, uint64_t *a)
 
 void Kuiper_Example_ArrayReversal_reverse_u64(uint32_t size, uint64_t *a)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_ArrayReversal_reverse_u64_kernel_0, (size / 2),
         ((uint32_t) 1U), ((uint32_t) 0U), s, size, a);
     KPR_MUST_stream_sync(s);

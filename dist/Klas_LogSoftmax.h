@@ -21,28 +21,6 @@
 extern "C" {
 #endif
 
-typedef struct FStar_Pervasives_Native_tuple2__float16_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit;
-typedef struct FStar_Pervasives_Native_tuple2__uintsize_unit_s
-    FStar_Pervasives_Native_tuple2__uintsize_unit;
-typedef struct FStar_Pervasives_Native_tuple2__float32_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit;
-typedef struct FStar_Pervasives_Native_tuple2__float64_ptr_unit_s
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit;
-
-struct FStar_Pervasives_Native_tuple2__float16_ptr_unit_s {
-    custard_f16 *_1;
-};
-struct FStar_Pervasives_Native_tuple2__uintsize_unit_s {
-    uint32_t _1;
-};
-struct FStar_Pervasives_Native_tuple2__float32_ptr_unit_s {
-    float *_1;
-};
-struct FStar_Pervasives_Native_tuple2__float64_ptr_unit_s {
-    double *_1;
-};
-
 void Klas_LogSoftmax_log_softmax_gpu_n_f16(
     uint32_t nth, uint32_t lena, custard_f16 *a);
 void Klas_LogSoftmax_log_softmax_gpu_n_f32(

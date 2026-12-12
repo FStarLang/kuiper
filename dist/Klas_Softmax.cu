@@ -114,24 +114,19 @@ Klas_Softmax_softmax_f64_kernel_47(uint32_t lena, double *sums, double *a_);
 __global__ static void Klas_Softmax_softmax_gpu_n_f16_kernel_0(
     custard_f16 *a_, uint32_t nthm, uint32_t lena, custard_f16 *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float16_ptr_unit) {
-            ._1 = (custard_f16 *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    custard_f16 v0 = a_[tid];
-    custard_f16 acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    custard_f16 acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        custard_f16 v = a_[idx_raw];
+        custard_f16 v = a_[idx];
         custard_f16 __anf0 = acc;
-        acc = kpr_hfmax(__anf0, v);
+        acc = (kpr_hfmax(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -143,18 +138,16 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f16_kernel_0(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                custard_f16 s1 = shmem._1[tid];
-                custard_f16 s2 = shmem._1[nextid];
-                custard_f16 s = kpr_hfmax(s1, s2);
-                shmem._1[tid] = s;
+                custard_f16 s =
+                    (kpr_hfmax(((custard_f16 *) (shmem_base + 0))[tid],
+                        ((custard_f16 *) (shmem_base + 0))[nextid]));
+                ((custard_f16 *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        custard_f16 res = shmem._1[ni];
+        custard_f16 res = ((custard_f16 *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -164,8 +157,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_n_f16_kernel_1(
     uint32_t lena, custard_f16 *maxs, custard_f16 *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -180,47 +173,39 @@ Klas_Softmax_softmax_gpu_n_f16_kernel_1(
 __global__ static void Klas_Softmax_softmax_gpu_n_f16_kernel_2(
     uint32_t lena, custard_f16 *a_, uint32_t nth, custard_f16 *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float16_ptr_unit) {
-            ._1 = (custard_f16 *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     custard_f16 acc = CUSTARD_F16_LIT(0U);
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        custard_f16 v = a_[idx_raw];
-        custard_f16 v_ = hexp(v);
+        custard_f16 v_ = (hexp(a_[idx]));
         custard_f16 __anf0 = acc;
         acc = custard_f16_add(__anf0, v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + nth);
     }
-    shmem._1[tid] = acc;
+    ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nth) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < nth) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                custard_f16 s1 = shmem._1[tid];
-                custard_f16 s2 = shmem._1[nextid];
-                custard_f16 s = custard_f16_add(s1, s2);
-                shmem._1[tid] = s;
+                custard_f16 s =
+                    custard_f16_add(((custard_f16 *) (shmem_base + 0))[tid],
+                        ((custard_f16 *) (shmem_base + 0))[nextid]);
+                ((custard_f16 *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        custard_f16 res = shmem._1[ni];
+        custard_f16 res = ((custard_f16 *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -230,15 +215,15 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_n_f16_kernel_3(
     uint32_t lena, custard_f16 *sums, custard_f16 *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         custard_f16 va = sums[row];
         custard_f16 vb = a_[col];
-        a_[col] = custard_f16_div(hexp(vb), va);
+        a_[col] = custard_f16_div((hexp(vb)), va);
     }
 }
 
@@ -246,24 +231,19 @@ Klas_Softmax_softmax_gpu_n_f16_kernel_3(
 __global__ static void Klas_Softmax_softmax_gpu_n_f32_kernel_4(
     float *a_, uint32_t nthm, uint32_t lena, float *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float32_ptr_unit) {
-            ._1 = (float *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    float v0 = a_[tid];
-    float acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    float acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        float v = a_[idx_raw];
+        float v = a_[idx];
         float __anf0 = acc;
-        acc = fmaxf(__anf0, v);
+        acc = (fmaxf(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -275,18 +255,15 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f32_kernel_4(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                float s1 = shmem._1[tid];
-                float s2 = shmem._1[nextid];
-                float s = fmaxf(s1, s2);
-                shmem._1[tid] = s;
+                float s = (fmaxf(((float *) (shmem_base + 0))[tid],
+                    ((float *) (shmem_base + 0))[nextid]));
+                ((float *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        float res = shmem._1[ni];
+        float res = ((float *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -295,8 +272,8 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f32_kernel_4(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_n_f32_kernel_5(uint32_t lena, float *maxs, float *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -311,47 +288,38 @@ Klas_Softmax_softmax_gpu_n_f32_kernel_5(uint32_t lena, float *maxs, float *a_)
 __global__ static void Klas_Softmax_softmax_gpu_n_f32_kernel_6(
     uint32_t lena, float *a_, uint32_t nth, float *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float32_ptr_unit) {
-            ._1 = (float *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     float acc = 0.0f;
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        float v = a_[idx_raw];
-        float v_ = expf(v);
+        float v_ = (expf(a_[idx]));
         float __anf0 = acc;
         acc = (__anf0 + v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + nth);
     }
-    shmem._1[tid] = acc;
+    ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nth) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < nth) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                float s1 = shmem._1[tid];
-                float s2 = shmem._1[nextid];
-                float s = (s1 + s2);
-                shmem._1[tid] = s;
+                float s = (((float *) (shmem_base + 0))[tid] +
+                           ((float *) (shmem_base + 0))[nextid]);
+                ((float *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        float res = shmem._1[ni];
+        float res = ((float *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -360,15 +328,15 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f32_kernel_6(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_n_f32_kernel_7(uint32_t lena, float *sums, float *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         float va = sums[row];
         float vb = a_[col];
-        a_[col] = (expf(vb) / va);
+        a_[col] = ((expf(vb)) / va);
     }
 }
 
@@ -376,24 +344,19 @@ Klas_Softmax_softmax_gpu_n_f32_kernel_7(uint32_t lena, float *sums, float *a_)
 __global__ static void Klas_Softmax_softmax_gpu_n_f64_kernel_8(
     double *a_, uint32_t nthm, uint32_t lena, double *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float64_ptr_unit) {
-            ._1 = (double *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    double v0 = a_[tid];
-    double acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    double acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        double v = a_[idx_raw];
+        double v = a_[idx];
         double __anf0 = acc;
-        acc = fmax(__anf0, v);
+        acc = (fmax(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -405,18 +368,15 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f64_kernel_8(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                double s1 = shmem._1[tid];
-                double s2 = shmem._1[nextid];
-                double s = fmax(s1, s2);
-                shmem._1[tid] = s;
+                double s = (fmax(((double *) (shmem_base + 0))[tid],
+                    ((double *) (shmem_base + 0))[nextid]));
+                ((double *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        double res = shmem._1[ni];
+        double res = ((double *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -425,8 +385,8 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f64_kernel_8(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_n_f64_kernel_9(uint32_t lena, double *maxs, double *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -441,47 +401,38 @@ Klas_Softmax_softmax_gpu_n_f64_kernel_9(uint32_t lena, double *maxs, double *a_)
 __global__ static void Klas_Softmax_softmax_gpu_n_f64_kernel_10(
     uint32_t lena, double *a_, uint32_t nth, double *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float64_ptr_unit) {
-            ._1 = (double *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     double acc = 0.0;
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        double v = a_[idx_raw];
-        double v_ = exp(v);
+        double v_ = (exp(a_[idx]));
         double __anf0 = acc;
         acc = (__anf0 + v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + nth);
     }
-    shmem._1[tid] = acc;
+    ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nth) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < nth) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                double s1 = shmem._1[tid];
-                double s2 = shmem._1[nextid];
-                double s = (s1 + s2);
-                shmem._1[tid] = s;
+                double s = (((double *) (shmem_base + 0))[tid] +
+                            ((double *) (shmem_base + 0))[nextid]);
+                ((double *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        double res = shmem._1[ni];
+        double res = ((double *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -491,15 +442,15 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_n_f64_kernel_11(
     uint32_t lena, double *sums, double *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         double va = sums[row];
         double vb = a_[col];
-        a_[col] = (exp(vb) / va);
+        a_[col] = ((exp(vb)) / va);
     }
 }
 
@@ -507,24 +458,19 @@ Klas_Softmax_softmax_gpu_n_f64_kernel_11(
 __global__ static void Klas_Softmax_softmax_gpu_f16_kernel_12(
     custard_f16 *a_, uint32_t nthm, uint32_t lena, custard_f16 *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float16_ptr_unit) {
-            ._1 = (custard_f16 *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    custard_f16 v0 = a_[tid];
-    custard_f16 acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    custard_f16 acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        custard_f16 v = a_[idx_raw];
+        custard_f16 v = a_[idx];
         custard_f16 __anf0 = acc;
-        acc = kpr_hfmax(__anf0, v);
+        acc = (kpr_hfmax(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -536,18 +482,16 @@ __global__ static void Klas_Softmax_softmax_gpu_f16_kernel_12(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                custard_f16 s1 = shmem._1[tid];
-                custard_f16 s2 = shmem._1[nextid];
-                custard_f16 s = kpr_hfmax(s1, s2);
-                shmem._1[tid] = s;
+                custard_f16 s =
+                    (kpr_hfmax(((custard_f16 *) (shmem_base + 0))[tid],
+                        ((custard_f16 *) (shmem_base + 0))[nextid]));
+                ((custard_f16 *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        custard_f16 res = shmem._1[ni];
+        custard_f16 res = ((custard_f16 *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -557,8 +501,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_f16_kernel_13(
     uint32_t lena, custard_f16 *maxs, custard_f16 *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -574,47 +518,39 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_f16_kernel_14(
     uint32_t lena, custard_f16 *a_, custard_f16 *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float16_ptr_unit) {
-            ._1 = (custard_f16 *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     custard_f16 acc = CUSTARD_F16_LIT(0U);
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        custard_f16 v = a_[idx_raw];
-        custard_f16 v_ = hexp(v);
+        custard_f16 v_ = (hexp(a_[idx]));
         custard_f16 __anf0 = acc;
         acc = custard_f16_add(__anf0, v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + 1024);
     }
-    shmem._1[tid] = acc;
+    ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < 1024) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < 1024) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                custard_f16 s1 = shmem._1[tid];
-                custard_f16 s2 = shmem._1[nextid];
-                custard_f16 s = custard_f16_add(s1, s2);
-                shmem._1[tid] = s;
+                custard_f16 s =
+                    custard_f16_add(((custard_f16 *) (shmem_base + 0))[tid],
+                        ((custard_f16 *) (shmem_base + 0))[nextid]);
+                ((custard_f16 *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        custard_f16 res = shmem._1[ni];
+        custard_f16 res = ((custard_f16 *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -624,15 +560,15 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_f16_kernel_15(
     uint32_t lena, custard_f16 *sums, custard_f16 *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         custard_f16 va = sums[row];
         custard_f16 vb = a_[col];
-        a_[col] = custard_f16_div(hexp(vb), va);
+        a_[col] = custard_f16_div((hexp(vb)), va);
     }
 }
 
@@ -640,24 +576,19 @@ Klas_Softmax_softmax_gpu_f16_kernel_15(
 __global__ static void Klas_Softmax_softmax_gpu_f32_kernel_16(
     float *a_, uint32_t nthm, uint32_t lena, float *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float32_ptr_unit) {
-            ._1 = (float *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    float v0 = a_[tid];
-    float acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    float acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        float v = a_[idx_raw];
+        float v = a_[idx];
         float __anf0 = acc;
-        acc = fmaxf(__anf0, v);
+        acc = (fmaxf(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -669,18 +600,15 @@ __global__ static void Klas_Softmax_softmax_gpu_f32_kernel_16(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                float s1 = shmem._1[tid];
-                float s2 = shmem._1[nextid];
-                float s = fmaxf(s1, s2);
-                shmem._1[tid] = s;
+                float s = (fmaxf(((float *) (shmem_base + 0))[tid],
+                    ((float *) (shmem_base + 0))[nextid]));
+                ((float *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        float res = shmem._1[ni];
+        float res = ((float *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -689,8 +617,8 @@ __global__ static void Klas_Softmax_softmax_gpu_f32_kernel_16(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_f32_kernel_17(uint32_t lena, float *maxs, float *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -705,47 +633,38 @@ Klas_Softmax_softmax_gpu_f32_kernel_17(uint32_t lena, float *maxs, float *a_)
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_f32_kernel_18(uint32_t lena, float *a_, float *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float32_ptr_unit) {
-            ._1 = (float *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     float acc = 0.0f;
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        float v = a_[idx_raw];
-        float v_ = expf(v);
+        float v_ = (expf(a_[idx]));
         float __anf0 = acc;
         acc = (__anf0 + v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + 1024);
     }
-    shmem._1[tid] = acc;
+    ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < 1024) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < 1024) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                float s1 = shmem._1[tid];
-                float s2 = shmem._1[nextid];
-                float s = (s1 + s2);
-                shmem._1[tid] = s;
+                float s = (((float *) (shmem_base + 0))[tid] +
+                           ((float *) (shmem_base + 0))[nextid]);
+                ((float *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        float res = shmem._1[ni];
+        float res = ((float *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -754,15 +673,15 @@ Klas_Softmax_softmax_gpu_f32_kernel_18(uint32_t lena, float *a_, float *sums)
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_f32_kernel_19(uint32_t lena, float *sums, float *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         float va = sums[row];
         float vb = a_[col];
-        a_[col] = (expf(vb) / va);
+        a_[col] = ((expf(vb)) / va);
     }
 }
 
@@ -770,24 +689,19 @@ Klas_Softmax_softmax_gpu_f32_kernel_19(uint32_t lena, float *sums, float *a_)
 __global__ static void Klas_Softmax_softmax_gpu_f64_kernel_20(
     double *a_, uint32_t nthm, uint32_t lena, double *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float64_ptr_unit) {
-            ._1 = (double *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    double v0 = a_[tid];
-    double acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    double acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        double v = a_[idx_raw];
+        double v = a_[idx];
         double __anf0 = acc;
-        acc = fmax(__anf0, v);
+        acc = (fmax(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -799,18 +713,15 @@ __global__ static void Klas_Softmax_softmax_gpu_f64_kernel_20(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                double s1 = shmem._1[tid];
-                double s2 = shmem._1[nextid];
-                double s = fmax(s1, s2);
-                shmem._1[tid] = s;
+                double s = (fmax(((double *) (shmem_base + 0))[tid],
+                    ((double *) (shmem_base + 0))[nextid]));
+                ((double *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        double res = shmem._1[ni];
+        double res = ((double *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -819,8 +730,8 @@ __global__ static void Klas_Softmax_softmax_gpu_f64_kernel_20(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_f64_kernel_21(uint32_t lena, double *maxs, double *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -835,47 +746,38 @@ Klas_Softmax_softmax_gpu_f64_kernel_21(uint32_t lena, double *maxs, double *a_)
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_f64_kernel_22(uint32_t lena, double *a_, double *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float64_ptr_unit) {
-            ._1 = (double *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     double acc = 0.0;
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        double v = a_[idx_raw];
-        double v_ = exp(v);
+        double v_ = (exp(a_[idx]));
         double __anf0 = acc;
         acc = (__anf0 + v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + 1024);
     }
-    shmem._1[tid] = acc;
+    ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < 1024) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < 1024) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                double s1 = shmem._1[tid];
-                double s2 = shmem._1[nextid];
-                double s = (s1 + s2);
-                shmem._1[tid] = s;
+                double s = (((double *) (shmem_base + 0))[tid] +
+                            ((double *) (shmem_base + 0))[nextid]);
+                ((double *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        double res = shmem._1[ni];
+        double res = ((double *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -884,15 +786,15 @@ Klas_Softmax_softmax_gpu_f64_kernel_22(uint32_t lena, double *a_, double *sums)
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_gpu_f64_kernel_23(uint32_t lena, double *sums, double *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         double va = sums[row];
         double vb = a_[col];
-        a_[col] = (exp(vb) / va);
+        a_[col] = ((exp(vb)) / va);
     }
 }
 
@@ -900,24 +802,19 @@ Klas_Softmax_softmax_gpu_f64_kernel_23(uint32_t lena, double *sums, double *a_)
 __global__ static void Klas_Softmax_softmax_n_f16_kernel_24(
     custard_f16 *a_, uint32_t nthm, uint32_t lena, custard_f16 *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float16_ptr_unit) {
-            ._1 = (custard_f16 *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    custard_f16 v0 = a_[tid];
-    custard_f16 acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    custard_f16 acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        custard_f16 v = a_[idx_raw];
+        custard_f16 v = a_[idx];
         custard_f16 __anf0 = acc;
-        acc = kpr_hfmax(__anf0, v);
+        acc = (kpr_hfmax(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -929,18 +826,16 @@ __global__ static void Klas_Softmax_softmax_n_f16_kernel_24(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                custard_f16 s1 = shmem._1[tid];
-                custard_f16 s2 = shmem._1[nextid];
-                custard_f16 s = kpr_hfmax(s1, s2);
-                shmem._1[tid] = s;
+                custard_f16 s =
+                    (kpr_hfmax(((custard_f16 *) (shmem_base + 0))[tid],
+                        ((custard_f16 *) (shmem_base + 0))[nextid]));
+                ((custard_f16 *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        custard_f16 res = shmem._1[ni];
+        custard_f16 res = ((custard_f16 *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -950,8 +845,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_n_f16_kernel_25(
     uint32_t lena, custard_f16 *maxs, custard_f16 *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -966,47 +861,39 @@ Klas_Softmax_softmax_n_f16_kernel_25(
 __global__ static void Klas_Softmax_softmax_n_f16_kernel_26(
     uint32_t lena, custard_f16 *a_, uint32_t nth, custard_f16 *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float16_ptr_unit) {
-            ._1 = (custard_f16 *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     custard_f16 acc = CUSTARD_F16_LIT(0U);
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        custard_f16 v = a_[idx_raw];
-        custard_f16 v_ = hexp(v);
+        custard_f16 v_ = (hexp(a_[idx]));
         custard_f16 __anf0 = acc;
         acc = custard_f16_add(__anf0, v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + nth);
     }
-    shmem._1[tid] = acc;
+    ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nth) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < nth) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                custard_f16 s1 = shmem._1[tid];
-                custard_f16 s2 = shmem._1[nextid];
-                custard_f16 s = custard_f16_add(s1, s2);
-                shmem._1[tid] = s;
+                custard_f16 s =
+                    custard_f16_add(((custard_f16 *) (shmem_base + 0))[tid],
+                        ((custard_f16 *) (shmem_base + 0))[nextid]);
+                ((custard_f16 *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        custard_f16 res = shmem._1[ni];
+        custard_f16 res = ((custard_f16 *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -1016,15 +903,15 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_n_f16_kernel_27(
     uint32_t lena, custard_f16 *sums, custard_f16 *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         custard_f16 va = sums[row];
         custard_f16 vb = a_[col];
-        a_[col] = custard_f16_div(hexp(vb), va);
+        a_[col] = custard_f16_div((hexp(vb)), va);
     }
 }
 
@@ -1032,24 +919,19 @@ Klas_Softmax_softmax_n_f16_kernel_27(
 __global__ static void Klas_Softmax_softmax_n_f32_kernel_28(
     float *a_, uint32_t nthm, uint32_t lena, float *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float32_ptr_unit) {
-            ._1 = (float *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    float v0 = a_[tid];
-    float acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    float acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        float v = a_[idx_raw];
+        float v = a_[idx];
         float __anf0 = acc;
-        acc = fmaxf(__anf0, v);
+        acc = (fmaxf(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -1061,18 +943,15 @@ __global__ static void Klas_Softmax_softmax_n_f32_kernel_28(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                float s1 = shmem._1[tid];
-                float s2 = shmem._1[nextid];
-                float s = fmaxf(s1, s2);
-                shmem._1[tid] = s;
+                float s = (fmaxf(((float *) (shmem_base + 0))[tid],
+                    ((float *) (shmem_base + 0))[nextid]));
+                ((float *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        float res = shmem._1[ni];
+        float res = ((float *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -1081,8 +960,8 @@ __global__ static void Klas_Softmax_softmax_n_f32_kernel_28(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_n_f32_kernel_29(uint32_t lena, float *maxs, float *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -1097,47 +976,38 @@ Klas_Softmax_softmax_n_f32_kernel_29(uint32_t lena, float *maxs, float *a_)
 __global__ static void Klas_Softmax_softmax_n_f32_kernel_30(
     uint32_t lena, float *a_, uint32_t nth, float *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float32_ptr_unit) {
-            ._1 = (float *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     float acc = 0.0f;
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        float v = a_[idx_raw];
-        float v_ = expf(v);
+        float v_ = (expf(a_[idx]));
         float __anf0 = acc;
         acc = (__anf0 + v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + nth);
     }
-    shmem._1[tid] = acc;
+    ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nth) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < nth) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                float s1 = shmem._1[tid];
-                float s2 = shmem._1[nextid];
-                float s = (s1 + s2);
-                shmem._1[tid] = s;
+                float s = (((float *) (shmem_base + 0))[tid] +
+                           ((float *) (shmem_base + 0))[nextid]);
+                ((float *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        float res = shmem._1[ni];
+        float res = ((float *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -1146,15 +1016,15 @@ __global__ static void Klas_Softmax_softmax_n_f32_kernel_30(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_n_f32_kernel_31(uint32_t lena, float *sums, float *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         float va = sums[row];
         float vb = a_[col];
-        a_[col] = (expf(vb) / va);
+        a_[col] = ((expf(vb)) / va);
     }
 }
 
@@ -1162,24 +1032,19 @@ Klas_Softmax_softmax_n_f32_kernel_31(uint32_t lena, float *sums, float *a_)
 __global__ static void Klas_Softmax_softmax_n_f64_kernel_32(
     double *a_, uint32_t nthm, uint32_t lena, double *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float64_ptr_unit) {
-            ._1 = (double *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    double v0 = a_[tid];
-    double acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    double acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        double v = a_[idx_raw];
+        double v = a_[idx];
         double __anf0 = acc;
-        acc = fmax(__anf0, v);
+        acc = (fmax(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -1191,18 +1056,15 @@ __global__ static void Klas_Softmax_softmax_n_f64_kernel_32(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                double s1 = shmem._1[tid];
-                double s2 = shmem._1[nextid];
-                double s = fmax(s1, s2);
-                shmem._1[tid] = s;
+                double s = (fmax(((double *) (shmem_base + 0))[tid],
+                    ((double *) (shmem_base + 0))[nextid]));
+                ((double *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        double res = shmem._1[ni];
+        double res = ((double *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -1211,8 +1073,8 @@ __global__ static void Klas_Softmax_softmax_n_f64_kernel_32(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_n_f64_kernel_33(uint32_t lena, double *maxs, double *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -1227,47 +1089,38 @@ Klas_Softmax_softmax_n_f64_kernel_33(uint32_t lena, double *maxs, double *a_)
 __global__ static void Klas_Softmax_softmax_n_f64_kernel_34(
     uint32_t lena, double *a_, uint32_t nth, double *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float64_ptr_unit) {
-            ._1 = (double *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     double acc = 0.0;
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        double v = a_[idx_raw];
-        double v_ = exp(v);
+        double v_ = (exp(a_[idx]));
         double __anf0 = acc;
         acc = (__anf0 + v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + nth);
     }
-    shmem._1[tid] = acc;
+    ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nth) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < nth) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                double s1 = shmem._1[tid];
-                double s2 = shmem._1[nextid];
-                double s = (s1 + s2);
-                shmem._1[tid] = s;
+                double s = (((double *) (shmem_base + 0))[tid] +
+                            ((double *) (shmem_base + 0))[nextid]);
+                ((double *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        double res = shmem._1[ni];
+        double res = ((double *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -1276,15 +1129,15 @@ __global__ static void Klas_Softmax_softmax_n_f64_kernel_34(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_n_f64_kernel_35(uint32_t lena, double *sums, double *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         double va = sums[row];
         double vb = a_[col];
-        a_[col] = (exp(vb) / va);
+        a_[col] = ((exp(vb)) / va);
     }
 }
 
@@ -1292,24 +1145,19 @@ Klas_Softmax_softmax_n_f64_kernel_35(uint32_t lena, double *sums, double *a_)
 __global__ static void Klas_Softmax_softmax_f16_kernel_36(
     custard_f16 *a_, uint32_t nthm, uint32_t lena, custard_f16 *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float16_ptr_unit) {
-            ._1 = (custard_f16 *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    custard_f16 v0 = a_[tid];
-    custard_f16 acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    custard_f16 acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        custard_f16 v = a_[idx_raw];
+        custard_f16 v = a_[idx];
         custard_f16 __anf0 = acc;
-        acc = kpr_hfmax(__anf0, v);
+        acc = (kpr_hfmax(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -1321,18 +1169,16 @@ __global__ static void Klas_Softmax_softmax_f16_kernel_36(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                custard_f16 s1 = shmem._1[tid];
-                custard_f16 s2 = shmem._1[nextid];
-                custard_f16 s = kpr_hfmax(s1, s2);
-                shmem._1[tid] = s;
+                custard_f16 s =
+                    (kpr_hfmax(((custard_f16 *) (shmem_base + 0))[tid],
+                        ((custard_f16 *) (shmem_base + 0))[nextid]));
+                ((custard_f16 *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        custard_f16 res = shmem._1[ni];
+        custard_f16 res = ((custard_f16 *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -1342,8 +1188,8 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_f16_kernel_37(
     uint32_t lena, custard_f16 *maxs, custard_f16 *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -1359,47 +1205,39 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_f16_kernel_38(
     uint32_t lena, custard_f16 *a_, custard_f16 *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float16_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float16_ptr_unit) {
-            ._1 = (custard_f16 *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     custard_f16 acc = CUSTARD_F16_LIT(0U);
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        custard_f16 v = a_[idx_raw];
-        custard_f16 v_ = hexp(v);
+        custard_f16 v_ = (hexp(a_[idx]));
         custard_f16 __anf0 = acc;
         acc = custard_f16_add(__anf0, v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + 1024);
     }
-    shmem._1[tid] = acc;
+    ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < 1024) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < 1024) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                custard_f16 s1 = shmem._1[tid];
-                custard_f16 s2 = shmem._1[nextid];
-                custard_f16 s = custard_f16_add(s1, s2);
-                shmem._1[tid] = s;
+                custard_f16 s =
+                    custard_f16_add(((custard_f16 *) (shmem_base + 0))[tid],
+                        ((custard_f16 *) (shmem_base + 0))[nextid]);
+                ((custard_f16 *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        custard_f16 res = shmem._1[ni];
+        custard_f16 res = ((custard_f16 *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -1409,15 +1247,15 @@ __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_f16_kernel_39(
     uint32_t lena, custard_f16 *sums, custard_f16 *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         custard_f16 va = sums[row];
         custard_f16 vb = a_[col];
-        a_[col] = custard_f16_div(hexp(vb), va);
+        a_[col] = custard_f16_div((hexp(vb)), va);
     }
 }
 
@@ -1425,24 +1263,19 @@ Klas_Softmax_softmax_f16_kernel_39(
 __global__ static void Klas_Softmax_softmax_f32_kernel_40(
     float *a_, uint32_t nthm, uint32_t lena, float *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float32_ptr_unit) {
-            ._1 = (float *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    float v0 = a_[tid];
-    float acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    float acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        float v = a_[idx_raw];
+        float v = a_[idx];
         float __anf0 = acc;
-        acc = fmaxf(__anf0, v);
+        acc = (fmaxf(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -1454,18 +1287,15 @@ __global__ static void Klas_Softmax_softmax_f32_kernel_40(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                float s1 = shmem._1[tid];
-                float s2 = shmem._1[nextid];
-                float s = fmaxf(s1, s2);
-                shmem._1[tid] = s;
+                float s = (fmaxf(((float *) (shmem_base + 0))[tid],
+                    ((float *) (shmem_base + 0))[nextid]));
+                ((float *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        float res = shmem._1[ni];
+        float res = ((float *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -1474,8 +1304,8 @@ __global__ static void Klas_Softmax_softmax_f32_kernel_40(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_f32_kernel_41(uint32_t lena, float *maxs, float *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -1490,47 +1320,38 @@ Klas_Softmax_softmax_f32_kernel_41(uint32_t lena, float *maxs, float *a_)
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_f32_kernel_42(uint32_t lena, float *a_, float *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float32_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float32_ptr_unit) {
-            ._1 = (float *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     float acc = 0.0f;
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        float v = a_[idx_raw];
-        float v_ = expf(v);
+        float v_ = (expf(a_[idx]));
         float __anf0 = acc;
         acc = (__anf0 + v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + 1024);
     }
-    shmem._1[tid] = acc;
+    ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < 1024) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < 1024) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                float s1 = shmem._1[tid];
-                float s2 = shmem._1[nextid];
-                float s = (s1 + s2);
-                shmem._1[tid] = s;
+                float s = (((float *) (shmem_base + 0))[tid] +
+                           ((float *) (shmem_base + 0))[nextid]);
+                ((float *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        float res = shmem._1[ni];
+        float res = ((float *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -1539,15 +1360,15 @@ Klas_Softmax_softmax_f32_kernel_42(uint32_t lena, float *a_, float *sums)
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_f32_kernel_43(uint32_t lena, float *sums, float *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         float va = sums[row];
         float vb = a_[col];
-        a_[col] = (expf(vb) / va);
+        a_[col] = ((expf(vb)) / va);
     }
 }
 
@@ -1555,24 +1376,19 @@ Klas_Softmax_softmax_f32_kernel_43(uint32_t lena, float *sums, float *a_)
 __global__ static void Klas_Softmax_softmax_f64_kernel_44(
     double *a_, uint32_t nthm, uint32_t lena, double *maxs)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float64_ptr_unit) {
-            ._1 = (double *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
-    double v0 = a_[tid];
-    double acc = v0;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
+    double acc = a_[tid];
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        double v = a_[idx_raw];
+        double v = a_[idx];
         double __anf0 = acc;
-        acc = fmax(__anf0, v);
+        acc = (fmax(__anf0, v));
         uint32_t __anf01 = idx;
         idx = (__anf01 + nthm);
     }
-    shmem._1[tid] = acc;
+    ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
         uint32_t __anf0_1 = n;
@@ -1584,18 +1400,15 @@ __global__ static void Klas_Softmax_softmax_f64_kernel_44(
                                           << (uint32_t) (__anf0_1 + 1)) -
                                  1)) == 0);
             if (b) {
-                double s1 = shmem._1[tid];
-                double s2 = shmem._1[nextid];
-                double s = fmax(s1, s2);
-                shmem._1[tid] = s;
+                double s = (fmax(((double *) (shmem_base + 0))[tid],
+                    ((double *) (shmem_base + 0))[nextid]));
+                ((double *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (n + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        double res = shmem._1[ni];
+        double res = ((double *) (shmem_base + 0))[0];
         maxs[bid] = res;
     }
 }
@@ -1604,8 +1417,8 @@ __global__ static void Klas_Softmax_softmax_f64_kernel_44(
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_f64_kernel_45(uint32_t lena, double *maxs, double *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
@@ -1620,47 +1433,38 @@ Klas_Softmax_softmax_f64_kernel_45(uint32_t lena, double *maxs, double *a_)
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_f64_kernel_46(uint32_t lena, double *a_, double *sums)
 {
-    uint8_t *shmem_base = (uint8_t *) KPR_SHMEM_AT(((uint32_t) 0U));
-    FStar_Pervasives_Native_tuple2__float64_ptr_unit shmem =
-        (FStar_Pervasives_Native_tuple2__float64_ptr_unit) {
-            ._1 = (double *) (shmem_base + 0)};
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     double acc = 0.0;
     uint32_t idx = tid;
     while (idx < lena) {
-        uint32_t idx_raw = idx;
-        double v = a_[idx_raw];
-        double v_ = exp(v);
+        double v_ = (exp(a_[idx]));
         double __anf0 = acc;
         acc = (__anf0 + v_);
         uint32_t __anf01 = idx;
         idx = (__anf01 + 1024);
     }
-    shmem._1[tid] = acc;
+    ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < 1024) {
-        uint32_t __anf0_1 = n;
+        uint32_t vn = n;
         __syncthreads();
-        uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+        uint32_t nextid = (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) vn));
         if (nextid < 1024) {
-            bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
-                                 1)) == 0);
+            bool b =
+                ((tid & ((uint32_t) (((uint32_t) 1U) << (uint32_t) (vn + 1)) -
+                            1)) == 0);
             if (b) {
-                double s1 = shmem._1[tid];
-                double s2 = shmem._1[nextid];
-                double s = (s1 + s2);
-                shmem._1[tid] = s;
+                double s = (((double *) (shmem_base + 0))[tid] +
+                            ((double *) (shmem_base + 0))[nextid]);
+                ((double *) (shmem_base + 0))[tid] = s;
             }
         }
-        uint32_t __anf01_1 = n;
-        n = (__anf01_1 + 1);
+        n = (vn + 1);
     }
     if (tid == 0) {
-        uint32_t ni = 0;
-        double res = shmem._1[ni];
+        double res = ((double *) (shmem_base + 0))[0];
         sums[bid] = res;
     }
 }
@@ -1669,30 +1473,33 @@ Klas_Softmax_softmax_f64_kernel_46(uint32_t lena, double *a_, double *sums)
 __global__ __launch_bounds__(1024) static void
 Klas_Softmax_softmax_f64_kernel_47(uint32_t lena, double *sums, double *a_)
 {
-    uint32_t bid = blockIdx.x;
-    uint32_t tid = threadIdx.x;
+    uint32_t bid = (blockIdx.x);
+    uint32_t tid = (threadIdx.x);
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < (1 * lena)) {
         uint32_t row = (gid / lena);
         uint32_t col = (gid % lena);
         double va = sums[row];
         double vb = a_[col];
-        a_[col] = (exp(vb) / va);
+        a_[col] = ((exp(vb)) / va);
     }
 }
 
 void Klas_Softmax_softmax_gpu_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
     custard_f16 *maxs = (custard_f16 *) tmp;
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
     custard_f16 *sums = (custard_f16 *) tmp1;
     uint32_t nthm;
-    if (nth <= lena)
+    if (nth <= lena) {
         nthm = nth;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (2 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_gpu_n_f16_kernel_0, (0 + (2 * nthm)));
@@ -1700,18 +1507,19 @@ void Klas_Softmax_softmax_gpu_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
         (0 + (2 * nthm)), s, a, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_n_f16_kernel_1,
         (((1 * lena) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s1,
         lena, maxs, a);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (2 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_gpu_n_f16_kernel_2, (0 + (2 * nth)));
@@ -1719,12 +1527,13 @@ void Klas_Softmax_softmax_gpu_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
         (0 + (2 * nth)), s2, lena, a, nth, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_n_f16_kernel_3,
         (((1 * lena) / 1024) + _ct2), ((uint32_t) 1024U), ((uint32_t) 0U), s3,
         lena, sums, a);
@@ -1736,16 +1545,19 @@ void Klas_Softmax_softmax_gpu_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
 
 void Klas_Softmax_softmax_gpu_n_f32(uint32_t nth, uint32_t lena, float *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *maxs = (float *) tmp;
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *sums = (float *) tmp1;
     uint32_t nthm;
-    if (nth <= lena)
+    if (nth <= lena) {
         nthm = nth;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (4 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_gpu_n_f32_kernel_4, (0 + (4 * nthm)));
@@ -1753,18 +1565,19 @@ void Klas_Softmax_softmax_gpu_n_f32(uint32_t nth, uint32_t lena, float *a)
         (0 + (4 * nthm)), s, a, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_n_f32_kernel_5,
         (((1 * lena) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s1,
         lena, maxs, a);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (4 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_gpu_n_f32_kernel_6, (0 + (4 * nth)));
@@ -1772,12 +1585,13 @@ void Klas_Softmax_softmax_gpu_n_f32(uint32_t nth, uint32_t lena, float *a)
         (0 + (4 * nth)), s2, lena, a, nth, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_n_f32_kernel_7,
         (((1 * lena) / 1024) + _ct2), ((uint32_t) 1024U), ((uint32_t) 0U), s3,
         lena, sums, a);
@@ -1789,16 +1603,19 @@ void Klas_Softmax_softmax_gpu_n_f32(uint32_t nth, uint32_t lena, float *a)
 
 void Klas_Softmax_softmax_gpu_n_f64(uint32_t nth, uint32_t lena, double *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     double *maxs = (double *) tmp;
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     double *sums = (double *) tmp1;
     uint32_t nthm;
-    if (nth <= lena)
+    if (nth <= lena) {
         nthm = nth;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (8 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_gpu_n_f64_kernel_8, (0 + (8 * nthm)));
@@ -1806,18 +1623,19 @@ void Klas_Softmax_softmax_gpu_n_f64(uint32_t nth, uint32_t lena, double *a)
         (0 + (8 * nthm)), s, a, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_n_f64_kernel_9,
         (((1 * lena) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s1,
         lena, maxs, a);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (8 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_gpu_n_f64_kernel_10, (0 + (8 * nth)));
@@ -1825,12 +1643,13 @@ void Klas_Softmax_softmax_gpu_n_f64(uint32_t nth, uint32_t lena, double *a)
         (0 + (8 * nth)), s2, lena, a, nth, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_n_f64_kernel_11,
         (((1 * lena) / 1024) + _ct2), ((uint32_t) 1024U), ((uint32_t) 0U), s3,
         lena, sums, a);
@@ -1842,16 +1661,19 @@ void Klas_Softmax_softmax_gpu_n_f64(uint32_t nth, uint32_t lena, double *a)
 
 void Klas_Softmax_softmax_gpu_f16(uint32_t lena, custard_f16 *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
     custard_f16 *maxs = (custard_f16 *) tmp;
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
     custard_f16 *sums = (custard_f16 *) tmp1;
     uint32_t nthm;
-    if (1024 <= lena)
+    if (1024 <= lena) {
         nthm = 1024;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (2 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_gpu_f16_kernel_12, (0 + (2 * nthm)));
@@ -1859,18 +1681,19 @@ void Klas_Softmax_softmax_gpu_f16(uint32_t lena, custard_f16 *a)
         (0 + (2 * nthm)), s, a, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_f16_kernel_13,
         (((1 * lena) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s1,
         lena, maxs, a);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(Klas_Softmax_softmax_gpu_f16_kernel_14,
         (0 + (((uint32_t) 2U) * ((uint32_t) 1024U))));
@@ -1879,12 +1702,13 @@ void Klas_Softmax_softmax_gpu_f16(uint32_t lena, custard_f16 *a)
         lena, a, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_f16_kernel_15,
         (((1 * lena) / 1024) + _ct2), ((uint32_t) 1024U), ((uint32_t) 0U), s3,
         lena, sums, a);
@@ -1896,16 +1720,19 @@ void Klas_Softmax_softmax_gpu_f16(uint32_t lena, custard_f16 *a)
 
 void Klas_Softmax_softmax_gpu_f32(uint32_t lena, float *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *maxs = (float *) tmp;
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *sums = (float *) tmp1;
     uint32_t nthm;
-    if (1024 <= lena)
+    if (1024 <= lena) {
         nthm = 1024;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (4 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_gpu_f32_kernel_16, (0 + (4 * nthm)));
@@ -1913,18 +1740,19 @@ void Klas_Softmax_softmax_gpu_f32(uint32_t lena, float *a)
         (0 + (4 * nthm)), s, a, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_f32_kernel_17,
         (((1 * lena) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s1,
         lena, maxs, a);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (((uint32_t) 4U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(Klas_Softmax_softmax_gpu_f32_kernel_18,
         (0 + (((uint32_t) 4U) * ((uint32_t) 1024U))));
@@ -1933,12 +1761,13 @@ void Klas_Softmax_softmax_gpu_f32(uint32_t lena, float *a)
         lena, a, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_f32_kernel_19,
         (((1 * lena) / 1024) + _ct2), ((uint32_t) 1024U), ((uint32_t) 0U), s3,
         lena, sums, a);
@@ -1950,16 +1779,19 @@ void Klas_Softmax_softmax_gpu_f32(uint32_t lena, float *a)
 
 void Klas_Softmax_softmax_gpu_f64(uint32_t lena, double *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    uint8_t *tmp =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     double *maxs = (double *) tmp;
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     double *sums = (double *) tmp1;
     uint32_t nthm;
-    if (1024 <= lena)
+    if (1024 <= lena) {
         nthm = 1024;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (8 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_gpu_f64_kernel_20, (0 + (8 * nthm)));
@@ -1967,18 +1799,19 @@ void Klas_Softmax_softmax_gpu_f64(uint32_t lena, double *a)
         (0 + (8 * nthm)), s, a, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_f64_kernel_21,
         (((1 * lena) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s1,
         lena, maxs, a);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (((uint32_t) 8U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(Klas_Softmax_softmax_gpu_f64_kernel_22,
         (0 + (((uint32_t) 8U) * ((uint32_t) 1024U))));
@@ -1987,12 +1820,13 @@ void Klas_Softmax_softmax_gpu_f64(uint32_t lena, double *a)
         lena, a, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_gpu_f64_kernel_23,
         (((1 * lena) / 1024) + _ct2), ((uint32_t) 1024U), ((uint32_t) 0U), s3,
         lena, sums, a);
@@ -2004,19 +1838,22 @@ void Klas_Softmax_softmax_gpu_f64(uint32_t lena, double *a)
 
 void Klas_Softmax_softmax_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), lena);
+    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), lena));
     custard_f16 *ga = (custard_f16 *) tmp;
-    KPR_MEMCPY_H2D(ga, a, (2 * lena));
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U));
+    KPR_MEMCPY_H2D(ga, a, ((uint64_t) 2 * (uint64_t) lena));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
     custard_f16 *maxs = (custard_f16 *) tmp1;
-    uint8_t *tmp2 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U));
+    uint8_t *tmp2 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
     custard_f16 *sums = (custard_f16 *) tmp2;
     uint32_t nthm;
-    if (nth <= lena)
+    if (nth <= lena) {
         nthm = nth;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (2 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_n_f16_kernel_24, (0 + (2 * nthm)));
@@ -2024,18 +1861,19 @@ void Klas_Softmax_softmax_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
         (0 + (2 * nthm)), s, ga, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_n_f16_kernel_25,
         (((1 * lena) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s1,
         lena, maxs, ga);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (2 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_n_f16_kernel_26, (0 + (2 * nth)));
@@ -2043,12 +1881,13 @@ void Klas_Softmax_softmax_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
         (0 + (2 * nth)), s2, lena, ga, nth, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_n_f16_kernel_27,
         (((1 * lena) / 1024) + _ct2), ((uint32_t) 1024U), ((uint32_t) 0U), s3,
         lena, sums, ga);
@@ -2056,25 +1895,28 @@ void Klas_Softmax_softmax_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
     KPR_MUST_stream_destroy(s3);
     KPR_GPU_FREE(sums);
     KPR_GPU_FREE(maxs);
-    KPR_MEMCPY_D2H(a, ga, (2 * lena));
+    KPR_MEMCPY_D2H(a, ga, ((uint64_t) 2 * (uint64_t) lena));
     KPR_GPU_FREE(ga);
 }
 
 void Klas_Softmax_softmax_n_f32(uint32_t nth, uint32_t lena, float *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), lena);
+    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), lena));
     float *ga = (float *) tmp;
-    KPR_MEMCPY_H2D(ga, a, (4 * lena));
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    KPR_MEMCPY_H2D(ga, a, ((uint64_t) 4 * (uint64_t) lena));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *maxs = (float *) tmp1;
-    uint8_t *tmp2 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp2 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *sums = (float *) tmp2;
     uint32_t nthm;
-    if (nth <= lena)
+    if (nth <= lena) {
         nthm = nth;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (4 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_n_f32_kernel_28, (0 + (4 * nthm)));
@@ -2082,18 +1924,19 @@ void Klas_Softmax_softmax_n_f32(uint32_t nth, uint32_t lena, float *a)
         (0 + (4 * nthm)), s, ga, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_n_f32_kernel_29,
         (((1 * lena) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s1,
         lena, maxs, ga);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (4 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_n_f32_kernel_30, (0 + (4 * nth)));
@@ -2101,12 +1944,13 @@ void Klas_Softmax_softmax_n_f32(uint32_t nth, uint32_t lena, float *a)
         (0 + (4 * nth)), s2, lena, ga, nth, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_n_f32_kernel_31,
         (((1 * lena) / 1024) + _ct2), ((uint32_t) 1024U), ((uint32_t) 0U), s3,
         lena, sums, ga);
@@ -2114,25 +1958,28 @@ void Klas_Softmax_softmax_n_f32(uint32_t nth, uint32_t lena, float *a)
     KPR_MUST_stream_destroy(s3);
     KPR_GPU_FREE(sums);
     KPR_GPU_FREE(maxs);
-    KPR_MEMCPY_D2H(a, ga, (4 * lena));
+    KPR_MEMCPY_D2H(a, ga, ((uint64_t) 4 * (uint64_t) lena));
     KPR_GPU_FREE(ga);
 }
 
 void Klas_Softmax_softmax_n_f64(uint32_t nth, uint32_t lena, double *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), lena);
+    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), lena));
     double *ga = (double *) tmp;
-    KPR_MEMCPY_H2D(ga, a, (8 * lena));
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    KPR_MEMCPY_H2D(ga, a, ((uint64_t) 8 * (uint64_t) lena));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     double *maxs = (double *) tmp1;
-    uint8_t *tmp2 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    uint8_t *tmp2 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     double *sums = (double *) tmp2;
     uint32_t nthm;
-    if (nth <= lena)
+    if (nth <= lena) {
         nthm = nth;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (8 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_n_f64_kernel_32, (0 + (8 * nthm)));
@@ -2140,18 +1987,19 @@ void Klas_Softmax_softmax_n_f64(uint32_t nth, uint32_t lena, double *a)
         (0 + (8 * nthm)), s, ga, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_n_f64_kernel_33,
         (((1 * lena) / 1024) + _ct1), ((uint32_t) 1024U), ((uint32_t) 0U), s1,
         lena, maxs, ga);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (8 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
         Klas_Softmax_softmax_n_f64_kernel_34, (0 + (8 * nth)));
@@ -2159,12 +2007,13 @@ void Klas_Softmax_softmax_n_f64(uint32_t nth, uint32_t lena, double *a)
         (0 + (8 * nth)), s2, lena, ga, nth, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_n_f64_kernel_35,
         (((1 * lena) / 1024) + _ct2), ((uint32_t) 1024U), ((uint32_t) 0U), s3,
         lena, sums, ga);
@@ -2172,42 +2021,46 @@ void Klas_Softmax_softmax_n_f64(uint32_t nth, uint32_t lena, double *a)
     KPR_MUST_stream_destroy(s3);
     KPR_GPU_FREE(sums);
     KPR_GPU_FREE(maxs);
-    KPR_MEMCPY_D2H(a, ga, (8 * lena));
+    KPR_MEMCPY_D2H(a, ga, ((uint64_t) 8 * (uint64_t) lena));
     KPR_GPU_FREE(ga);
 }
 
 void Klas_Softmax_softmax_f16(uint32_t lena, custard_f16 *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), lena);
+    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), lena));
     custard_f16 *ga = (custard_f16 *) tmp;
-    KPR_MEMCPY_H2D(ga, a, (2 * lena));
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U));
+    KPR_MEMCPY_H2D(ga, a, ((uint64_t) 2 * (uint64_t) lena));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
     custard_f16 *maxs = (custard_f16 *) tmp1;
-    uint8_t *tmp2 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U));
+    uint8_t *tmp2 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
     custard_f16 *sums = (custard_f16 *) tmp2;
     uint32_t nthm;
-    if (1024 <= lena)
+    if (1024 <= lena) {
         nthm = 1024;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (2 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(Klas_Softmax_softmax_f16_kernel_36, (0 + (2 * nthm)));
     KPR_KCALL(Klas_Softmax_softmax_f16_kernel_36, ((uint32_t) 1U), nthm,
         (0 + (2 * nthm)), s, ga, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_f16_kernel_37, (((1 * lena) / 1024) + _ct1),
         ((uint32_t) 1024U), ((uint32_t) 0U), s1, lena, maxs, ga);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(Klas_Softmax_softmax_f16_kernel_38,
         (0 + (((uint32_t) 2U) * ((uint32_t) 1024U))));
@@ -2216,54 +2069,59 @@ void Klas_Softmax_softmax_f16(uint32_t lena, custard_f16 *a)
         lena, ga, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_f16_kernel_39, (((1 * lena) / 1024) + _ct2),
         ((uint32_t) 1024U), ((uint32_t) 0U), s3, lena, sums, ga);
     KPR_MUST_stream_sync(s3);
     KPR_MUST_stream_destroy(s3);
     KPR_GPU_FREE(sums);
     KPR_GPU_FREE(maxs);
-    KPR_MEMCPY_D2H(a, ga, (2 * lena));
+    KPR_MEMCPY_D2H(a, ga, ((uint64_t) 2 * (uint64_t) lena));
     KPR_GPU_FREE(ga);
 }
 
 void Klas_Softmax_softmax_f32(uint32_t lena, float *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), lena);
+    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), lena));
     float *ga = (float *) tmp;
-    KPR_MEMCPY_H2D(ga, a, (4 * lena));
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    KPR_MEMCPY_H2D(ga, a, ((uint64_t) 4 * (uint64_t) lena));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *maxs = (float *) tmp1;
-    uint8_t *tmp2 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp2 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *sums = (float *) tmp2;
     uint32_t nthm;
-    if (1024 <= lena)
+    if (1024 <= lena) {
         nthm = 1024;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (4 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(Klas_Softmax_softmax_f32_kernel_40, (0 + (4 * nthm)));
     KPR_KCALL(Klas_Softmax_softmax_f32_kernel_40, ((uint32_t) 1U), nthm,
         (0 + (4 * nthm)), s, ga, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_f32_kernel_41, (((1 * lena) / 1024) + _ct1),
         ((uint32_t) 1024U), ((uint32_t) 0U), s1, lena, maxs, ga);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (((uint32_t) 4U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(Klas_Softmax_softmax_f32_kernel_42,
         (0 + (((uint32_t) 4U) * ((uint32_t) 1024U))));
@@ -2272,54 +2130,59 @@ void Klas_Softmax_softmax_f32(uint32_t lena, float *a)
         lena, ga, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_f32_kernel_43, (((1 * lena) / 1024) + _ct2),
         ((uint32_t) 1024U), ((uint32_t) 0U), s3, lena, sums, ga);
     KPR_MUST_stream_sync(s3);
     KPR_MUST_stream_destroy(s3);
     KPR_GPU_FREE(sums);
     KPR_GPU_FREE(maxs);
-    KPR_MEMCPY_D2H(a, ga, (4 * lena));
+    KPR_MEMCPY_D2H(a, ga, ((uint64_t) 4 * (uint64_t) lena));
     KPR_GPU_FREE(ga);
 }
 
 void Klas_Softmax_softmax_f64(uint32_t lena, double *a)
 {
-    uint8_t *tmp = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), lena);
+    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), lena));
     double *ga = (double *) tmp;
-    KPR_MEMCPY_H2D(ga, a, (8 * lena));
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    KPR_MEMCPY_H2D(ga, a, ((uint64_t) 8 * (uint64_t) lena));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     double *maxs = (double *) tmp1;
-    uint8_t *tmp2 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U));
+    uint8_t *tmp2 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
     double *sums = (double *) tmp2;
     uint32_t nthm;
-    if (1024 <= lena)
+    if (1024 <= lena) {
         nthm = 1024;
-    else
+    } else {
         nthm = lena;
-    cudaStream_t s = KPR_FRESH_STREAM();
+    }
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (8 * nthm)));
     KPR_SET_MAX_DYN_SHMEM(Klas_Softmax_softmax_f64_kernel_44, (0 + (8 * nthm)));
     KPR_KCALL(Klas_Softmax_softmax_f64_kernel_44, ((uint32_t) 1U), nthm,
         (0 + (8 * nthm)), s, ga, nthm, lena, maxs);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    cudaStream_t s1 = KPR_FRESH_STREAM();
+    cudaStream_t s1 = (KPR_FRESH_STREAM());
     uint32_t _ct1;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct1 = 1;
-    else
+    } else {
         _ct1 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_f64_kernel_45, (((1 * lena) / 1024) + _ct1),
         ((uint32_t) 1024U), ((uint32_t) 0U), s1, lena, maxs, ga);
     KPR_MUST_stream_sync(s1);
     KPR_MUST_stream_destroy(s1);
-    cudaStream_t s2 = KPR_FRESH_STREAM();
+    cudaStream_t s2 = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (((uint32_t) 8U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(Klas_Softmax_softmax_f64_kernel_46,
         (0 + (((uint32_t) 8U) * ((uint32_t) 1024U))));
@@ -2328,18 +2191,19 @@ void Klas_Softmax_softmax_f64(uint32_t lena, double *a)
         lena, ga, sums);
     KPR_MUST_stream_sync(s2);
     KPR_MUST_stream_destroy(s2);
-    cudaStream_t s3 = KPR_FRESH_STREAM();
+    cudaStream_t s3 = (KPR_FRESH_STREAM());
     uint32_t _ct2;
-    if (((1 * lena) % 1024) != 0)
+    if (((1 * lena) % 1024) != 0) {
         _ct2 = 1;
-    else
+    } else {
         _ct2 = 0;
+    }
     KPR_KCALL(Klas_Softmax_softmax_f64_kernel_47, (((1 * lena) / 1024) + _ct2),
         ((uint32_t) 1024U), ((uint32_t) 0U), s3, lena, sums, ga);
     KPR_MUST_stream_sync(s3);
     KPR_MUST_stream_destroy(s3);
     KPR_GPU_FREE(sums);
     KPR_GPU_FREE(maxs);
-    KPR_MEMCPY_D2H(a, ga, (8 * lena));
+    KPR_MEMCPY_D2H(a, ga, ((uint64_t) 8 * (uint64_t) lena));
     KPR_GPU_FREE(ga);
 }

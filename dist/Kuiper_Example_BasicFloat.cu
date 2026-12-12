@@ -15,15 +15,16 @@ Kuiper_Example_BasicFloat_main_kernel_0(float *gr)
 float Kuiper_Example_BasicFloat_main(void)
 {
     float r = 0.0f;
-    uint8_t *tmp1 = (uint8_t *) KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U));
+    uint8_t *tmp1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
     float *gr = (float *) tmp1;
-    KPR_MEMCPY_H2D(gr, &r, ((uint32_t) 4U));
-    cudaStream_t s = KPR_FRESH_STREAM();
+    KPR_MEMCPY_H2D(gr, &r, (uint64_t) 4);
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_BasicFloat_main_kernel_0, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, gr);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
-    KPR_MEMCPY_D2H(&r, gr, ((uint32_t) 4U));
+    KPR_MEMCPY_D2H(&r, gr, (uint64_t) 4);
     KPR_GPU_FREE(gr);
     return r;
 }

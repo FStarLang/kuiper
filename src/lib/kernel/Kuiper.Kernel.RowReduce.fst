@@ -54,7 +54,7 @@ let array1_pts_to_slice
   (s : lseq et (j - i))
   : slprop
   = forall+ (k : nat{i <= k /\ k < j}).
-      tensor_pts_to_cell r ((k <: natlt sz), ()) (s @! (k - i))
+      pts_to_cell r ((k <: natlt sz), ()) (s @! (k - i))
 
 #push-options "--z3rlimit 40"
 ghost
@@ -78,28 +78,28 @@ fn array1_slice_concat
   let s = s1 @+ s2;
 
   forevery_ext
-    (fun (x:nat{i <= x /\ x < j}) -> tensor_pts_to_cell r ((x <: natlt sz), ()) (s1 @! (x - i)))
-    (fun (x:nat{i <= x /\ x < j}) -> tensor_pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
+    (fun (x:nat{i <= x /\ x < j}) -> pts_to_cell r ((x <: natlt sz), ()) (s1 @! (x - i)))
+    (fun (x:nat{i <= x /\ x < j}) -> pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
   forevery_ext
-    (fun (x:nat{j <= x /\ x < k}) -> tensor_pts_to_cell r ((x <: natlt sz), ()) (s2 @! (x - j)))
-    (fun (x:nat{j <= x /\ x < k}) -> tensor_pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
+    (fun (x:nat{j <= x /\ x < k}) -> pts_to_cell r ((x <: natlt sz), ()) (s2 @! (x - j)))
+    (fun (x:nat{j <= x /\ x < k}) -> pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
 
   forevery_refine_join' #nat
     (fun (x:nat) -> i <= x /\ x < j)
     (fun (x:nat) -> j <= x /\ x < k)
     (fun (x:nat{(i <= x /\ x < j) \/ (j <= x /\ x < k)}) ->
-      tensor_pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
+      pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
 
   forevery_refine_ext' #nat
     #(fun (x:nat) -> (i <= x /\ x < j) \/ (j <= x /\ x < k))
     (fun (x:nat) -> i <= x /\ x < k)
     (fun (x:nat{(i <= x /\ x < j) \/ (j <= x /\ x < k)}) ->
-      tensor_pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
+      pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
 
   forevery_ext
     _
     (fun (x : nat{i <= x /\ x < k}) ->
-      tensor_pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
+      pts_to_cell r ((x <: natlt sz), ()) (s @! (x - i)));
 
   fold array1_pts_to_slice r i k s;
 }
@@ -123,7 +123,7 @@ fn array1_read_from_slice
 {
   unfold array1_pts_to_slice r i j s;
   forevery_extract #(x:nat{i <= x /\ x < j}) (SZ.v idx) _;
-  let v = tensor_read_cell r ((idx <: szlt len), ());
+  let v = read_cell r ((idx <: szlt len), ());
   Pulse.Lib.Trade.elim_trade _ _;
   fold array1_pts_to_slice r i j s;
   v
@@ -146,11 +146,11 @@ fn array1_write_to_slice
 {
   unfold array1_pts_to_slice r i j s;
   forevery_extract' #(x:nat{i <= x /\ x < j}) (SZ.v idx) _;
-  tensor_write_cell r ((idx <: szlt len), ()) v;
+  write_cell r ((idx <: szlt len), ()) v;
   let s' : erased (lseq et (j - i)) = Seq.upd s (idx - i) v;
   Pulse.Lib.Forall.elim_forall
     (fun (x:nat{i <= x /\ x < j}) ->
-      tensor_pts_to_cell r ((x <: natlt len), ()) (s' @! (x - i)));
+      pts_to_cell r ((x <: natlt len), ()) (s' @! (x - i)));
   Pulse.Lib.Trade.elim_trade _ _;
   fold array1_pts_to_slice r i j s';
   rewrite each s' as Seq.upd s (idx - i) v;
@@ -199,6 +199,35 @@ let barrier_matrix
       (if_ (not (div_pow2 (it + 1) from) && (div_pow2 it from))
            (array1_pts_to_slice_sum r from (min (from + pow2 it) nth) vr))
 
+(* Pointwise rewriting used by [mk_barrier_pre]'s [tid >= pow2 it] branch,
+   proved in a clean context. *)
+let barrier_matrix_from_if
+  (#et:Type0) {| scalar et, real_like et |}
+  (nth : szp)
+  (#l : layout1 nth)
+  (r : array1 et l)
+  (vr : lseq real nth)
+  (tid : natlt nth)
+  (it : nat { tid >= pow2 it })
+  : Lemma (forall (i:natlt nth).
+             if_ (op_Equals #(natlt nth) i (tid - pow2 it))
+               (if_ (not (div_pow2 (it + 1) tid) && (div_pow2 it tid))
+                 (array1_pts_to_slice_sum r tid (min (tid + pow2 it) nth) vr))
+             == barrier_matrix nth r vr it tid i)
+  = ()
+
+(* In [mk_barrier_pre]'s [tid < pow2 it] branch the slice guard is false
+   (only tid = 0 is divisible, and then also by pow2 (it+1)). *)
+#push-options "--fuel 0 --ifuel 0 --using_facts_from '* -Kuiper.Divides.lemma_divides_product'"
+let barrier_pre_guard_false (tid it : nat)
+  : Lemma (requires tid < pow2 it)
+          (ensures not (not (div_pow2 (it + 1) tid) && div_pow2 it tid))
+  = Kuiper.Divides.lemma_divides_mod (pow2 it) tid;
+    Kuiper.Divides.lemma_divides_mod (pow2 (it + 1)) tid;
+    if tid = 0 then FStar.Math.Lemmas.small_mod 0 (pow2 (it + 1))
+    else FStar.Math.Lemmas.small_mod tid (pow2 it)
+#pop-options
+
 ghost
 fn mk_barrier_pre
   (#et:Type0) {| scalar et, real_like et |}
@@ -219,6 +248,7 @@ fn mk_barrier_pre
     forevery_if_intro #(natlt nth) (tid - pow2 it) (fun i ->
       if_ (not (div_pow2 (it + 1) tid) && (div_pow2 it tid))
         (array1_pts_to_slice_sum r tid (min (tid + pow2 it) nth) vr));
+    barrier_matrix_from_if nth r vr tid it;
     forevery_ext
       (fun (i:natlt nth) ->
         if_ (op_Equals #(natlt nth) i (tid - pow2 it))
@@ -227,7 +257,7 @@ fn mk_barrier_pre
       (fun (i:natlt nth) -> barrier_matrix nth r vr it tid i);
   } else {
     assert pure (pow2 it > tid);
-    assert pure (tid % pow2 it == tid);
+    barrier_pre_guard_false tid it;
     if_elim_false _;
     forevery_emp_intro (natlt nth);
     forevery_ext
@@ -272,6 +302,7 @@ fn iteration
   let nextid = FStar.SizeT.(tid +^ spow2 it);
 
   let end_ : erased nat = hide (min (tid + 2 * pow2 it) nth);
+  assert pure (min (SZ.v tid + pow2 (SZ.v it) + pow2 (SZ.v it)) (SZ.v nth) == reveal end_);
 
   if (nextid <^ nth) {
     forevery_ext
@@ -358,6 +389,18 @@ let min_tid_pow2_step (tid nth k : nat)
   : Lemma (requires tid < nth /\ pow2 k == 1)
           (ensures min (tid + pow2 k) nth == tid + 1)
   = ()
+
+(* Arithmetic facts for one step of [kf_block]'s reduction loop (bounds on
+   the counter and the decreasing measure), proved in a clean context. *)
+let hreduce_loop_step (k nth : nat)
+  : Lemma (requires pow2 k < nth /\ nth <= 1024)
+          (ensures k < 31 /\ k + 1 < 32 /\ pow2 (k + 1) == 2 * pow2 k /\
+                   2 * nth - pow2 (k + 1) < 2 * nth - pow2 k /\
+                   2 * nth - pow2 (k + 1) >= 0 /\
+                   pow2 (k + 1 - 1) < nth)
+  = if k >= 10 then FStar.Math.Lemmas.pow2_le_compat k 10;
+    assert_norm (pow2 10 == 1024);
+    FStar.Math.Lemmas.pow2_double_mult k
 
 (* Quantifier-free arithmetic step, proved in a clean context (stable):
    a half-open range of width 1 contains only its left endpoint. Proved as a
@@ -446,7 +489,9 @@ let seq_stride_snoc_ (s : seq real) (x : real) (nth : pos) (off : natlt nth)
     end else begin
       let old_sl = seq_stride_length s nth off in
       let aux (i : nat{i < old_sl}) : Lemma (Seq.index new_stride i == Seq.index old_stride i)
-        = assert ((off + i * nth) % nth == off);
+        = FStar.Math.Lemmas.lemma_mod_plus off i nth;
+          FStar.Math.Lemmas.small_mod off nth;
+          assert ((off + i * nth) % nth == off);
           assert (off + i * nth <> n);
           assert (off + i * nth < n)
       in
@@ -611,7 +656,7 @@ fn read_at
   ensures
     pure (res == acc2 sx row col)
 {
-  tensor_read x (row, (col, ()))
+  Kuiper.Tensor.read x (row, (col, ()))
 }
 
 (* Drop a per-element [pure] clause from a [forevery] predicate. The
@@ -646,6 +691,11 @@ let stride_length_exact (k n stride off : nat)
       (ensures k == (n - off + stride - 1) / stride)
   = Math.Lemmas.lemma_div_le (k * stride) (n - off + stride - 1) stride;
     Math.Lemmas.cancel_mul_div k stride
+
+(* Advancing a strided index by one stride. *)
+let stride_index_step (i g st o : int)
+  : Lemma (requires i == g * st + o) (ensures i + st == (g + 1) * st + o)
+  = FStar.Math.Lemmas.distributivity_add_left g 1 st
 
 #push-options "--fuel 2 --ifuel 2 --z3rlimit 40"
 inline_for_extraction noextract
@@ -704,6 +754,9 @@ fn sum_stride_map_2d
 
     let vgidx = gread gidx;
     Math.Lemmas.distributivity_add_left vgidx 1 stride;
+    assert pure (vgidx < seq_stride_length (lseq_map pre_map_r vr_row) stride off);
+    assert pure (SZ.v idx_raw + SZ.v stride < SZ.v cols + SZ.v stride);
+    stride_index_step (SZ.v idx_raw) vgidx (SZ.v stride) (SZ.v off);
 
     acc := !acc `add` v';
     idx := !idx +^ stride;
@@ -744,8 +797,8 @@ let kpre_block
   : slprop
   = x |-> Frac ((1.0R /. SZ.v rows) /. nth) sx **
     if_ (op_Equals #nat tid 0) (
-      tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (sout `acc1` bid)) **
-    exists* (v : et). tensor_pts_to_cell (from_array (l1_forward nth) shmem._1) (abs_bij.gg (tid <: natlt nth)) v
+      pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (sout `acc1` bid)) **
+    exists* (v : et). pts_to_cell (from_array (l1_forward nth) shmem._1) (abs_bij.gg (tid <: natlt nth)) v
 
 unfold
 let kpost_block
@@ -770,13 +823,33 @@ let kpost_block
     if_ (op_Equals #nat tid 0) (
       live (from_array (l1_forward nth) shmem._1) **
       exists* (v : et).
-        tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
+        pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
         pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid)))
     )
 
+(* Thread [tid]'s strided partial sum is entry [tid] of [vr_partial], and
+   the width-1 slice at [tid] sums to it; proved apart from [kf_block]. *)
+let psum_vr_partial (#et:Type0) {| scalar et, real_like et |}
+  (pre_map_r : real -> real) (#cols : nat) (vr_chest : chest1 real cols)
+  (nth : pos) (tid : natlt nth) (psum : et)
+  : Lemma (requires psum %~ rsum (seq_stride (lseq_map pre_map_r (chest1_to_seq vr_chest)) nth tid))
+          (ensures (let vr_s = vr_partial pre_map_r vr_chest nth in
+                    psum %~ (vr_s @! tid) /\
+                    Seq.equal (Seq.slice vr_s tid (tid + 1)) (seq![vr_s @! tid]) /\
+                    rsum (Seq.slice vr_s tid (tid + 1)) == vr_s @! tid))
+  = let vr_s = vr_partial pre_map_r vr_chest nth in
+    assert (Seq.equal (Seq.slice vr_s tid (tid + 1)) (seq![vr_s @! tid]));
+    rsum_singleton_ (vr_s @! tid)
+
 (* ── Per-thread kernel function ────────────────────────────────────────── *)
 
-#push-options "--z3rlimit 40 --z3seed 1"
+(* Positivity of the input fraction, proven apart from kf_block's large context. *)
+private
+let frac_rows_nth_pos (rows nth : pos)
+  : Lemma (FStar.Real.(1.0R /. of_int rows /. of_int nth >. 0.0R))
+  = ()
+
+#push-options "--z3rlimit 10"
 inline_for_extraction noextract
 fn kf_block
   (#et:Type0) {| scalar et, real_like et |}
@@ -833,25 +906,19 @@ fn kf_block
 
   (* Compute partial sum over stride and write to shmem. *)
   let psum : et = sum_stride_map_2d pre_map pre_map_r rows cols x bid nth tid vr_row;
-  tensor_write_cell sa (tid, ()) psum;
+  write_cell sa (tid, ()) psum;
 
   (* Set up tree reduction state. *)
   let mut n : szlt 32 = 0sz;
 
   (* psum approximates the [tid]-th partial sum [vr_s @! tid]. *)
   (**)assert pure (psum %~ rsum (seq_stride (lseq_map pre_map_r vr_row) nth (SZ.v tid)));
-  (**)assert pure (reveal vr_s @! SZ.v tid
-  (**)             == rsum (seq_stride (seq_map pre_map_r (chest1_to_seq (reveal vr_chest))) nth (SZ.v tid)));
-  (**)assert pure (psum %~ (reveal vr_s @! SZ.v tid));
-  (**)assert pure (Seq.equal (Seq.slice (reveal vr_s) (SZ.v tid) (SZ.v tid + 1))
-  (**)                       (seq![reveal vr_s @! SZ.v tid]));
-  (**)rsum_singleton_ (reveal vr_s @! SZ.v tid);
-  (**)assert pure (rsum (Seq.slice (reveal vr_s) (SZ.v tid) (SZ.v tid + 1)) == (reveal vr_s @! SZ.v tid));
+  (**)psum_vr_partial pre_map_r (reveal vr_chest) (SZ.v nth) (SZ.v tid) psum;
 
   (**)singleton_range_eq (SZ.v tid);
   forevery_singleton_intro'
     #(x:nat{tid <= x /\ x < tid + 1})
-    (fun x -> tensor_pts_to_cell sa ((x <: natlt nth), ()) (seq![psum] @! (x - tid)))
+    (fun x -> pts_to_cell sa ((x <: natlt nth), ()) (seq![psum] @! (x - tid)))
     tid;
   fold array1_pts_to_slice sa tid (tid+1) seq![psum];
 
@@ -861,6 +928,7 @@ fn kf_block
   (**)assert pure (min (SZ.v tid + pow2 0) nth == SZ.v tid + 1);
   (**)if_intro_true' (div_pow2 !n tid) (array1_pts_to_slice_sum sa tid (min (tid + pow2 !n) nth) vr_s);
 
+  frac_rows_nth_pos (SZ.v rows) (SZ.v nth);
   open FStar.SizeT;
   while (spow2 !n <^ nth)
     invariant
@@ -870,8 +938,10 @@ fn kf_block
       pure (v !n > 0 ==> pow2 (v !n - 1) < v nth)
     decreases (2 * nth - spow2 !n)
   {
-    iteration nth sa vr_s tid !n;
-    n := !n +^ 1sz;
+    let vn = !n;
+    hreduce_loop_step (SZ.v vn) (SZ.v nth);
+    iteration nth sa vr_s tid vn;
+    n := vn +^ 1sz;
   };
 
   with it. assert (B.barrier_state it);
@@ -888,13 +958,13 @@ fn kf_block
   if (tid = 0sz) {
     if_elim_true' (op_Equals #nat tid 0) (array1_pts_to_slice_sum sa 0 nth vr_s);
     if_elim_true' (op_Equals #nat tid 0)
-      (tensor_pts_to_cell output (abs_bij.gg (SZ.v bid <: natlt (SZ.v rows))) (acc1 sout (SZ.v bid)));
+      (pts_to_cell output (abs_bij.gg (SZ.v bid <: natlt (SZ.v rows))) (acc1 sout (SZ.v bid)));
     unfold array1_pts_to_slice_sum sa 0 nth vr_s;
     (**)strided_sum_is_sum pre_map_r (reveal vr_chest) nth;
     (**)assert pure (Seq.equal (Seq.slice (reveal vr_s) 0 nth) (reveal vr_s));
 
     let res = array1_read_from_slice sa 0sz;
-    tensor_write_cell output (bid, ()) res;
+    write_cell output (bid, ()) res;
 
     with ss. assert array1_pts_to_slice sa 0 nth ss;
     unfold array1_pts_to_slice sa;
@@ -907,27 +977,27 @@ fn kf_block
       (fun (k:nat) -> k < nth)
       _;
     forevery_ext
-      (fun (k:natlt nth) -> tensor_pts_to_cell sa ((k <: natlt nth), ()) (ss @! (k - 0)))
-      (fun (k:natlt nth) -> tensor_pts_to_cell sa (abs_bij.gg k) (acc (reveal css) (abs_bij.gg k)));
+      (fun (k:natlt nth) -> pts_to_cell sa ((k <: natlt nth), ()) (ss @! (k - 0)))
+      (fun (k:natlt nth) -> pts_to_cell sa (abs_bij.gg k) (acc (reveal css) (abs_bij.gg k)));
     forevery_iso_back (abs_bij #nth)
-      (fun (i : Kuiper.Shape.abs (nth @| INil)) -> tensor_pts_to_cell sa i (acc (reveal css) i));
+      (fun (i : Kuiper.Shape.abs (nth @| INil)) -> pts_to_cell sa i (acc (reveal css) i));
     tensor_implode sa;
     rewrite each sa as from_array (l1_forward nth) shmem._1;
     if_intro_true' (op_Equals #nat tid 0) (
       live (from_array (l1_forward nth) shmem._1) **
       exists* (v : et).
-        tensor_pts_to_cell output (abs_bij.gg (SZ.v bid <: natlt (SZ.v rows))) (v) **
+        pts_to_cell output (abs_bij.gg (SZ.v bid <: natlt (SZ.v rows))) (v) **
         pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr (SZ.v bid))))
     );
     fold kpost_block pre_map pre_map_r rows cols nth x output sx vr sout shmem (SZ.v bid) (SZ.v tid);
   } else {
     if_elim_false' (op_Equals #nat tid 0) (array1_pts_to_slice_sum sa 0 nth vr_s);
     if_elim_false' (op_Equals #nat tid 0)
-      (tensor_pts_to_cell output (abs_bij.gg (SZ.v bid <: natlt (SZ.v rows))) (acc1 sout (SZ.v bid)));
+      (pts_to_cell output (abs_bij.gg (SZ.v bid <: natlt (SZ.v rows))) (acc1 sout (SZ.v bid)));
     if_intro_false' (op_Equals #nat tid 0) (
       live (from_array (l1_forward nth) shmem._1) **
       exists* (v : et).
-        tensor_pts_to_cell output (abs_bij.gg (SZ.v bid <: natlt (SZ.v rows))) (v) **
+        pts_to_cell output (abs_bij.gg (SZ.v bid <: natlt (SZ.v rows))) (v) **
         pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr (SZ.v bid))))
     );
     fold kpost_block pre_map pre_map_r rows cols nth x output sx vr sout shmem (SZ.v bid) (SZ.v tid);
@@ -960,7 +1030,7 @@ fn block_setup_block
   requires
     live_c_shmems shmem **
     (x |-> Frac (1.0R /. SZ.v rows) sx **
-     tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid)))
+     pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid)))
   ensures
     (forall+ (i : natlt nth). kpre_block pre_map pre_map_r rows cols nth x output sx vr sout shmem bid i) **
     emp
@@ -978,12 +1048,12 @@ fn block_setup_block
 
   (* tid 0 gets the output cell *)
   forevery_if_intro #(natlt nth) 0
-    (fun _ -> tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid)));
+    (fun _ -> pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid)));
   forevery_ext
     (fun tid -> if_ (op_Equals #(natlt nth) tid 0)
-       (tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid))))
+       (pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid))))
     (fun tid -> if_ (op_Equals #nat tid 0)
-       (tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid))));
+       (pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid))));
 
   forevery_zip (fun _ -> x |-> Frac ((1.0R /. SZ.v rows) /. nth) sx) _;
 
@@ -995,7 +1065,7 @@ fn block_setup_block
   forevery_zip #(natlt nth)
     (fun tid -> x |-> Frac ((1.0R /. SZ.v rows) /. nth) sx **
                 if_ (op_Equals #nat tid 0)
-                  (tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid))))
+                  (pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid))))
     _;
 
   forevery_map
@@ -1003,8 +1073,8 @@ fn block_setup_block
     (fun tid ->
       (x |-> Frac ((1.0R /. SZ.v rows) /. nth) sx **
        if_ (op_Equals #nat tid 0)
-         (tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid)))) **
-      tensor_pts_to_cell (from_array (l1_forward nth) gsa) (abs_bij.gg (tid <: natlt nth))
+         (pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid)))) **
+      pts_to_cell (from_array (l1_forward nth) gsa) (abs_bij.gg (tid <: natlt nth))
         (acc (from_seq (l1_forward nth) vgsa) (abs_bij.gg (tid <: natlt nth)))
     )
     (fun (tid : natlt nth) -> kpre_block pre_map pre_map_r rows cols nth x output sx vr sout shmem bid tid)
@@ -1041,7 +1111,7 @@ fn block_teardown_block
     live_c_shmems shmem **
     (x |-> Frac (1.0R /. SZ.v rows) sx **
      exists* (v : et).
-       tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
+       pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
        pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid))))
 {
   forevery_unzip _ _;
@@ -1053,19 +1123,19 @@ fn block_teardown_block
       if_ (op_Equals #nat tid 0) (
         live (from_array (l1_forward nth) shmem._1) **
         exists* (v : et).
-          tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
+          pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
           pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid)))))
     (fun tid ->
       if_ (op_Equals #(natlt nth) tid 0) (
         live (from_array (l1_forward nth) shmem._1) **
         exists* (v : et).
-          tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
+          pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
           pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid)))));
 
   forevery_if_elim #(natlt nth) 0 (fun tid ->
       live (from_array (l1_forward nth) shmem._1) **
       exists* (v : et).
-        tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
+        pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
         pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid)))
   );
 
@@ -1102,7 +1172,7 @@ fn setup_block_outer
   ensures
     (forall+ (bid : natlt (SZ.v rows)).
        x |-> Frac (1.0R /. SZ.v rows) sx **
-       tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc1 sout bid)) **
+       pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc1 sout bid)) **
     pure (SZ.fits (tlayout_ulen lout))
 {
   tensor_pts_to_ref output;
@@ -1111,14 +1181,14 @@ fn setup_block_outer
   forevery_iso abs_bij _;
   forevery_ext
     (fun (bid : natlt (SZ.v rows)) ->
-       tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc sout (abs_bij.gg (bid <: natlt (SZ.v rows)))))
+       pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc sout (abs_bij.gg (bid <: natlt (SZ.v rows)))))
     (fun (bid : natlt (SZ.v rows)) ->
-       tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc1 sout bid));
+       pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc1 sout bid));
 
   forevery_zip #(natlt (SZ.v rows))
     (fun (_ : natlt (SZ.v rows)) -> x |-> Frac (1.0R /. SZ.v rows) sx)
     (fun (bid : natlt (SZ.v rows)) ->
-       tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc1 sout bid));
+       pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc1 sout bid));
   ()
 }
 
@@ -1144,7 +1214,7 @@ fn teardown_block_outer
     (forall+ (bid : natlt (SZ.v rows)).
        x |-> Frac (1.0R /. SZ.v rows) sx **
        exists* (v : et).
-         tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
+         pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
          pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid)))) **
     pure (SZ.fits (tlayout_ulen lout))
   ensures
@@ -1157,7 +1227,7 @@ fn teardown_block_outer
     (fun (_ : natlt (SZ.v rows)) -> x |-> Frac (1.0R /. SZ.v rows) sx)
     (fun (bid : natlt (SZ.v rows)) ->
        exists* (v : et).
-         tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
+         pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
          pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid))));
 
   tensor_gather_n x (SZ.v rows);
@@ -1166,7 +1236,7 @@ fn teardown_block_outer
   let f =
     forevery_exists
       (fun (bid : natlt (SZ.v rows)) (v : et) ->
-         tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
+         pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
          pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid))));
 
   (* Build a concrete chest carrying the cell values. *)
@@ -1176,7 +1246,7 @@ fn teardown_block_outer
   (* Extract the per-row pure approximation fact across all bids. *)
   forevery_extract_pure
     (fun (bid : natlt (SZ.v rows)) ->
-       tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (f bid) **
+       pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (f bid) **
        pure (f bid %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid))))
     (fun (bid : natlt (SZ.v rows)) ->
        (acc1 (reveal sout') bid) %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid)))
@@ -1185,18 +1255,18 @@ fn teardown_block_outer
   (* Drop the per-cell pure now that we extracted the global fact. *)
   forevery_drop_pure
     (fun (bid : natlt (SZ.v rows)) ->
-       tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (f bid))
+       pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (f bid))
     (fun (bid : natlt (SZ.v rows)) ->
        f bid %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid)));
 
   forevery_ext
     (fun (bid : natlt (SZ.v rows)) ->
-       tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (f bid))
+       pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (f bid))
     (fun (bid : natlt (SZ.v rows)) ->
-       tensor_pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc (reveal sout') (abs_bij.gg (bid <: natlt (SZ.v rows)))));
+       pts_to_cell output (abs_bij.gg (bid <: natlt (SZ.v rows))) (acc (reveal sout') (abs_bij.gg (bid <: natlt (SZ.v rows)))));
 
   forevery_iso_back (abs_bij #(SZ.v rows))
-    (fun (i : Kuiper.Shape.abs (rows @| INil)) -> tensor_pts_to_cell output i (acc (reveal sout') i));
+    (fun (i : Kuiper.Shape.abs (rows @| INil)) -> pts_to_cell output i (acc (reveal sout') i));
   tensor_implode output;
   ()
 }
@@ -1244,11 +1314,11 @@ let kdesc_block
 
     block_pre  = (fun bid ->
       x |-> Frac (1.0R /. SZ.v rows) sx **
-      tensor_pts_to_cell (output <: array1 et lout) (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid)));
+      pts_to_cell (output <: array1 et lout) (abs_bij.gg (bid <: natlt (SZ.v rows))) ((acc1 sout bid)));
     block_post = (fun bid ->
       x |-> Frac (1.0R /. SZ.v rows) sx **
       exists* (v : et).
-        tensor_pts_to_cell (output <: array1 et lout) (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
+        pts_to_cell (output <: array1 et lout) (abs_bij.gg (bid <: natlt (SZ.v rows))) (v) **
         pure (v %~ chest1_rsum (chest_map pre_map_r (chest2_row vr bid))));
 
     setup    = setup_block_outer    pre_map pre_map_r rows cols nth x output sx vr sout;

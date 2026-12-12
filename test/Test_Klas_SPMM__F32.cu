@@ -2,7 +2,7 @@
 
 const char *progname = __FILE__;
 
-typedef Kuiper_Sparse_Matrix_smatrix__float32 smatrix_t;
+typedef Kuiper_Sparse_Matrix_csr_matrix__float32 csr_matrix_t;
 typedef decltype(&Klas_SPMM_spmm_f32) spmm_fn;
 
 static int g_ok = 1;
@@ -24,15 +24,15 @@ static void cpu_matmul(
 static void run_spmm(const char *label, float *AD, int rows, int shared,
     int cols, spmm_fn spmm = Klas_SPMM_spmm_f32)
 {
-    smatrix_t A = sparsify_f32(AD, rows, shared);
+    csr_matrix_t A = sparsify_f32(AD, rows, shared);
     spmm_idx_t *row_indices = mk_row_indices(rows, A);
     float *B = mk_dense_matrix_f32(shared, cols, 50);
-    float *CD = (float *) calloc(rows * cols, sizeof CD[0]);
+    float *CD = (float *) calloc((size_t) rows * cols, sizeof CD[0]);
 
     if (do_check)
         cpu_matmul(AD, B, CD, rows, shared, cols);
 
-    smatrix_t dA;
+    csr_matrix_t dA;
     spmm_idx_t *drow_indices;
     float *dB, *dC;
     upload_spmm_f32(
@@ -46,7 +46,7 @@ static void run_spmm(const char *label, float *AD, int rows, int shared,
         rows, shared, cols, (1.0 - (double) A.nnz / (rows * shared)) * 100.0,
         (A.nnz * cols * 2.0) / t / 1e9);
 
-    float *C = (float *) calloc(rows * cols, sizeof C[0]);
+    float *C = (float *) calloc((size_t) rows * cols, sizeof C[0]);
     MUST(cudaMemcpy(C, dC, sizeof C[0] * rows * cols, cudaMemcpyDeviceToHost));
 
     free_spmm_device_f32(dA, drow_indices, dB, dC);

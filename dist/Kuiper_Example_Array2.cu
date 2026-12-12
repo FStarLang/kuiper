@@ -5,20 +5,14 @@ void Kuiper_Example_Array2_test0(uint32_t *m) { (void) m; }
 
 uint32_t Kuiper_Example_Array2_test1(uint32_t *m)
 {
-    uint32_t sub_i = 0;
-    uint32_t offset = 2;
-    uint32_t sub_i1 = (offset + sub_i);
-    uint32_t offset1 = 10;
-    uint32_t ni = (offset1 + sub_i1);
+    uint32_t sub_i = (((uint32_t) 2U) + ((uint32_t) 0U));
+    uint32_t ni = (10 + sub_i);
     return m[ni];
 }
 
 void Kuiper_Example_Array2_test2(uint32_t *m)
 {
-    uint32_t sub_i = 0;
-    uint32_t offset = 2;
-    uint32_t sub_i1 = (offset + sub_i);
-    uint32_t offset1 = 10;
-    uint32_t ni = (offset1 + sub_i1);
+    uint32_t sub_i = (((uint32_t) 2U) + ((uint32_t) 0U));
+    uint32_t ni = (10 + sub_i);
     m[ni] = 42;
 }

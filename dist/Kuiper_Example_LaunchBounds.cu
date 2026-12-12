@@ -28,7 +28,7 @@ __global__ static void Kuiper_Example_LaunchBounds_zero_kernel_3(void) {}
 
 void Kuiper_Example_LaunchBounds_fixed32(void)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_LaunchBounds_fixed32_kernel_0, ((uint32_t) 1U),
         ((uint32_t) 32U), ((uint32_t) 0U), s);
     KPR_MUST_stream_sync(s);
@@ -37,7 +37,7 @@ void Kuiper_Example_LaunchBounds_fixed32(void)
 
 void Kuiper_Example_LaunchBounds_fixed64(void)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_LaunchBounds_fixed64_kernel_1, ((uint32_t) 1U),
         ((uint32_t) 64U), ((uint32_t) 0U), s);
     KPR_MUST_stream_sync(s);
@@ -46,7 +46,7 @@ void Kuiper_Example_LaunchBounds_fixed64(void)
 
 void Kuiper_Example_LaunchBounds_dynamic(uint32_t nthr)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_LaunchBounds_dynamic_kernel_2, ((uint32_t) 1U),
         nthr, ((uint32_t) 0U), s);
     KPR_MUST_stream_sync(s);
@@ -55,7 +55,7 @@ void Kuiper_Example_LaunchBounds_dynamic(uint32_t nthr)
 
 void Kuiper_Example_LaunchBounds_zero(void)
 {
-    cudaStream_t s = KPR_FRESH_STREAM();
+    cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_LaunchBounds_zero_kernel_3, ((uint32_t) 1U),
         ((uint32_t) 0U), ((uint32_t) 0U), s);
     KPR_MUST_stream_sync(s);
