@@ -8,8 +8,11 @@ using namespace nvcuda;
 // Some macros to work around not being able to emit fragment types
 // directly during karamel extraction.
 #define kpr_fragment(...)                         wmma::fragment<__VA_ARGS__>
-#define KPR_INIT(ty)                              (ty){0}
-#define KPR_INIT_ARR(ty, size)                    (ty[size]){0}
+// Value-initialize with {} rather than {0}: converting the literal 0 to a
+// __half element fails when __CUDA_NO_HALF_CONVERSIONS__ is defined (as in
+// PyTorch extension builds), which breaks F16 fragments.
+#define KPR_INIT(ty)                              (ty){}
+#define KPR_INIT_ARR(ty, size)                    (ty[size]){}
 
 // Element-wise access to a wmma::fragment's register array. [fr] is a
 // wmma::fragment (lvalue); [num_elements] and the register array [x] are
