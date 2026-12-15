@@ -860,6 +860,7 @@ let bf16 = "Kuiper.BFloat16.Base."
 let f32 = "Kuiper.Float32.Base."
 let f64 = "Kuiper.Float64.Base."
 let casts = "Kuiper.Float.Casts.Base."
+let casts8 = "Kuiper.Float8.Casts.Base."
 
 (* The math functions, as (Kuiper name, arity, f16, bf16, f32, f64). *)
 let math_fns : list (string & int & string & string & string & string) = [
@@ -995,6 +996,47 @@ let register_floats () : ML unit =
   reg_cast "cast_f64_to_f16" (fun x -> f2h (cast f32t x));
   reg_cast "cast_f64_to_f32" (cast f32t)
 
+(* FP8. Every operation is a helper in include/kuiper/fp8.h named after it. *)
+let e4m3_t : cty = ctype "__nv_fp8_e4m3"
+let e5m2_t : cty = ctype "__nv_fp8_e5m2"
+let e8m0_t : cty = ctype "__nv_fp8_e8m0"
+let u8_t : cty = TInt (Unsigned, W8)
+
+let u8_lit (n:int) : expr =
+  mk (EConst (CInt (n, Hex, Some (Unsigned, W8)))) u8_t E_Pure
+
+let register_fp8 () : ML unit =
+  let f32t = TFloat Float32 in
+  let f64t = TFloat Float64 in
+  List.iter (fun (m, c, t, one, largest, infinity) ->
+    let p = "Kuiper.Float8" ^ m ^ ".Base." in
+    let h (nm:string) = "kpr_fp8" ^ c ^ "_" ^ nm in
+    let of_bits (n:int) = pcall (h "of_bits") [u8_lit n] t in
+    ty (p ^ "t") t;
+    List.iter (fun (nm, n, _, _, _, _) -> cfun (p ^ nm) n (h nm) t) math_fns;
+    List.iter (fun nm -> cfun (p ^ nm) 2 (h nm) t) ["add"; "mul"; "sub"; "div"];
+    List.iter (fun nm -> cfun (p ^ nm) 2 (h nm) tbool) ["eq"; "lt"; "lte"; "bit_eq"];
+    cfun (p ^ "neg") 1 (h "neg") t;
+    cfun (p ^ "of_int") 1 (h "of_int") t;
+    cfun (p ^ "to_bits") 1 (h "to_bits") u8_t;
+    cfun (p ^ "of_bits") 1 (h "of_bits") t;
+    prim (p ^ "of_literal") 1 (of_literal (h "of_f32") t);
+    cconst (p ^ "zero") (of_bits 0);
+    cconst (p ^ "one") (of_bits one);
+    cconst (p ^ "largest") (of_bits largest);
+    cconst (p ^ "infinity") (of_bits infinity);
+    List.iter (fun (w, wt) ->
+      cfun (casts8 ^ "cast_" ^ c ^ "_to_" ^ w) 1 ("kpr_cast_" ^ c ^ "_to_" ^ w) wt;
+      cfun (casts8 ^ "cast_" ^ w ^ "_to_" ^ c) 1 ("kpr_cast_" ^ w ^ "_to_" ^ c) t)
+      [("f16", half_t); ("bf16", bf16_t); ("f32", f32t); ("f64", f64t)])
+    [("E4M3", "e4m3", e4m3_t, 0x38, 0x7E, 0x7E);
+     ("E5M2", "e5m2", e5m2_t, 0x3C, 0x7B, 0x7C)];
+  ty "Kuiper.Float8E8M0.Base.t" e8m0_t;
+  cfun "Kuiper.Float8E8M0.Base.to_bits" 1 "kpr_fp8e8m0_to_bits" u8_t;
+  cfun "Kuiper.Float8E8M0.Base.of_bits" 1 "kpr_fp8e8m0_of_bits" e8m0_t;
+  cfun (casts8 ^ "cast_e8m0_to_f32") 1 "kpr_cast_e8m0_to_f32" f32t;
+  cfun (casts8 ^ "cast_f32_to_e8m0") 1 "kpr_cast_f32_to_e8m0" e8m0_t
+
 let assert_like (macro:string) (_tys:list cty) (args:list expr) : ML expr =
   match args with
   | [b] -> if is_const_true b then unit_expr else call macro [b] TUnit
@@ -1064,6 +1106,7 @@ let _ =
 
   (* Floats *)
   register_floats ();
+  register_fp8 ();
 
   (* References and arrays *)
   prim "Kuiper.Ref.memcpy_host_to_device" 3 (ref_memcpy "cudaMemcpyHostToDevice");
