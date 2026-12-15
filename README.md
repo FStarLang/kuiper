@@ -145,6 +145,8 @@ is included. Use `Ctrl+.` to verify the file at the cursor position.
 
 ### Requirements
 - OCaml 5.4.0, OPAM, and some packages. (Other OCaml versions may work, but this is the one we test, YMMV.)
+- clang, or GCC 15 or later (F\* compiles itself, and Kuiper's extraction
+  plugin, to C)
 - Z3 version 5.3.0 (pinned in `.z3-version`)
 - `curl` and Python 3 (to install the pinned `clang-format`)
 - NVCC (if you wish to _compile_ the kernels)
@@ -177,9 +179,6 @@ Then make sure the necessary packages are installed:
 ```
 opam install batteries zarith stdint yojson dune menhir menhirLib pprint sedlex ppxlib process ppx_deriving ppx_deriving_yojson memtrace visitors uucp wasm fix mtime
 ```
-
-F\*'s bootstrap compiler (stage 0) is C, which needs clang or GCC 15 or later
-(`sudo apt-get install clang`).
 
 ### Building
 

@@ -15,7 +15,8 @@
 # Prerequisites (run `make prepare && make verify extract-all` first):
 #   - inst/bin/fstar.exe exists
 #   - obj/*.checked exist (verified library)
-#   - extraction/dune/_build/default/kuiper_extr.cmxs exists (plugin)
+#   - extraction/out/KuiperCustard.so (or .cmxs, for an OCaml fstar.exe) exists
+#     (plugin)
 #
 # Usage:
 #   scripts/mk-package.sh [OUTPUT_BASENAME]
@@ -56,8 +57,11 @@ die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 formatter_version="$(inst/bin/clang-format --version)"
 [ "$formatter_version" = "clang-format version $CLANG_FORMAT_VERSION" ] || \
   die "expected clang-format $CLANG_FORMAT_VERSION, found: $formatter_version"
-PLUGIN=extraction/dune/_build/default/kuiper_extr.cmxs
-[ -f "$PLUGIN" ]          || die "extraction plugin ($PLUGIN) not found. Run 'make prepare' first."
+PLUGIN=
+for f in extraction/out/KuiperCustard.so extraction/out/KuiperCustard.cmxs; do
+  [ -f "$f" ] && { PLUGIN=$f; break; }
+done
+[ -n "$PLUGIN" ]          || die "extraction plugin ($PLUGIN) not found. Run 'make prepare' first."
 if ! ls obj/*.checked >/dev/null 2>&1; then
   die "no obj/*.checked files found. Run 'make verify' first."
 fi
@@ -140,12 +144,11 @@ cp -a tuning      "$PKG/tuning" 2>/dev/null || true
 mkdir -p "$PKG/obj"
 cp -a obj/*.checked "$PKG/obj/"
 
-# Extraction plugin: ship sources + only the built .cmxs (not the whole _build).
-mkdir -p "$PKG/extraction/dune/_build/default"
+# Extraction plugin: ship sources + only the built plugin.
+mkdir -p "$PKG/extraction/out"
 cp -a extraction/*.fst extraction/*.fsti extraction/*.json "$PKG/extraction/" 2>/dev/null || true
 cp -a extraction/Makefile "$PKG/extraction/" 2>/dev/null || true
-cp -a extraction/dune/dune extraction/dune/dune-project "$PKG/extraction/dune/" 2>/dev/null || true
-cp -a "$PLUGIN" "$PKG/extraction/dune/_build/default/"
+cp -a "$PLUGIN" "$PKG/extraction/out/"
 
 # Build system and helpers.
 cp -a Makefile verify.mk nvcc.mk custard.mk .common.mk .configure.mk .clang-format configure \

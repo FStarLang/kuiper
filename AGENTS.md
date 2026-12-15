@@ -33,8 +33,8 @@ the checkout was seeded.
 For a fully from-source build, one git submodule (`FStar`) must be initialized
 first.
 
-Building F\* needs OCaml on the `PATH`, and clang (or GCC 15+) for its C
-bootstrap compiler. If `ocamlfind`/`dune` are
+Building F\* needs OCaml on the `PATH`, and clang (or GCC 15+): F\* and
+Kuiper's extraction plugin are compiled to C. If `ocamlfind`/`dune` are
 missing, set up the opam environment first (non-interactive shells do not
 inherit it):
 
@@ -127,7 +127,7 @@ make lint-c         # clang-format test/*.cu and test/*.c.inc files
 - **`src/lib/views/`** — Array views for zero-copy sub-arrays
 - **`src/lib/ghost/`** — Ghost (erased) utilities
 - **`src/examples/`** — Example kernels (simple to complex)
-- **`extraction/`** — F*/OCaml plugin supplying Kuiper's Custard extraction rules (`KuiperCustard.fst`)
+- **`extraction/`** — F\* plugin (a native `.so`) supplying Kuiper's Custard extraction rules (`KuiperCustard.fst`)
 - **`include/`** — C/CUDA headers (`kuiper.h`, atomics, vector ops, tensor cores) included in all generated code
 - **`test/`** — CUDA test drivers and `.output.expected` files
 - **`bench/`** — Benchmarking infrastructure

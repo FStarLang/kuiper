@@ -57,17 +57,15 @@ FStar/Makefile:
 	[ -f $@ ] || touch $@
 	find FStar/ -type f -newer $@ -exec touch $@ \; -quit
 
-# Build the OCaml F* compiler.  Kuiper's extraction plugin is OCaml (.cmxs),
-# which only an OCaml fstar.exe loads; F*'s default is now the Cherry (C)
-# compiler, which loads native .so plugins instead.
-FSTAR_BUILD_FLAGS ?= CHERRY=0
-
+# F*'s `make install` does not install the Cherry compiler (the default) and
+# fails on a clean tree (FStarLang/FStar#5049); __do-install-stage3, which F*'s
+# packages use, does.  Kuiper needs no karamel, the only other thing it adds.
 .fstar.touch: .fstar.src.touch
 	@echo FSTAR
 	git -C FStar submodule init
 	git -C FStar submodule update
-	$(MAKE) -C FStar ADMIT=1 $(FSTAR_BUILD_FLAGS)
-	$(MAKE) -C FStar ADMIT=1 $(FSTAR_BUILD_FLAGS) PREFIX=$(CURDIR)/inst install
+	$(MAKE) -C FStar ADMIT=1
+	$(MAKE) -C FStar ADMIT=1 PREFIX=$(CURDIR)/inst __do-install-stage3
 	@touch .fstar.src.touch # building will change files
 	@touch $@
 
@@ -166,8 +164,8 @@ $(CACHEDIR)/%.checked: | .fstar.touch
 	$(Q)$(FSTAR) --already_cached '*' -c $< -o $@
 	@touch -c $@
 
-# Without .cmxs extension
-PLUGIN=extraction/dune/_build/default/kuiper_extr
+# Without its extension: .so for a Cherry fstar.exe, .cmxs for an OCaml one.
+PLUGIN=extraction/out/KuiperCustard
 
 ifeq ($(PACKAGED),)
 .plugin.touch: .fstar.touch $(shell find extraction -type f)

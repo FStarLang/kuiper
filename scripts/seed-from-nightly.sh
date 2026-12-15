@@ -90,8 +90,11 @@ fi
 
 [ -x "$PKG/inst/bin/fstar.exe" ] || die "$PKG/inst/bin/fstar.exe not found; not a Kuiper package?"
 ls "$PKG"/obj/*.checked >/dev/null 2>&1 || die "no obj/*.checked in package; nothing to seed."
-PKG_PLUGIN="$PKG/extraction/dune/_build/default/kuiper_extr.cmxs"
-[ -f "$PKG_PLUGIN" ] || die "extraction plugin not found in package."
+PKG_PLUGIN=
+for f in "$PKG"/extraction/out/KuiperCustard.so "$PKG"/extraction/out/KuiperCustard.cmxs; do
+  [ -f "$f" ] && { PKG_PLUGIN=$f; break; }
+done
+[ -n "$PKG_PLUGIN" ] || die "extraction plugin not found in package (too old?)."
 
 if [ -f "$PKG/BUILD_INFO" ]; then
   msg "Package build info:"
@@ -105,8 +108,8 @@ rm -rf inst
 cp -a "$PKG/inst" inst
 
 msg "Seeding extraction plugin"
-mkdir -p extraction/dune/_build/default
-cp -a "$PKG_PLUGIN" extraction/dune/_build/default/
+mkdir -p extraction/out
+cp -a "$PKG_PLUGIN" extraction/out/
 
 msg "Seeding verified library (obj/*.checked)"
 mkdir -p obj
