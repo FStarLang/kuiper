@@ -30,16 +30,21 @@ only when the bundled toolchain/plugin are suitable. For changes to F\* or
 `extraction/`, build those components from source; remove `.packaged` first if
 the checkout was seeded.
 
-For a fully from-source build, one git submodule (`FStar`) must be initialized
-first.
+Without seeding, F\* is still not built: `make prepare` (or any build) installs
+F\*'s nightly binary package for the commit the `FStar` submodule is pinned to
+into `inst/` (`scripts/get-fstar-nightly.sh`), with its Z3. That needs neither
+the submodule checked out nor OCaml, only clang (or GCC 15+) to compile
+Kuiper's extraction plugin to C; set `FSTAR_CC` to pick the compiler.
 
-Building F\* needs OCaml on the `PATH`, and clang (or GCC 15+): F\* and
-Kuiper's extraction plugin are compiled to C. If `ocamlfind`/`dune` are
+To change F\*, or for a pin with no nightly, build it from the submodule by
+passing `FSTAR_FROM_SOURCE=1` to *every* make invocation. This needs the
+submodule initialized and OCaml on the `PATH`; if `ocamlfind`/`dune` are
 missing, set up the opam environment first (non-interactive shells do not
 inherit it):
 
 ```bash
 eval $(opam env)
+make -skj32 FSTAR_FROM_SOURCE=1
 ```
 
 **Always build in parallel.** Every make target here is parallel-safe, and
@@ -53,7 +58,7 @@ make -skj32 dist
 ```
 
 ```bash
-# First-time setup: build F*, install pinned clang-format
+# First-time setup: get F*, build the extraction plugin, install pinned clang-format
 make prepare
 
 # Full build: verify all modules, extract to CUDA, compile with nvcc (if available)
@@ -134,8 +139,9 @@ make lint-c         # clang-format test/*.cu and test/*.c.inc files
 
 ### Submodules
 
-Tracks upstream `master`. Now that Custard has merged, Kuiper needs no F\*
-patches of its own:
+Tracks upstream `master`, at the newest commit that has a nightly binary
+package (the daily `advance.yml` workflow moves it, via `try-rebase.sh`). Now
+that Custard has merged, Kuiper needs no F\* patches of its own:
 
 - `FStar/` — F\* compiler, standard library, Pulse separation logic framework, and the Custard extraction backend
 

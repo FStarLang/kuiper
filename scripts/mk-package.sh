@@ -84,6 +84,14 @@ cp -a inst "$PKG/inst"
 
 bundle_z3() {
   local ver="$1" dest="$PKG/inst/lib/fstar"
+  # F*'s nightly package already ships it (and other versions, which Kuiper
+  # does not use).
+  if [ -x "$dest/z3-$ver/bin/z3" ]; then
+    msg "Bundling Z3 $ver from the F* package"
+    find "$dest" -mindepth 1 -maxdepth 1 -name 'z3-*' ! -name "z3-$ver" -exec rm -rf {} +
+    install -m0755 "$dest/z3-$ver/bin/z3" "$PKG/inst/bin/z3-$ver"
+    return
+  fi
   local url base
   case "$KERNEL-$ARCH-$ver" in
     Linux-x86_64-4.13.3)   url="https://github.com/Z3Prover/z3/releases/download/z3-4.13.3/z3-4.13.3-x64-glibc-2.35.zip" ;;
@@ -181,7 +189,7 @@ touch "$PKG/.packaged"
 # --- Metadata -------------------------------------------------------------
 
 commit="$(git rev-parse HEAD 2>/dev/null || echo unknown)"
-fstar_commit="$(git -C FStar rev-parse HEAD 2>/dev/null || echo unknown)"
+fstar_commit="$(git rev-parse HEAD:FStar 2>/dev/null || echo unknown)"
 cat > "$PKG/BUILD_INFO" <<EOF
 Kuiper binary package [https://github.com/FStarLang/kuiper]
 Built:          $(date -u '+%Y-%m-%d %H:%M:%S UTC')

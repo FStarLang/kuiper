@@ -34,6 +34,15 @@ FSTAR_EXE := $(CURDIR)/inst/bin/fstar.exe
 
 export FSTAR_EXE
 
+# The C compiler fstar.exe builds the extraction plugin with.  Left to itself
+# it runs the one recorded where it was built, e.g. clang-21 for a nightly,
+# which is rarely installed here (FStarLang/FStar#5051).
+ifeq ($(origin FSTAR_CC),undefined)
+ifneq ($(shell command -v clang),)
+export FSTAR_CC := clang
+endif
+endif
+
 # Hack to print a newline in the $(error ...)
 define newline
 
@@ -49,6 +58,25 @@ endef
 PACKAGED := $(wildcard .packaged)
 
 ifeq ($(PACKAGED),)
+
+# By default F* is not built: inst/ gets F*'s nightly binary package for the
+# commit the FStar submodule is pinned to (scripts/get-fstar-nightly.sh), and
+# is replaced when the pin moves.  FSTAR_FROM_SOURCE=1 builds the submodule
+# instead, which needs OCaml, and is what a pin without a nightly (an F*
+# change being tested, say) needs.
+ifeq ($(FSTAR_FROM_SOURCE),)
+
+.fstar.src.touch: .force
+	[ -f $@ ] || touch $@
+	pin=$$(git rev-parse :FStar); \
+	$(FSTAR_EXE) --version 2>/dev/null | grep -q "^commit=$$pin" || touch $@
+
+.fstar.touch: .fstar.src.touch
+	@echo FSTAR
+	./scripts/get-fstar-nightly.sh
+	@touch $@
+
+else
 
 FStar/Makefile:
 	$(error $@ not found${newline}Run `git submodule init && git submodule update` if you haven't)
@@ -68,6 +96,8 @@ FStar/Makefile:
 	$(MAKE) -C FStar ADMIT=1 PREFIX=$(CURDIR)/inst __do-install-stage3
 	@touch .fstar.src.touch # building will change files
 	@touch $@
+
+endif
 
 else
 
