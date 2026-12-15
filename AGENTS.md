@@ -1,6 +1,6 @@
 # Kuiper — Agent Instructions
 
-Kuiper is a DSL for programming and verifying safe GPU kernels, built on F\* and Pulse. Code is written in Pulse (a separation-logic language embedded in F\*), verified for properties like data race freedom and functional correctness, then extracted to CUDA via Karamel.
+Kuiper is a DSL for programming and verifying safe GPU kernels, built on F\* and Pulse. Code is written in Pulse (a separation-logic language embedded in F\*), verified for properties like data race freedom and functional correctness, then extracted directly to CUDA by F*'s Custard backend.
 
 For detailed guidance on writing, reviewing, and debugging Kuiper kernel code, see [`.github/agents/kuiper-kernel-expert.agent.md`](.github/agents/kuiper-kernel-expert.agent.md).
 
@@ -26,19 +26,25 @@ for package-selection options.
 
 Seeding replaces `inst/` and the extraction plugin and creates `.packaged`,
 which disables rebuilding those components. Use it before starting a build and
-only when the bundled toolchain/plugin are suitable. For changes to F\*,
-Karamel, or `extraction/`, build those components from source; remove
-`.packaged` first if the checkout was seeded.
+only when the bundled toolchain/plugin are suitable. For changes to F\* or
+`extraction/`, build those components from source; remove `.packaged` first if
+the checkout was seeded.
 
-For a fully from-source build, two git submodules (`FStar`, `karamel`) must be
-initialized first.
+Without seeding, F\* is still not built: `make prepare` (or any build) installs
+F\*'s nightly binary package for the commit the `FStar` submodule is pinned to
+into `inst/` (`scripts/get-fstar-nightly.sh`), with its Z3. That needs neither
+the submodule checked out nor OCaml, only clang (or GCC 15+) to compile
+Kuiper's extraction plugin to C; set `FSTAR_CC` to pick the compiler.
 
-Building F\* and Karamel needs OCaml on the `PATH`. If `ocamlfind`/`dune` are
+To change F\*, or for a pin with no nightly, build it from the submodule by
+passing `FSTAR_FROM_SOURCE=1` to *every* make invocation. This needs the
+submodule initialized and OCaml on the `PATH`; if `ocamlfind`/`dune` are
 missing, set up the opam environment first (non-interactive shells do not
 inherit it):
 
 ```bash
 eval $(opam env)
+make -skj32 FSTAR_FROM_SOURCE=1
 ```
 
 **Always build in parallel.** Every make target here is parallel-safe, and
@@ -52,7 +58,7 @@ make -skj32 dist
 ```
 
 ```bash
-# First-time setup: build F* and Karamel, install pinned clang-format
+# First-time setup: get F*, build the extraction plugin, install pinned clang-format
 make prepare
 
 # Full build: verify all modules, extract to CUDA, compile with nvcc (if available)
@@ -80,7 +86,7 @@ make ADMIT=1
 ### Extracting and compiling
 
 ```bash
-make extract-all    # F* → .krml → .cu via Karamel
+make extract-all    # F* → .cu/.h via the Custard backend
 make dist           # copy generated .cu/.h to dist/
 ```
 
@@ -112,8 +118,8 @@ make lint-c         # clang-format test/*.cu and test/*.c.inc files
 ### Pipeline
 
 1. **Verify**: F\*/Pulse source in `src/` is type-checked and verified (`obj/*.checked`)
-2. **Extract**: Each module is extracted to KreMLin IR (`obj/*.krml`) by F\*'s whole-program extractor, Custard (`--codegen KrmlC`). Kuiper primitives such as kernel launches, CUDA memory operations, floats and tensor cores are translated by the Custard rules of the plugin in `extraction/ExtractKuiper.fst`
-3. **Compile to CUDA**: KreMLin (Karamel) translates `.krml` → `.cu`/`.h`, post-processed by `scripts/fixup.sed` and the pinned `clang-format`
+2. **Extract**: Verified modules are extracted straight to CUDA (`obj/pre/*.cu`, `*.h`) by F*'s Custard backend, driven by an extraction plugin from `extraction/`
+3. **Format**: The generated code is canonicalized into `obj/` by the pinned `clang-format`
 4. **Build**: `nvcc` compiles the generated CUDA code (`nvcc.mk`)
 
 ### Source layout
@@ -126,17 +132,18 @@ make lint-c         # clang-format test/*.cu and test/*.c.inc files
 - **`src/lib/views/`** — Array views for zero-copy sub-arrays
 - **`src/lib/ghost/`** — Ghost (erased) utilities
 - **`src/examples/`** — Example kernels (simple to complex)
-- **`extraction/`** — OCaml plugin for custom F\*-to-Karamel extraction
+- **`extraction/`** — F\* plugin (a native `.so`) supplying Kuiper's Custard extraction rules (`KuiperCustard.fst`)
 - **`include/`** — C/CUDA headers (`kuiper.h`, atomics, vector ops, tensor cores) included in all generated code
 - **`test/`** — CUDA test drivers and `.output.expected` files
 - **`bench/`** — Benchmarking infrastructure
 
 ### Submodules
 
-These are forked/branched versions with GPU-specific extensions:
+Tracks upstream `master`, at the newest commit that has a nightly binary
+package (the daily `advance.yml` workflow moves it, via `try-rebase.sh`). Now
+that Custard has merged, Kuiper needs no F\* patches of its own:
 
-- `FStar/` — F\* compiler, standard library, and Pulse separation logic framework
-- `karamel/` — KreMLin compiler (F\* → C/CUDA)
+- `FStar/` — F\* compiler, standard library, Pulse separation logic framework, and the Custard extraction backend
 
 ## Key Conventions
 

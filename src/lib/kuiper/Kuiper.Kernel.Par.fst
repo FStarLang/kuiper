@@ -38,6 +38,7 @@ fn par (#preL: slprop) #postL #preR #postR (vis: visibility) #l0 (l: loc_id)
       on_intro postL;
       is_send_across_elim vis postL #_ l0;
     };
+    later_credit_buy 1;
     signal c #(on l0 postL);
   };
   g ();

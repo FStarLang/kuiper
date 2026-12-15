@@ -3,7 +3,7 @@
 # Assemble a self-contained Kuiper binary package.
 #
 # The package is a ready-to-use Kuiper tree bundling:
-#   - the F* + Karamel toolchain (inst/), prebuilt
+#   - the F* toolchain (inst/), prebuilt
 #   - Z3, bundled where F* expects it (inst/lib/fstar/z3-<version>/bin/z3)
 #   - a pinned clang-format executable (inst/bin/clang-format)
 #   - the verified Kuiper library (obj/*.checked) and its extraction plugin
@@ -13,9 +13,10 @@
 # It is modeled on F*'s .scripts/{bin-install,mk-package}.sh.
 #
 # Prerequisites (run `make prepare && make verify extract-all` first):
-#   - inst/bin/fstar.exe and inst/bin/krml exist
+#   - inst/bin/fstar.exe exists
 #   - obj/*.checked exist (verified library)
-#   - extraction/dune/_build/default/kuiper_extr.cmxs exists (plugin)
+#   - extraction/out/KuiperCustard.so (or .cmxs, for an OCaml fstar.exe) exists
+#     (plugin)
 #
 # Usage:
 #   scripts/mk-package.sh [OUTPUT_BASENAME]
@@ -52,13 +53,15 @@ die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 # --- Sanity checks --------------------------------------------------------
 
 [ -x inst/bin/fstar.exe ] || die "inst/bin/fstar.exe not found. Run 'make prepare' first."
-[ -x inst/bin/krml ]      || die "inst/bin/krml not found. Run 'make prepare' first."
 [ -x inst/bin/clang-format ] || die "inst/bin/clang-format not found. Run 'make prepare' first."
 formatter_version="$(inst/bin/clang-format --version)"
 [ "$formatter_version" = "clang-format version $CLANG_FORMAT_VERSION" ] || \
   die "expected clang-format $CLANG_FORMAT_VERSION, found: $formatter_version"
-PLUGIN=extraction/dune/_build/default/kuiper_extr.cmxs
-[ -f "$PLUGIN" ]          || die "extraction plugin ($PLUGIN) not found. Run 'make prepare' first."
+PLUGIN=
+for f in extraction/out/KuiperCustard.so extraction/out/KuiperCustard.cmxs; do
+  [ -f "$f" ] && { PLUGIN=$f; break; }
+done
+[ -n "$PLUGIN" ]          || die "extraction plugin ($PLUGIN) not found. Run 'make prepare' first."
 if ! ls obj/*.checked >/dev/null 2>&1; then
   die "no obj/*.checked files found. Run 'make verify' first."
 fi
@@ -72,7 +75,7 @@ mkdir -p "$PKG"
 
 msg "Staging Kuiper package in $PKG"
 
-# --- Toolchain (F* + Karamel + clang-format) -----------------------------
+# --- Toolchain (F* + clang-format) ---------------------------------------
 
 msg "Copying toolchain (inst/)"
 cp -a inst "$PKG/inst"
@@ -81,6 +84,14 @@ cp -a inst "$PKG/inst"
 
 bundle_z3() {
   local ver="$1" dest="$PKG/inst/lib/fstar"
+  # F*'s nightly package already ships it (and other versions, which Kuiper
+  # does not use).
+  if [ -x "$dest/z3-$ver/bin/z3" ]; then
+    msg "Bundling Z3 $ver from the F* package"
+    find "$dest" -mindepth 1 -maxdepth 1 -name 'z3-*' ! -name "z3-$ver" -exec rm -rf {} +
+    install -m0755 "$dest/z3-$ver/bin/z3" "$PKG/inst/bin/z3-$ver"
+    return
+  fi
   local url base
   case "$KERNEL-$ARCH-$ver" in
     Linux-x86_64-4.13.3)   url="https://github.com/Z3Prover/z3/releases/download/z3-4.13.3/z3-4.13.3-x64-glibc-2.35.zip" ;;
@@ -137,20 +148,19 @@ cp -a test        "$PKG/test"
 cp -a tuning      "$PKG/tuning" 2>/dev/null || true
 
 # Only the checked files from obj/ (the verified library). Users regenerate
-# .cu/.h/.krml themselves; shipping the checked files avoids re-verification.
+# .cu/.h themselves; shipping the checked files avoids re-verification.
 mkdir -p "$PKG/obj"
 cp -a obj/*.checked "$PKG/obj/"
 
-# Extraction plugin: ship sources + only the built .cmxs (not the whole _build).
-mkdir -p "$PKG/extraction/dune/_build/default"
+# Extraction plugin: ship sources + only the built plugin.
+mkdir -p "$PKG/extraction/out"
 cp -a extraction/*.fst extraction/*.fsti extraction/*.json "$PKG/extraction/" 2>/dev/null || true
 cp -a extraction/Makefile "$PKG/extraction/" 2>/dev/null || true
-cp -a extraction/dune/dune extraction/dune/dune-project "$PKG/extraction/dune/" 2>/dev/null || true
-cp -a "$PLUGIN" "$PKG/extraction/dune/_build/default/"
+cp -a "$PLUGIN" "$PKG/extraction/out/"
 
 # Build system and helpers.
-cp -a Makefile verify.mk nvcc.mk .common.mk .configure.mk .clang-format configure \
-      fstar.sh krml.sh "$PKG/"
+cp -a Makefile verify.mk nvcc.mk custard.mk .common.mk .configure.mk .clang-format configure \
+      fstar.sh "$PKG/"
 # Keep an explicitly selected solver version consistent with verification.
 printf '%s\n' "$Z3_VERSION" > "$PKG/.z3-version"
 # Referenced by README.md for macOS packages; harmless on Linux ones.
@@ -179,15 +189,13 @@ touch "$PKG/.packaged"
 # --- Metadata -------------------------------------------------------------
 
 commit="$(git rev-parse HEAD 2>/dev/null || echo unknown)"
-fstar_commit="$(git -C FStar rev-parse HEAD 2>/dev/null || echo unknown)"
-krml_commit="$(git -C karamel rev-parse HEAD 2>/dev/null || echo unknown)"
+fstar_commit="$(git rev-parse HEAD:FStar 2>/dev/null || echo unknown)"
 cat > "$PKG/BUILD_INFO" <<EOF
 Kuiper binary package [https://github.com/FStarLang/kuiper]
 Built:          $(date -u '+%Y-%m-%d %H:%M:%S UTC')
 Platform:       $KERNEL-$ARCH
 Kuiper commit:  $commit
 F* commit:      $fstar_commit
-Karamel commit: $krml_commit
 Z3 version:     $Z3_VERSION
 clang-format:   $CLANG_FORMAT_VERSION
 EOF
@@ -201,7 +209,6 @@ cp -a scripts/README-package.md "$PKG/README.md" 2>/dev/null || \
 # never tries to rebuild the toolchain or the plugin. (.depend is not shipped
 # and is regenerated by the first `make`.)
 touch "$PKG"/.fstar.src.touch "$PKG"/.fstar.touch
-touch "$PKG"/.krml.src.touch "$PKG"/.krml.touch
 touch "$PKG"/.plugin.touch
 
 # --- Tar it up ------------------------------------------------------------

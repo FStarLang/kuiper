@@ -16,10 +16,6 @@ on:
         description: Enable debug output
         type: boolean
         default: false
-      nocache:
-        description: Do not use stored cache
-        type: boolean
-        default: false
 
 # Supersede in-flight runs for the same PR instead of letting them pile up
 # behind each other on the single self-hosted runner. Not applied to `main`:
@@ -59,67 +55,31 @@ jobs:
           echo "HOME=/home/vscode" >> $GITHUB_ENV
           echo "PATH=/usr/local/bin/:$PATH" >> $GITHUB_ENV
 
-      # FIXME: env or path gets broken
-      # - uses: mtzguido/set-opam-env@master
-
-      - name: Get submodules
-        run: |
-          git submodule update --depth 1 --init --recursive
-
-      # The container image only ships Z3 4.13.3.
-      - name: Install Z3
-        run: |
-          echo "$HOME/bin" >> "$GITHUB_PATH"
-          ./FStar/.scripts/get_fstar_z3.sh "$HOME/bin"
-
       - name: Set debug mode
         if: ${{ inputs.debug }}
         run: |
           echo "V=1" >>$GITHUB_ENV
           echo "OTHERFLAGS=-d" >>$GITHUB_ENV
 
-      - name: read F* commit
-        id: fstarcommit
+      # Kuiper's extraction plugin is compiled to C by fstar.exe, which needs
+      # clang (or GCC 15).  The image has it once rebuilt from ci/Dockerfile.
+      - name: Install clang
         run: |
-          cd FStar
-          C=$(git rev-parse HEAD)
-          echo "FSTARCOMMIT=$C" >>"$GITHUB_OUTPUT"
+          command -v clang >/dev/null || { sudo apt-get update && sudo apt-get install -y --no-install-recommends clang; }
 
-      - name: Try fetch cached F*
-        id: fstarcache
-        if: ${{ inputs.nocache != true && github.event_name != 'schedule' }}
-        uses: actions/cache/restore@v5
-        with:
-          path: inst
-          key: fstar-${{ runner.os }}-${{ runner.arch }}-${{steps.fstarcommit.outputs.FSTARCOMMIT}}
-
-      - name: Fake F* touchfile
-        if: ${{ steps.fstarcache.outputs.cache-hit == 'true' }}
+      # F* is not built: verify.mk installs the nightly binary package for the
+      # commit the FStar submodule is pinned to, which ships its Z3.  Neither
+      # the submodule nor OCaml is needed.
+      - name: Get F*
         run: |
-          touch .fstar.src.touch
-          touch .fstar.touch
-
-      - name: Build F*
-        if: ${{ steps.fstarcache.outputs.cache-hit != 'true' }}
-        run: |
-          eval $(opam env)
-          make -j$(nproc) -f verify.mk .fstar.touch
-
-      - name: Save F*
-        uses: actions/cache/save@v5
-        if: ${{ steps.fstarcache.outputs.cache-hit != 'true' }}
-        with:
-          path: inst
-          key: fstar-${{ runner.os }}-${{ runner.arch }}-${{steps.fstarcommit.outputs.FSTARCOMMIT}}
+          make -f verify.mk .fstar.touch
 
       - name: Verify and extract
         run: |
-          eval $(opam env)
           make -kj$(nproc) -Otarget -f verify.mk all
 
       - name: Make bench-package
         run: |
-          eval $(opam env)
           make -kj$(nproc) -Otarget bench-package
 
       - name: Upload bench-package

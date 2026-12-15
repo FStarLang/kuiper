@@ -14,6 +14,22 @@ open Kuiper.Array2.Strided { cell_of_pos }
 
 module Math = Kuiper.Sparse.Math
 
+private
+let aligned_scaled (c s : pos) (b k : int)
+: Lemma
+  (requires c * s == 16 /\ c /? k /\ 16 /?+ b)
+  (ensures 16 /?+ (b + k * s))
+=
+  let q = get_factor c k in
+  FStar.Math.Lemmas.paren_mul_right q c s;
+  assert (k * s == q * 16);
+  FStar.Math.Lemmas.lemma_mod_plus b q 16
+
+private
+let chunk_times_size (et : Type0) {| sized et, hvc : has_vec_cpy et |}
+: Lemma (chunk et * size #et == 16)
+= match hvc with Mkhas_vec_cpy _ #pf -> ()
+
 #push-options "--z3rlimit 20"
 
 let aligned_cell_strided_row_major
@@ -33,7 +49,9 @@ let aligned_cell_strided_row_major
   strided.pf i j;
   Math.lineal_divides (chunk et) strided.offset strided.stride i;
   lemma_divides_sum (chunk et) (strided.offset + strided.stride * i) j;
-  ()
+  chunk_times_size et;
+  aligned_scaled (chunk et) (size #et) (base_address (core gm))
+    (strided.offset + strided.stride * i + j)
 #pop-options
 
 instance cont_layout_l1_forward (#n : erased nat)

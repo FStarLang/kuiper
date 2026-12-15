@@ -46,7 +46,7 @@ include the relevant Kuiper header files in `include/`.
 
 If you want to *write and build your own kernels* without compiling the whole
 toolchain from source, install a prebuilt Kuiper package. Each package is a
-self-contained tree bundling F\*, Karamel, Z3, a pinned `clang-format`, and the
+self-contained tree bundling F\*, Z3, a pinned `clang-format`, and the
 verified Kuiper library — everything needed to verify, extract, and compile new
 kernels. Nightly packages are published as prereleases (tagged `nightly-*`) on
 this repository's
@@ -97,7 +97,7 @@ The daily nightly schedule continues as before.
 ### Seeding a source checkout from a package
 
 If you have a source checkout and want to iterate on it *without* building the
-F\*/Karamel toolchain and re-verifying the whole library from scratch, seed it
+F\* toolchain and re-verifying the whole library from scratch, seed it
 from a nightly package:
 
 ```bash
@@ -122,71 +122,50 @@ checkout verifies almost instantly.
 > The script leaves a `.packaged` marker behind; `make` will then treat the
 > bundled toolchain and extraction plugin as prebuilt. Remove it
 > (`rm .packaged`) to go back to full from-source builds, including when
-> changing F\*, Karamel, or `extraction/`.
+> changing F\* or `extraction/`.
 
 ## Getting Started (from source)
+
+F\* is a submodule, but it is not normally built: `make prepare` downloads
+F\*'s [nightly binary package](https://github.com/FStarLang/FStar-nightly) for
+the commit the submodule is pinned to (`git rev-parse HEAD:FStar`) into `inst/`,
+and does so again when the pin moves. It ships Z3, so neither OCaml nor Z3 is
+needed. To build F\* from the submodule instead (to try out a change to F\*,
+say, or a pin with no nightly), pass `FSTAR_FROM_SOURCE=1` to every `make`; see
+[building F\* from source](#building-f-from-source).
 
 ### devcontainer (codespace)
 
 The easiest way to get started is via the devcontainer. Open the repository in a
 GitHub Codespace or in VS Code with the Dev Containers extension. The container
-includes OCaml, OPAM, and Z3 pre-installed.
+includes clang, and OCaml and OPAM for building F\* from source.
 
-Once the container starts, submodules are fetched automatically. You then need to
-build F\* and Karamel:
+Once the container starts, run:
 
 ```bash
-eval $(opam env)
-make prepare       # builds F*/Karamel and installs clang-format (~10 min with -j)
+make prepare       # gets F*, builds the extraction plugin, installs clang-format
 ```
 
 The [F\* VS Code extension](https://github.com/FStarLang/fstar-vscode-assistant/)
 is included. Use `Ctrl+.` to verify the file at the cursor position.
 
 ### Requirements
-- OCaml 5.4.0, OPAM, and some packages. (Other OCaml versions may work, but this is the one we test, YMMV.)
-- Z3 version 5.3.0 (pinned in `.z3-version`)
-- `curl` and Python 3 (to install the pinned `clang-format`)
+- clang (13 or later), or GCC 15 or later: `fstar.exe` compiles Kuiper's
+  extraction plugin to C. The build uses `clang` if it is on the `PATH`; set
+  `FSTAR_CC` to use another compiler.
+- `curl`, and Python 3 (to install the pinned `clang-format`)
+- Linux or macOS, on x86-64 or AArch64 (the platforms F\* has nightlies for)
 - NVCC (if you wish to _compile_ the kernels)
 - An Nvidia GPU (if you wish to _run_ the kernels)
-
-### Manual Setup
-
-First, clone the Kuiper repository with submodules:
-```bash
-git clone https://github.com/FStarLang/kuiper
-cd kuiper
-git submodule update --init --recursive
-```
-
-You can use a script provided by F* to set up Z3 in your system:
-```
-sudo ./FStar/.scripts/get_fstar_z3.sh /usr/local/bin
-```
-otherwise, you can grab Z3 5.3.0 from [its
-releases](https://github.com/Z3Prover/z3/releases/tag/z3-5.3.0) and make it
-available in your PATH (as `z3` or `z3-5.3.0`).
-
-If you do not have OCaml 5.4.0 installed, you can run the following commands
-to set it up.
-```
-sudo apt-get install opam
-opam init --compiler=5.4.0
-```
-Then make sure the necessary packages are installed:
-```
-opam install batteries zarith stdint yojson dune menhir menhirLib pprint sedlex ppxlib process ppx_deriving ppx_deriving_yojson memtrace visitors uucp wasm fix mtime
-```
 
 ### Building
 
 For a fresh checkout, consider [seeding from a nightly package](#seeding-a-source-checkout-from-a-package)
-to reuse verified build artifacts. The steps below build the toolchain from source.
-
-Kuiper includes F\* and Karamel as submodules. First, build them:
+to reuse verified build artifacts. Otherwise, clone Kuiper and get F\*:
 
 ```bash
-eval $(opam env)
+git clone https://github.com/FStarLang/kuiper
+cd kuiper
 make prepare -j$(nproc)
 ```
 
@@ -224,6 +203,25 @@ To verify a single file:
 ```bash
 ./fstar.sh src/path/to/Module.fst
 ```
+
+### Building F\* from source
+
+This needs the FStar submodule, OCaml 5.4.0 with OPAM and some packages (other
+OCaml versions may work, but this is the one we test, YMMV), and Z3 5.3.0
+(pinned in `.z3-version`):
+
+```bash
+git submodule update --init --recursive
+sudo ./FStar/.scripts/get_fstar_z3.sh /usr/local/bin   # or put z3-5.3.0 on PATH
+sudo apt-get install opam
+opam init --compiler=5.4.0
+opam install batteries zarith stdint yojson dune menhir menhirLib pprint sedlex ppxlib process ppx_deriving ppx_deriving_yojson memtrace visitors uucp wasm fix mtime
+eval $(opam env)
+make prepare -j$(nproc) FSTAR_FROM_SOURCE=1
+```
+
+Keep passing `FSTAR_FROM_SOURCE=1` afterwards, or a later `make` may replace the
+F\* you built with the nightly.
 
 ### Project Structure
 

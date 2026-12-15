@@ -5,7 +5,7 @@
 #
 # It copies the prebuilt toolchain (inst/), the extraction plugin, and the
 # verified library (obj/*.checked) out of a package into this checkout, marks
-# the tree as `.packaged` (so make does not rebuild F*/Karamel from the
+# the tree as `.packaged` (so make does not rebuild F* from the
 # submodules), and then lets F*'s content-hash-based incremental build figure
 # out which .checked files are stale and rebuild exactly those (and whatever
 # transitively depends on them).
@@ -90,8 +90,11 @@ fi
 
 [ -x "$PKG/inst/bin/fstar.exe" ] || die "$PKG/inst/bin/fstar.exe not found; not a Kuiper package?"
 ls "$PKG"/obj/*.checked >/dev/null 2>&1 || die "no obj/*.checked in package; nothing to seed."
-PKG_PLUGIN="$PKG/extraction/dune/_build/default/kuiper_extr.cmxs"
-[ -f "$PKG_PLUGIN" ] || die "extraction plugin not found in package."
+PKG_PLUGIN=
+for f in "$PKG"/extraction/out/KuiperCustard.so "$PKG"/extraction/out/KuiperCustard.cmxs; do
+  [ -f "$f" ] && { PKG_PLUGIN=$f; break; }
+done
+[ -n "$PKG_PLUGIN" ] || die "extraction plugin not found in package (too old?)."
 
 if [ -f "$PKG/BUILD_INFO" ]; then
   msg "Package build info:"
@@ -105,8 +108,8 @@ rm -rf inst
 cp -a "$PKG/inst" inst
 
 msg "Seeding extraction plugin"
-mkdir -p extraction/dune/_build/default
-cp -a "$PKG_PLUGIN" extraction/dune/_build/default/
+mkdir -p extraction/out
+cp -a "$PKG_PLUGIN" extraction/out/
 
 msg "Seeding verified library (obj/*.checked)"
 mkdir -p obj
@@ -151,7 +154,7 @@ DEP_STAMP="$(date -d "@$((oldest - 60))"  '+%Y-%m-%d %H:%M:%S')"
 # than the checked files, make treats the toolchain and plugin as prebuilt and
 # up to date and never tries to rebuild them from the (absent) submodules.
 touch .packaged
-touch -d "$OLD_STAMP" .fstar.src.touch .fstar.touch .krml.src.touch .krml.touch .plugin.touch
+touch -d "$OLD_STAMP" .fstar.src.touch .fstar.touch .plugin.touch
 # .depend newer than the sources/touch files (so it is not needlessly
 # regenerated) but older than the checked files.
 [ -f .depend ] && touch -d "$DEP_STAMP" .depend
