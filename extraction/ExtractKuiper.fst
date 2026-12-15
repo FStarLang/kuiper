@@ -792,6 +792,31 @@ let mma_store_comb (_tys:list cty) (args:list expr) : ML expr =
     end
   | _ -> fail "mma_store_comb: expected 4 arguments"
 
+(* Register-level mma.sync (Kuiper.TensorCore.MMA and .MMA.FP8): A and B are
+   strided views passed as pointer plus leading dimension. *)
+let rmma_alloc_fragment (_tys:list cty) (_args:list expr) : ML expr =
+  call "KPR_INIT" [cname "kpr_mma_fragment" i32] auto_t
+
+let rmma_fill (_tys:list cty) (args:list expr) : ML expr =
+  match args with
+  | [fr; x] -> call "kpr_mma_fill" [fr; x] TUnit
+  | _ -> fail "MMA.fill: expected 2 arguments"
+
+let rmma_mem (op:string) (_tys:list cty) (args:list expr) : ML expr =
+  match args with
+  | [fr; sl; c] ->
+    let off, stride = strided sl in
+    call op [fr; bufsub c off; stride] TUnit
+  | _ -> fail ("MMA " ^ op ^ ": expected 3 arguments")
+
+let rmma_mma_sync (op:string) (_tys:list cty) (args:list expr) : ML expr =
+  match args with
+  | [sla; a; slb; b; fr] ->
+    let off_a, lda = strided sla in
+    let off_b, ldb = strided slb in
+    call op [bufsub a off_a; lda; bufsub b off_b; ldb; fr] TUnit
+  | _ -> fail ("MMA " ^ op ^ ": expected 5 arguments, got " ^ show (List.length args))
+
 (* Hopper WGMMA. *)
 let wgmma_alloc_fragment (_tys:list cty) (_args:list expr) : ML expr =
   call "KPR_INIT" [cname "kpr_wgmma_fragment" i32] auto_t
@@ -1071,6 +1096,7 @@ let _ =
   ty (bf16 ^ "t") bf16_t;
   ty "Kuiper.Kernel.Stream.stream_t" stream_t;
   ty "Kuiper.TensorCore.Base.fragment" auto_t;
+  ty "Kuiper.TensorCore.MMA.fragment" auto_t;
   ty "Kuiper.TensorCore.WGMMA.fragment" auto_t;
 
   (* Assertions *)
@@ -1098,6 +1124,13 @@ let _ =
   prim "Kuiper.TensorCore.Base.mma_loadA_map_cm" 4 mma_load_map;
   prim "Kuiper.TensorCore.Base.mma_loadB_map_cm" 4 mma_load_map;
   prim "Kuiper.TensorCore.Base.mma_store_comb" 4 mma_store_comb;
+  prim "Kuiper.TensorCore.MMA.alloc_fragment" 1 rmma_alloc_fragment;
+  prim "Kuiper.TensorCore.MMA.fill" 2 rmma_fill;
+  prim "Kuiper.TensorCore.MMA.load_accum" 3 (rmma_mem "kpr_mma_load_accum");
+  prim "Kuiper.TensorCore.MMA.store" 3 (rmma_mem "kpr_mma_store");
+  prim "Kuiper.TensorCore.MMA.mma_sync" 5 (rmma_mma_sync "kpr_mma_mma_sync");
+  prim "Kuiper.TensorCore.MMA.FP8.mma_sync_e4m3" 5 (rmma_mma_sync "kpr_mma_mma_sync_e4m3");
+  prim "Kuiper.TensorCore.MMA.FP8.mma_sync_e5m2" 5 (rmma_mma_sync "kpr_mma_mma_sync_e5m2");
   prim "Kuiper.TensorCore.WGMMA.alloc_fragment" 1 wgmma_alloc_fragment;
   prim "Kuiper.TensorCore.WGMMA.fill" 2 wgmma_fill;
   prim "Kuiper.TensorCore.WGMMA.load_accum" 3 (wgmma_mem "kpr_wgmma_load_accum");
