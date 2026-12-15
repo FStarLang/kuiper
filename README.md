@@ -178,6 +178,9 @@ Then make sure the necessary packages are installed:
 opam install batteries zarith stdint yojson dune menhir menhirLib pprint sedlex ppxlib process ppx_deriving ppx_deriving_yojson memtrace visitors uucp wasm fix mtime
 ```
 
+F\*'s bootstrap compiler (stage 0) is C, which needs clang or GCC 15 or later
+(`sudo apt-get install clang`).
+
 ### Building
 
 For a fresh checkout, consider [seeding from a nightly package](#seeding-a-source-checkout-from-a-package)

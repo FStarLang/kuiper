@@ -57,12 +57,17 @@ FStar/Makefile:
 	[ -f $@ ] || touch $@
 	find FStar/ -type f -newer $@ -exec touch $@ \; -quit
 
+# Build the OCaml F* compiler.  Kuiper's extraction plugin is OCaml (.cmxs),
+# which only an OCaml fstar.exe loads; F*'s default is now the Cherry (C)
+# compiler, which loads native .so plugins instead.
+FSTAR_BUILD_FLAGS ?= CHERRY=0
+
 .fstar.touch: .fstar.src.touch
 	@echo FSTAR
 	git -C FStar submodule init
 	git -C FStar submodule update
-	$(MAKE) -C FStar ADMIT=1
-	$(MAKE) -C FStar ADMIT=1 PREFIX=$(CURDIR)/inst install
+	$(MAKE) -C FStar ADMIT=1 $(FSTAR_BUILD_FLAGS)
+	$(MAKE) -C FStar ADMIT=1 $(FSTAR_BUILD_FLAGS) PREFIX=$(CURDIR)/inst install
 	@touch .fstar.src.touch # building will change files
 	@touch $@
 

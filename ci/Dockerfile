@@ -28,6 +28,7 @@ SHELL ["/bin/bash", "-c"]
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
       ca-certificates \
+      clang \
       curl \
       wget \
       git \

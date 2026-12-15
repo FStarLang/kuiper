@@ -102,6 +102,9 @@ jobs:
       - name: Build F*
         if: ${{ steps.fstarcache.outputs.cache-hit != 'true' }}
         run: |
+          # F*'s stage 0 is Cherry C, which needs clang (or GCC 15).  The
+          # image has it once rebuilt from ci/Dockerfile.
+          command -v clang >/dev/null || { sudo apt-get update && sudo apt-get install -y --no-install-recommends clang; }
           eval $(opam env)
           make -j$(nproc) -f verify.mk .fstar.touch
 

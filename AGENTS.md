@@ -33,7 +33,8 @@ the checkout was seeded.
 For a fully from-source build, one git submodule (`FStar`) must be initialized
 first.
 
-Building F\* needs OCaml on the `PATH`. If `ocamlfind`/`dune` are
+Building F\* needs OCaml on the `PATH`, and clang (or GCC 15+) for its C
+bootstrap compiler. If `ocamlfind`/`dune` are
 missing, set up the opam environment first (non-interactive shells do not
 inherit it):
 
