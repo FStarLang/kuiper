@@ -16,12 +16,12 @@ __global__ void mma_test(uint8_t *a, uint8_t *b, float *c, bool e5m2)
     unsigned warp = t / 32;
     if (e5m2)
         Kuiper_Example_TensorCore_MMA_FP8_accumulate_twice_e5m2(
-            (__nv_fp8_e5m2 *)a + warp * A_SIZE,
-            (__nv_fp8_e5m2 *)b + warp * B_SIZE, c + warp * C_SIZE);
+            (__nv_fp8_e5m2 *) a + warp * A_SIZE,
+            (__nv_fp8_e5m2 *) b + warp * B_SIZE, c + warp * C_SIZE);
     else
         Kuiper_Example_TensorCore_MMA_FP8_multiply_e4m3(
-            (__nv_fp8_e4m3 *)a + warp * A_SIZE,
-            (__nv_fp8_e4m3 *)b + warp * B_SIZE, c + warp * C_SIZE);
+            (__nv_fp8_e4m3 *) a + warp * A_SIZE,
+            (__nv_fp8_e4m3 *) b + warp * B_SIZE, c + warp * C_SIZE);
 }
 
 // Independent element-index formulation of the documented PTX m16n8k32
@@ -82,7 +82,8 @@ static uint32_t bits(float value)
 
 static uint8_t fp8_bits(float x, bool e5m2)
 {
-    return __nv_cvt_float_to_fp8(x, __NV_SATFINITE, e5m2 ? __NV_E5M2 : __NV_E4M3);
+    return __nv_cvt_float_to_fp8(
+        x, __NV_SATFINITE, e5m2 ? __NV_E5M2 : __NV_E4M3);
 }
 
 static float fp8_value(uint8_t x, bool e5m2)
@@ -112,34 +113,39 @@ int main()
     MUST(cudaMalloc(&dr, sizeof reference));
     // Finite values include subnormals, the largest finite values and
     // signed zeros; special values add infinities (E5M2) and NaNs.
-    const uint8_t finite[] = {0x38, 0xb0, 0x39, 0x01, 0x81, 0x00, 0x80, 0x7e,
-        0xfe, 0x4a, 0x33, 0x07};
+    const uint8_t finite[] = {
+        0x38, 0xb0, 0x39, 0x01, 0x81, 0x00, 0x80, 0x7e, 0xfe, 0x4a, 0x33, 0x07};
     const uint8_t special_e4m3[] = {0x38, 0xb8, 0x00, 0x80, 0x7f, 0xff, 0x7e};
     const uint8_t special_e5m2[] = {0x3c, 0xbc, 0x00, 0x80, 0x7c, 0xfc, 0x7e};
     for (int mode = 0; mode < 3; ++mode) {
         for (int e5m2 = 0; e5m2 < 2; ++e5m2) {
             const uint8_t *special = e5m2 ? special_e5m2 : special_e4m3;
             for (int i = 0; i < 2 * A_SIZE; ++i)
-                a[i] = mode == 0 ? fp8_bits(float((i * 7 + i / 32) % 7 - 3), e5m2)
-                     : mode == 1 ? finite[(i * 7 + i / 32) % 12]
-                                 : special[(i * 3 + i / 32) % 7];
+                a[i] = mode == 0
+                           ? fp8_bits(float((i * 7 + i / 32) % 7 - 3), e5m2)
+                       : mode == 1 ? finite[(i * 7 + i / 32) % 12]
+                                   : special[(i * 3 + i / 32) % 7];
             for (int i = 0; i < 2 * B_SIZE; ++i)
-                b[i] = mode == 0 ? fp8_bits(float((i * 3 + i / 64) % 7 - 3), e5m2)
-                     : mode == 1 ? finite[(i * 5 + i / 64) % 12]
-                                 : special[(i * 5 + i / 64) % 7];
+                b[i] = mode == 0
+                           ? fp8_bits(float((i * 3 + i / 64) % 7 - 3), e5m2)
+                       : mode == 1 ? finite[(i * 5 + i / 64) % 12]
+                                   : special[(i * 5 + i / 64) % 7];
             for (int i = 0; i < 2 * C_SIZE; ++i)
                 initial[i] = float(i % 13 - 6);
             MUST(cudaMemcpy(da, a, sizeof a, cudaMemcpyHostToDevice));
             MUST(cudaMemcpy(db, b, sizeof b, cudaMemcpyHostToDevice));
-            MUST(cudaMemcpy(dc, initial, sizeof initial, cudaMemcpyHostToDevice));
-            MUST(cudaMemcpy(dr, initial, sizeof initial, cudaMemcpyHostToDevice));
+            MUST(cudaMemcpy(
+                dc, initial, sizeof initial, cudaMemcpyHostToDevice));
+            MUST(cudaMemcpy(
+                dr, initial, sizeof initial, cudaMemcpyHostToDevice));
             // Two independent warps in a three-dimensional block.
             mma_test<<<1, dim3(16, 2, 2)>>>(da, db, dc, e5m2 != 0);
             MUST(cudaGetLastError());
             mma_reference<<<1, dim3(16, 2, 2)>>>(da, db, dr, e5m2 != 0);
             MUST(cudaGetLastError());
             MUST(cudaMemcpy(result, dc, sizeof result, cudaMemcpyDeviceToHost));
-            MUST(cudaMemcpy(reference, dr, sizeof reference, cudaMemcpyDeviceToHost));
+            MUST(cudaMemcpy(
+                reference, dr, sizeof reference, cudaMemcpyDeviceToHost));
             for (int i = 0; i < 2 * C_SIZE; ++i) {
                 if (bits(result[i]) != bits(reference[i])) {
                     fprintf(stderr,
@@ -161,14 +167,17 @@ int main()
                                      row * (e5m2 ? 64 : 32) + k;
                             int bi = warp * B_SIZE + (e5m2 ? 544 : 0) +
                                      col * (e5m2 ? 64 : 32) + k;
-                            product += fp8_value(a[ai], e5m2) * fp8_value(b[bi], e5m2);
+                            product +=
+                                fp8_value(a[ai], e5m2) * fp8_value(b[bi], e5m2);
                         }
                         int i = warp * C_SIZE + (e5m2 ? 264 : 0) +
                                 row * (e5m2 ? 16 : 8) + col;
-                        float expected = e5m2 ? initial[i] + 2 * product : product;
+                        float expected =
+                            e5m2 ? initial[i] + 2 * product : product;
                         if (result[i] != expected) {
                             fprintf(stderr,
-                                "MMA FP8 integer oracle mismatch: e5m2=%d at %d\n",
+                                "MMA FP8 integer oracle mismatch: e5m2=%d at "
+                                "%d\n",
                                 e5m2, i);
                             return 1;
                         }
