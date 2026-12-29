@@ -5,9 +5,9 @@ void Kuiper_Example_LoopAlias_alias_step(uint32_t *p, uint32_t *q)
 {
     bool again = true;
     while (again) {
-        uint32_t old = p[0];
-        q[0] = 5;
+        uint32_t old = *p;
+        *q = 5;
         again = false;
-        p[0] = (old + 1);
+        *p = (old + 1);
     }
 }

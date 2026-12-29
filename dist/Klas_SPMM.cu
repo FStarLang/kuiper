@@ -13,9 +13,9 @@ __device__ static void Kuiper_For_for_loop___1_device(
 __device__ static void Kuiper_Sparse_Common_foreach__1_device(
     Kuiper_Sparse_Matrix_csr_matrix__uint32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___2_device(
+__device__ static void Kuiper_For_for_loop___8cb024_device(
     uint32_t tmp, uint32_t *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__2_device(
+__device__ static void Kuiper_Sparse_Common_foreach__ab8fc1_device(
     uint32_t tmp, uint32_t *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___3_device(
     Kuiper_Sparse_Matrix_csr_matrix__uint32 tmp, uint32_t tmp1, uint32_t *tmp2,
@@ -23,15 +23,15 @@ __device__ static void Kuiper_For_for_loop___3_device(
 __device__ static void Kuiper_Sparse_Common_foreach__3_device(
     Kuiper_Sparse_Matrix_csr_matrix__uint32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___5_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___700243_device(uint32_t tmp,
     uint32_t *tmp1, uint32_t tmp2, uint32_t *tmp3, uint32_t tmp4,
     uint32_t tmp5);
-__device__ static void Kuiper_Sparse_Common_foreach__6_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__ca9675_device(uint32_t tmp,
     uint32_t *tmp1, uint32_t tmp2, uint32_t *tmp3, uint32_t tmp4,
     uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___6_device(
+__device__ static void Kuiper_For_for_loop___783763_device(
     uint32_t tmp, uint32_t *tmp1, uint32_t tmp2, uint32_t tmp3, uint32_t *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__5_device(
+__device__ static void Kuiper_Sparse_Common_foreach__819309_device(
     uint32_t tmp, uint32_t *tmp1, uint32_t tmp2, uint32_t tmp3, uint32_t *tmp4);
 __global__ __launch_bounds__(32) static void Klas_SPMM_spmm_u32_kernel_0(
     uint32_t *row_indices, uint32_t rows,
@@ -49,9 +49,9 @@ __device__ static void Kuiper_For_for_loop___8_device(
 __device__ static void Kuiper_Sparse_Common_foreach__8_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___9_device(
+__device__ static void Kuiper_For_for_loop___ef1f47_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__9_device(
+__device__ static void Kuiper_Sparse_Common_foreach__770b2e_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___10_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
@@ -59,13 +59,13 @@ __device__ static void Kuiper_For_for_loop___10_device(
 __device__ static void Kuiper_Sparse_Common_foreach__10_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___12_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___d1e41e_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_Sparse_Common_foreach__13_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__fa09d1_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___13_device(
+__device__ static void Kuiper_For_for_loop___c4da7a_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__12_device(
+__device__ static void Kuiper_Sparse_Common_foreach__983a3f_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
     uint32_t *row_indices, uint32_t rows,
@@ -83,9 +83,9 @@ __device__ static void Kuiper_For_for_loop___15_device(
 __device__ static void Kuiper_Sparse_Common_foreach__15_device(
     Kuiper_Sparse_Matrix_csr_matrix__float16 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___16_device(
+__device__ static void Kuiper_For_for_loop___49765d_device(
     uint32_t tmp, custard_f16 *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__16_device(
+__device__ static void Kuiper_Sparse_Common_foreach__d9f5e5_device(
     uint32_t tmp, custard_f16 *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___17_device(
     Kuiper_Sparse_Matrix_csr_matrix__float16 tmp, uint32_t tmp1,
@@ -93,13 +93,13 @@ __device__ static void Kuiper_For_for_loop___17_device(
 __device__ static void Kuiper_Sparse_Common_foreach__17_device(
     Kuiper_Sparse_Matrix_csr_matrix__float16 tmp, uint32_t tmp1,
     custard_f16 *tmp2, uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___19_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___fd2cc3_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_Sparse_Common_foreach__20_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__2a57a7_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___20_device(
+__device__ static void Kuiper_For_for_loop___b19d4b_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__19_device(
+__device__ static void Kuiper_Sparse_Common_foreach__e408f1_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(4) static void
 Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
@@ -139,9 +139,9 @@ __device__ static void Kuiper_For_for_loop___25_device(
 __device__ static void Kuiper_Sparse_Common_foreach__25_device(
     Kuiper_Sparse_Matrix_csr_matrix__bfloat16 tmp, uint32_t tmp1,
     uint32_t *tmp2, uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___26_device(
+__device__ static void Kuiper_For_for_loop___f5aa43_device(
     uint32_t tmp, custard_bf16 *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__26_device(
+__device__ static void Kuiper_Sparse_Common_foreach__3855f5_device(
     uint32_t tmp, custard_bf16 *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___27_device(
     Kuiper_Sparse_Matrix_csr_matrix__bfloat16 tmp, uint32_t tmp1,
@@ -193,15 +193,15 @@ __device__ static void Kuiper_For_for_loop___33_device(
 __device__ static void Kuiper_Sparse_Common_foreach__33_device(
     Kuiper_Sparse_Matrix_csr_matrix__float16 tmp, uint32_t tmp1,
     custard_f16 *tmp2, uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___35_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___6f2570_device(uint32_t tmp,
     custard_f16 *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4,
     uint32_t tmp5);
-__device__ static void Kuiper_Sparse_Common_foreach__36_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__2b69c7_device(uint32_t tmp,
     custard_f16 *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4,
     uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___36_device(
+__device__ static void Kuiper_For_for_loop___3c1e4c_device(
     uint32_t tmp, custard_f16 *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__35_device(
+__device__ static void Kuiper_Sparse_Common_foreach__6958fc_device(
     uint32_t tmp, custard_f16 *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(4) static void
 Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
@@ -247,13 +247,13 @@ __device__ static void Kuiper_For_for_loop___42_device(
 __device__ static void Kuiper_Sparse_Common_foreach__42_device(
     Kuiper_Sparse_Matrix_csr_matrix__float16 tmp, uint32_t tmp1,
     custard_f16 *tmp2, uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___44_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___3e9cf2_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, double *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_Sparse_Common_foreach__45_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__9e2027_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, double *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___45_device(
+__device__ static void Kuiper_For_for_loop___1be335_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, double *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__44_device(
+__device__ static void Kuiper_Sparse_Common_foreach__7e8ca0_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, double *tmp4);
 __global__ __launch_bounds__(4) static void
 Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
@@ -299,13 +299,13 @@ __device__ static void Kuiper_For_for_loop___51_device(
 __device__ static void Kuiper_Sparse_Common_foreach__51_device(
     Kuiper_Sparse_Matrix_csr_matrix__float16 tmp, uint32_t tmp1,
     custard_f16 *tmp2, uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___53_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___def9bc_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, double *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_Sparse_Common_foreach__54_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__6cf995_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, double *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___54_device(
+__device__ static void Kuiper_For_for_loop___683eab_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, double *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__53_device(
+__device__ static void Kuiper_Sparse_Common_foreach__f0c198_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, double *tmp4);
 __global__ __launch_bounds__(4) static void
 Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
@@ -414,9 +414,9 @@ __device__ static void Kuiper_For_for_loop___71_device(
 __device__ static void Kuiper_Sparse_Common_foreach__71_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___72_device(
+__device__ static void Kuiper_For_for_loop___225d98_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__72_device(
+__device__ static void Kuiper_Sparse_Common_foreach__505429_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___73_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
@@ -424,9 +424,9 @@ __device__ static void Kuiper_For_for_loop___73_device(
 __device__ static void Kuiper_Sparse_Common_foreach__73_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___75_device(
+__device__ static void Kuiper_For_for_loop___79acac_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__75_device(
+__device__ static void Kuiper_Sparse_Common_foreach__6d1b5b_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(1) static void
 Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
@@ -444,9 +444,9 @@ __device__ static void Kuiper_For_for_loop___77_device(
 __device__ static void Kuiper_Sparse_Common_foreach__77_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___78_device(
+__device__ static void Kuiper_For_for_loop___6e252c_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__78_device(
+__device__ static void Kuiper_Sparse_Common_foreach__0ad9ab_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___79_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
@@ -454,9 +454,9 @@ __device__ static void Kuiper_For_for_loop___79_device(
 __device__ static void Kuiper_Sparse_Common_foreach__79_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___80_device(
+__device__ static void Kuiper_For_for_loop___b04bde_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__80_device(
+__device__ static void Kuiper_Sparse_Common_foreach__c6c40a_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(2) static void
 Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
@@ -474,9 +474,9 @@ __device__ static void Kuiper_For_for_loop___82_device(
 __device__ static void Kuiper_Sparse_Common_foreach__82_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___83_device(
+__device__ static void Kuiper_For_for_loop___05b452_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__83_device(
+__device__ static void Kuiper_Sparse_Common_foreach__7fe4af_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___84_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
@@ -484,9 +484,9 @@ __device__ static void Kuiper_For_for_loop___84_device(
 __device__ static void Kuiper_Sparse_Common_foreach__84_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___85_device(
+__device__ static void Kuiper_For_for_loop___1d8a41_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__85_device(
+__device__ static void Kuiper_Sparse_Common_foreach__7a1568_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(4) static void
 Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
@@ -504,9 +504,9 @@ __device__ static void Kuiper_For_for_loop___87_device(
 __device__ static void Kuiper_Sparse_Common_foreach__87_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___88_device(
+__device__ static void Kuiper_For_for_loop___34d2a0_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__88_device(
+__device__ static void Kuiper_Sparse_Common_foreach__69fab8_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___89_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
@@ -514,9 +514,9 @@ __device__ static void Kuiper_For_for_loop___89_device(
 __device__ static void Kuiper_Sparse_Common_foreach__89_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___90_device(
+__device__ static void Kuiper_For_for_loop___f80708_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__90_device(
+__device__ static void Kuiper_Sparse_Common_foreach__e0b825_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(8) static void
 Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
@@ -540,9 +540,9 @@ __device__ static void Kuiper_For_for_loop___93_device(
 __device__ static void Kuiper_Sparse_Common_foreach__93_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___94_device(
+__device__ static void Kuiper_For_for_loop___4000bc_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__94_device(
+__device__ static void Kuiper_Sparse_Common_foreach__b1d0c3_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(8) static void
 Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
@@ -670,9 +670,9 @@ __device__ static void Kuiper_For_for_loop___111_device(
 __device__ static void Kuiper_Sparse_Common_foreach__111_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___112_device(
+__device__ static void Kuiper_For_for_loop___e789e6_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__112_device(
+__device__ static void Kuiper_Sparse_Common_foreach__ad8740_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___113_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
@@ -680,9 +680,9 @@ __device__ static void Kuiper_For_for_loop___113_device(
 __device__ static void Kuiper_Sparse_Common_foreach__113_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___114_device(
+__device__ static void Kuiper_For_for_loop___e0e51c_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__114_device(
+__device__ static void Kuiper_Sparse_Common_foreach__60f413_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(16) static void
 Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
@@ -728,9 +728,9 @@ __device__ static void Kuiper_For_for_loop___120_device(
 __device__ static void Kuiper_Sparse_Common_foreach__120_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___121_device(
+__device__ static void Kuiper_For_for_loop___8bd22a_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__121_device(
+__device__ static void Kuiper_Sparse_Common_foreach__4ab11e_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(16) static void
 Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
@@ -776,9 +776,9 @@ __device__ static void Kuiper_For_for_loop___127_device(
 __device__ static void Kuiper_Sparse_Common_foreach__127_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___129_device(
+__device__ static void Kuiper_For_for_loop___e1ac45_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__129_device(
+__device__ static void Kuiper_Sparse_Common_foreach__1e2b33_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(16) static void
 Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
@@ -824,9 +824,9 @@ __device__ static void Kuiper_For_for_loop___135_device(
 __device__ static void Kuiper_Sparse_Common_foreach__135_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___137_device(
+__device__ static void Kuiper_For_for_loop___8d607d_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__137_device(
+__device__ static void Kuiper_Sparse_Common_foreach__c51f5e_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(16) static void
 Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
@@ -954,9 +954,9 @@ __device__ static void Kuiper_For_for_loop___154_device(
 __device__ static void Kuiper_Sparse_Common_foreach__154_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___155_device(
+__device__ static void Kuiper_For_for_loop___9a2356_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__155_device(
+__device__ static void Kuiper_Sparse_Common_foreach__935863_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___156_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
@@ -964,9 +964,9 @@ __device__ static void Kuiper_For_for_loop___156_device(
 __device__ static void Kuiper_Sparse_Common_foreach__156_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___157_device(
+__device__ static void Kuiper_For_for_loop___7c1e37_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__157_device(
+__device__ static void Kuiper_Sparse_Common_foreach__944256_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(32) static void
 Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
@@ -1056,9 +1056,9 @@ __device__ static void Kuiper_For_for_loop___169_device(
 __device__ static void Kuiper_Sparse_Common_foreach__169_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___170_device(
+__device__ static void Kuiper_For_for_loop___270b45_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__170_device(
+__device__ static void Kuiper_Sparse_Common_foreach__7dff61_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(32) static void
 Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
@@ -1148,9 +1148,9 @@ __device__ static void Kuiper_For_for_loop___182_device(
 __device__ static void Kuiper_Sparse_Common_foreach__182_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___183_device(
+__device__ static void Kuiper_For_for_loop___7ce560_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__183_device(
+__device__ static void Kuiper_Sparse_Common_foreach__517976_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(32) static void
 Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
@@ -1416,9 +1416,9 @@ __device__ static void Kuiper_For_for_loop___219_device(
 __device__ static void Kuiper_Sparse_Common_foreach__219_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___220_device(
+__device__ static void Kuiper_For_for_loop___19ed6c_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__220_device(
+__device__ static void Kuiper_Sparse_Common_foreach__ae7d34_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(64) static void
 Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
@@ -1986,9 +1986,9 @@ __device__ static void Kuiper_For_for_loop___297_device(
 __device__ static void Kuiper_Sparse_Common_foreach__297_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, uint32_t *tmp2,
     uint32_t tmp3);
-__device__ static void Kuiper_For_for_loop___298_device(
+__device__ static void Kuiper_For_for_loop___fdddcb_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2);
-__device__ static void Kuiper_Sparse_Common_foreach__298_device(
+__device__ static void Kuiper_Sparse_Common_foreach__f5e216_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3);
 __device__ static void Kuiper_For_for_loop___299_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
@@ -1996,9 +1996,9 @@ __device__ static void Kuiper_For_for_loop___299_device(
 __device__ static void Kuiper_Sparse_Common_foreach__299_device(
     Kuiper_Sparse_Matrix_csr_matrix__float32 tmp, uint32_t tmp1, float *tmp2,
     uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5);
-__device__ static void Kuiper_For_for_loop___300_device(
+__device__ static void Kuiper_For_for_loop___ff6dfb_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
-__device__ static void Kuiper_Sparse_Common_foreach__300_device(
+__device__ static void Kuiper_Sparse_Common_foreach__0827c2_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4);
 __global__ __launch_bounds__(128) static void
 Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
@@ -2069,7 +2069,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__1_device(
     Kuiper_For_for_loop___1_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___2_device(
+__device__ static void Kuiper_For_for_loop___8cb024_device(
     uint32_t tmp, uint32_t *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -2081,11 +2081,11 @@ __device__ static void Kuiper_For_for_loop___2_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__2_device(
+__device__ static void Kuiper_Sparse_Common_foreach__ab8fc1_device(
     uint32_t tmp, uint32_t *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___2_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___8cb024_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___3_device(
@@ -2112,7 +2112,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__3_device(
     Kuiper_For_for_loop___3_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___5_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___700243_device(uint32_t tmp,
     uint32_t *tmp1, uint32_t tmp2, uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
     uint32_t i = 0;
@@ -2136,13 +2136,13 @@ __device__ static void Kuiper_For_for_loop___5_device(uint32_t tmp,
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__6_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__ca9675_device(uint32_t tmp,
     uint32_t *tmp1, uint32_t tmp2, uint32_t *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
-    Kuiper_For_for_loop___5_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
+    Kuiper_For_for_loop___700243_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___6_device(
+__device__ static void Kuiper_For_for_loop___783763_device(
     uint32_t tmp, uint32_t *tmp1, uint32_t tmp2, uint32_t tmp3, uint32_t *tmp4)
 {
     uint32_t i = 0;
@@ -2150,7 +2150,7 @@ __device__ static void Kuiper_For_for_loop___6_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 32) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__6_device(
+            Kuiper_Sparse_Common_foreach__ca9675_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -2158,10 +2158,10 @@ __device__ static void Kuiper_For_for_loop___6_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__5_device(
+__device__ static void Kuiper_Sparse_Common_foreach__819309_device(
     uint32_t tmp, uint32_t *tmp1, uint32_t tmp2, uint32_t tmp3, uint32_t *tmp4)
 {
-    Kuiper_For_for_loop___6_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___783763_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -2196,7 +2196,7 @@ __global__ __launch_bounds__(32) static void Klas_SPMM_spmm_u32_kernel_0(
         Kuiper_Sparse_Common_foreach__1_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__2_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ab8fc1_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -2331,7 +2331,7 @@ __global__ __launch_bounds__(32) static void Klas_SPMM_spmm_u32_kernel_0(
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__5_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__819309_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___7_device(
@@ -2376,7 +2376,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__8_device(
     Kuiper_For_for_loop___8_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___9_device(
+__device__ static void Kuiper_For_for_loop___ef1f47_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -2388,11 +2388,11 @@ __device__ static void Kuiper_For_for_loop___9_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__9_device(
+__device__ static void Kuiper_Sparse_Common_foreach__770b2e_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___9_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___ef1f47_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___10_device(
@@ -2419,7 +2419,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__10_device(
     Kuiper_For_for_loop___10_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___12_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___d1e41e_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
     uint32_t i = 0;
@@ -2443,13 +2443,13 @@ __device__ static void Kuiper_For_for_loop___12_device(uint32_t tmp,
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__13_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__fa09d1_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
-    Kuiper_For_for_loop___12_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
+    Kuiper_For_for_loop___d1e41e_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___13_device(
+__device__ static void Kuiper_For_for_loop___c4da7a_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -2457,7 +2457,7 @@ __device__ static void Kuiper_For_for_loop___13_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 64) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -2465,10 +2465,10 @@ __device__ static void Kuiper_For_for_loop___13_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__12_device(
+__device__ static void Kuiper_Sparse_Common_foreach__983a3f_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___13_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___c4da7a_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -2503,7 +2503,7 @@ __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
         Kuiper_Sparse_Common_foreach__8_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 63) - tid) / 64);
-        Kuiper_Sparse_Common_foreach__9_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__770b2e_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -2637,7 +2637,7 @@ __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__12_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__983a3f_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___14_device(
@@ -2682,7 +2682,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__15_device(
     Kuiper_For_for_loop___15_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___16_device(
+__device__ static void Kuiper_For_for_loop___49765d_device(
     uint32_t tmp, custard_f16 *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -2694,11 +2694,11 @@ __device__ static void Kuiper_For_for_loop___16_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__16_device(
+__device__ static void Kuiper_Sparse_Common_foreach__d9f5e5_device(
     uint32_t tmp, custard_f16 *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___16_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___49765d_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___17_device(
@@ -2725,7 +2725,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__17_device(
     Kuiper_For_for_loop___17_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___19_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___fd2cc3_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
     uint32_t i = 0;
@@ -2749,13 +2749,13 @@ __device__ static void Kuiper_For_for_loop___19_device(uint32_t tmp,
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__20_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__2a57a7_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
-    Kuiper_For_for_loop___19_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
+    Kuiper_For_for_loop___fd2cc3_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___20_device(
+__device__ static void Kuiper_For_for_loop___b19d4b_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -2763,7 +2763,7 @@ __device__ static void Kuiper_For_for_loop___20_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 4) * 8));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__20_device(
+            Kuiper_Sparse_Common_foreach__2a57a7_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -2771,10 +2771,10 @@ __device__ static void Kuiper_For_for_loop___20_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__19_device(
+__device__ static void Kuiper_Sparse_Common_foreach__e408f1_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___20_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___b19d4b_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -2808,7 +2808,7 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__15_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -2958,7 +2958,7 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__19_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__e408f1_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___21_device(
@@ -3058,7 +3058,7 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__22_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -3208,7 +3208,7 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__19_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__e408f1_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___24_device(
@@ -3253,7 +3253,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__25_device(
     Kuiper_For_for_loop___25_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___26_device(
+__device__ static void Kuiper_For_for_loop___f5aa43_device(
     uint32_t tmp, custard_bf16 *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -3265,11 +3265,11 @@ __device__ static void Kuiper_For_for_loop___26_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__26_device(
+__device__ static void Kuiper_Sparse_Common_foreach__3855f5_device(
     uint32_t tmp, custard_bf16 *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___26_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___f5aa43_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___27_device(
@@ -3327,7 +3327,7 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__25_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__26_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__3855f5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -3477,7 +3477,7 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__19_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__e408f1_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___28_device(
@@ -3577,7 +3577,7 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__29_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__26_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__3855f5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -3727,7 +3727,7 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__19_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__e408f1_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___31_device(
@@ -3796,7 +3796,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__33_device(
     Kuiper_For_for_loop___33_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___35_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___6f2570_device(uint32_t tmp,
     custard_f16 *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
     uint32_t i = 0;
@@ -3822,13 +3822,13 @@ __device__ static void Kuiper_For_for_loop___35_device(uint32_t tmp,
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__36_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__2b69c7_device(uint32_t tmp,
     custard_f16 *tmp1, uint32_t tmp2, float *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
-    Kuiper_For_for_loop___35_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
+    Kuiper_For_for_loop___6f2570_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___36_device(
+__device__ static void Kuiper_For_for_loop___3c1e4c_device(
     uint32_t tmp, custard_f16 *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -3836,7 +3836,7 @@ __device__ static void Kuiper_For_for_loop___36_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 4) * 8));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__36_device(
+            Kuiper_Sparse_Common_foreach__2b69c7_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -3844,10 +3844,10 @@ __device__ static void Kuiper_For_for_loop___36_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__35_device(
+__device__ static void Kuiper_Sparse_Common_foreach__6958fc_device(
     uint32_t tmp, custard_f16 *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___36_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___3c1e4c_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -3881,7 +3881,7 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__32_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -4020,7 +4020,7 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__35_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__6958fc_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___37_device(
@@ -4120,7 +4120,7 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_on_kernel_7(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__38_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -4259,7 +4259,7 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_on_kernel_7(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__35_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__6958fc_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___40_device(
@@ -4328,7 +4328,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__42_device(
     Kuiper_For_for_loop___42_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___44_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___3e9cf2_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, double *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
     uint32_t i = 0;
@@ -4352,13 +4352,13 @@ __device__ static void Kuiper_For_for_loop___44_device(uint32_t tmp,
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__45_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__9e2027_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, double *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
-    Kuiper_For_for_loop___44_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
+    Kuiper_For_for_loop___3e9cf2_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___45_device(
+__device__ static void Kuiper_For_for_loop___1be335_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, double *tmp4)
 {
     uint32_t i = 0;
@@ -4366,7 +4366,7 @@ __device__ static void Kuiper_For_for_loop___45_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 4) * 8));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__45_device(
+            Kuiper_Sparse_Common_foreach__9e2027_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -4374,10 +4374,10 @@ __device__ static void Kuiper_For_for_loop___45_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__44_device(
+__device__ static void Kuiper_Sparse_Common_foreach__7e8ca0_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, double *tmp4)
 {
-    Kuiper_For_for_loop___45_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___1be335_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -4411,7 +4411,7 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__41_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -4561,7 +4561,7 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__44_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7e8ca0_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___46_device(
@@ -4661,7 +4661,7 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__47_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -4811,7 +4811,7 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__44_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7e8ca0_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___49_device(
@@ -4880,7 +4880,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__51_device(
     Kuiper_For_for_loop___51_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___53_device(uint32_t tmp,
+__device__ static void Kuiper_For_for_loop___def9bc_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, double *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
     uint32_t i = 0;
@@ -4904,13 +4904,13 @@ __device__ static void Kuiper_For_for_loop___53_device(uint32_t tmp,
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__54_device(uint32_t tmp,
+__device__ static void Kuiper_Sparse_Common_foreach__6cf995_device(uint32_t tmp,
     float *tmp1, uint32_t tmp2, double *tmp3, uint32_t tmp4, uint32_t tmp5)
 {
-    Kuiper_For_for_loop___53_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
+    Kuiper_For_for_loop___def9bc_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___54_device(
+__device__ static void Kuiper_For_for_loop___683eab_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, double *tmp4)
 {
     uint32_t i = 0;
@@ -4918,7 +4918,7 @@ __device__ static void Kuiper_For_for_loop___54_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 4) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__54_device(
+            Kuiper_Sparse_Common_foreach__6cf995_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -4926,10 +4926,10 @@ __device__ static void Kuiper_For_for_loop___54_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__53_device(
+__device__ static void Kuiper_Sparse_Common_foreach__f0c198_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, double *tmp4)
 {
-    Kuiper_For_for_loop___54_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___683eab_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -4963,7 +4963,7 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__50_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -5101,7 +5101,7 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__53_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__f0c198_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___55_device(
@@ -5201,7 +5201,7 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_on_kernel_11(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__56_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -5339,7 +5339,7 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_on_kernel_11(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__53_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__f0c198_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___58_device(
@@ -5499,7 +5499,7 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_kernel_12(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__59_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -5807,7 +5807,7 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_kernel_13(
         Kuiper_Sparse_Common_foreach__65_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__16_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__d9f5e5_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -5999,7 +5999,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__71_device(
     Kuiper_For_for_loop___71_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___72_device(
+__device__ static void Kuiper_For_for_loop___225d98_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -6011,11 +6011,11 @@ __device__ static void Kuiper_For_for_loop___72_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__72_device(
+__device__ static void Kuiper_Sparse_Common_foreach__505429_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___72_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___225d98_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___73_device(
@@ -6041,7 +6041,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__73_device(
     Kuiper_For_for_loop___73_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___75_device(
+__device__ static void Kuiper_For_for_loop___79acac_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -6049,7 +6049,7 @@ __device__ static void Kuiper_For_for_loop___75_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 1) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -6057,10 +6057,10 @@ __device__ static void Kuiper_For_for_loop___75_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__75_device(
+__device__ static void Kuiper_Sparse_Common_foreach__6d1b5b_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___75_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___79acac_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -6094,7 +6094,7 @@ Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__71_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 0) - tid) / 1);
-        Kuiper_Sparse_Common_foreach__72_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__505429_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -6228,7 +6228,7 @@ Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__75_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__6d1b5b_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___76_device(
@@ -6273,7 +6273,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__77_device(
     Kuiper_For_for_loop___77_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___78_device(
+__device__ static void Kuiper_For_for_loop___6e252c_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -6285,11 +6285,11 @@ __device__ static void Kuiper_For_for_loop___78_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__78_device(
+__device__ static void Kuiper_Sparse_Common_foreach__0ad9ab_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___78_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___6e252c_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___79_device(
@@ -6315,7 +6315,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__79_device(
     Kuiper_For_for_loop___79_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___80_device(
+__device__ static void Kuiper_For_for_loop___b04bde_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -6323,7 +6323,7 @@ __device__ static void Kuiper_For_for_loop___80_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 2) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -6331,10 +6331,10 @@ __device__ static void Kuiper_For_for_loop___80_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__80_device(
+__device__ static void Kuiper_Sparse_Common_foreach__c6c40a_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___80_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___b04bde_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -6368,7 +6368,7 @@ Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__77_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 1) - tid) / 2);
-        Kuiper_Sparse_Common_foreach__78_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__0ad9ab_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -6502,7 +6502,7 @@ Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__80_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c6c40a_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___81_device(
@@ -6547,7 +6547,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__82_device(
     Kuiper_For_for_loop___82_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___83_device(
+__device__ static void Kuiper_For_for_loop___05b452_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -6559,11 +6559,11 @@ __device__ static void Kuiper_For_for_loop___83_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__83_device(
+__device__ static void Kuiper_Sparse_Common_foreach__7fe4af_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___83_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___05b452_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___84_device(
@@ -6589,7 +6589,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__84_device(
     Kuiper_For_for_loop___84_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___85_device(
+__device__ static void Kuiper_For_for_loop___1d8a41_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -6597,7 +6597,7 @@ __device__ static void Kuiper_For_for_loop___85_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 4) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -6605,10 +6605,10 @@ __device__ static void Kuiper_For_for_loop___85_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__85_device(
+__device__ static void Kuiper_Sparse_Common_foreach__7a1568_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___85_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___1d8a41_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -6642,7 +6642,7 @@ Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__82_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__83_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__7fe4af_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -6776,7 +6776,7 @@ Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__85_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7a1568_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___86_device(
@@ -6821,7 +6821,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__87_device(
     Kuiper_For_for_loop___87_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___88_device(
+__device__ static void Kuiper_For_for_loop___34d2a0_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -6833,11 +6833,11 @@ __device__ static void Kuiper_For_for_loop___88_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__88_device(
+__device__ static void Kuiper_Sparse_Common_foreach__69fab8_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___88_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___34d2a0_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___89_device(
@@ -6863,7 +6863,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__89_device(
     Kuiper_For_for_loop___89_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___90_device(
+__device__ static void Kuiper_For_for_loop___f80708_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -6871,7 +6871,7 @@ __device__ static void Kuiper_For_for_loop___90_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 8) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -6879,10 +6879,10 @@ __device__ static void Kuiper_For_for_loop___90_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__90_device(
+__device__ static void Kuiper_Sparse_Common_foreach__e0b825_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___90_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___f80708_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -6916,7 +6916,7 @@ Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__87_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 7) - tid) / 8);
-        Kuiper_Sparse_Common_foreach__88_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__69fab8_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -7050,7 +7050,7 @@ Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__90_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__e0b825_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___91_device(
@@ -7118,7 +7118,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__93_device(
     Kuiper_For_for_loop___93_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___94_device(
+__device__ static void Kuiper_For_for_loop___4000bc_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -7126,7 +7126,7 @@ __device__ static void Kuiper_For_for_loop___94_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 8) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -7134,10 +7134,10 @@ __device__ static void Kuiper_For_for_loop___94_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__94_device(
+__device__ static void Kuiper_Sparse_Common_foreach__b1d0c3_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___94_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___4000bc_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -7171,7 +7171,7 @@ Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__92_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 7) - tid) / 8);
-        Kuiper_Sparse_Common_foreach__88_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__69fab8_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -7305,7 +7305,7 @@ Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__94_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__b1d0c3_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___95_device(
@@ -7404,7 +7404,7 @@ Klas_SPMM_g_spmm_f32_32x4x1_on_kernel_19(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__96_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 0) - tid) / 1);
-        Kuiper_Sparse_Common_foreach__72_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__505429_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -7538,7 +7538,7 @@ Klas_SPMM_g_spmm_f32_32x4x1_on_kernel_19(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__75_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__6d1b5b_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___98_device(
@@ -7637,7 +7637,7 @@ Klas_SPMM_g_spmm_f32_32x8x2_on_kernel_20(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__99_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 1) - tid) / 2);
-        Kuiper_Sparse_Common_foreach__78_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__0ad9ab_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -7771,7 +7771,7 @@ Klas_SPMM_g_spmm_f32_32x8x2_on_kernel_20(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__80_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c6c40a_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___101_device(
@@ -7870,7 +7870,7 @@ Klas_SPMM_g_spmm_f32_32x16x4_on_kernel_21(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__102_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 3) - tid) / 4);
-        Kuiper_Sparse_Common_foreach__83_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__7fe4af_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -8004,7 +8004,7 @@ Klas_SPMM_g_spmm_f32_32x16x4_on_kernel_21(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__85_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7a1568_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___104_device(
@@ -8103,7 +8103,7 @@ Klas_SPMM_g_spmm_f32_32x32x8_on_kernel_22(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__105_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 7) - tid) / 8);
-        Kuiper_Sparse_Common_foreach__88_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__69fab8_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -8237,7 +8237,7 @@ Klas_SPMM_g_spmm_f32_32x32x8_on_kernel_22(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__90_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__e0b825_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___107_device(
@@ -8336,7 +8336,7 @@ Klas_SPMM_g_spmm_f32_32x64x8_on_kernel_23(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__108_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 7) - tid) / 8);
-        Kuiper_Sparse_Common_foreach__88_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__69fab8_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -8470,7 +8470,7 @@ Klas_SPMM_g_spmm_f32_32x64x8_on_kernel_23(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__94_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__b1d0c3_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___110_device(
@@ -8515,7 +8515,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__111_device(
     Kuiper_For_for_loop___111_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___112_device(
+__device__ static void Kuiper_For_for_loop___e789e6_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -8527,11 +8527,11 @@ __device__ static void Kuiper_For_for_loop___112_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__112_device(
+__device__ static void Kuiper_Sparse_Common_foreach__ad8740_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___112_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___e789e6_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___113_device(
@@ -8558,7 +8558,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__113_device(
     Kuiper_For_for_loop___113_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___114_device(
+__device__ static void Kuiper_For_for_loop___e0e51c_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -8566,7 +8566,7 @@ __device__ static void Kuiper_For_for_loop___114_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 16) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -8574,10 +8574,10 @@ __device__ static void Kuiper_For_for_loop___114_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__114_device(
+__device__ static void Kuiper_Sparse_Common_foreach__60f413_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___114_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___e0e51c_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -8611,7 +8611,7 @@ Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__111_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -8745,7 +8745,7 @@ Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__114_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__60f413_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___115_device(
@@ -8845,7 +8845,7 @@ Klas_SPMM_g_spmm_f32_64x64x16_on_kernel_25(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__116_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -8979,7 +8979,7 @@ Klas_SPMM_g_spmm_f32_64x64x16_on_kernel_25(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__114_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__60f413_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___118_device(
@@ -9048,7 +9048,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__120_device(
     Kuiper_For_for_loop___120_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___121_device(
+__device__ static void Kuiper_For_for_loop___8bd22a_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -9056,7 +9056,7 @@ __device__ static void Kuiper_For_for_loop___121_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 16) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -9064,10 +9064,10 @@ __device__ static void Kuiper_For_for_loop___121_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__121_device(
+__device__ static void Kuiper_Sparse_Common_foreach__4ab11e_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___121_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___8bd22a_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -9101,7 +9101,7 @@ Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__119_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -9235,7 +9235,7 @@ Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__121_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__4ab11e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___122_device(
@@ -9335,7 +9335,7 @@ Klas_SPMM_g_spmm_f32_64x128x16_on_kernel_27(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__123_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -9469,7 +9469,7 @@ Klas_SPMM_g_spmm_f32_64x128x16_on_kernel_27(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__121_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__4ab11e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___125_device(
@@ -9538,7 +9538,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__127_device(
     Kuiper_For_for_loop___127_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___129_device(
+__device__ static void Kuiper_For_for_loop___e1ac45_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -9546,7 +9546,7 @@ __device__ static void Kuiper_For_for_loop___129_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 16) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -9554,10 +9554,10 @@ __device__ static void Kuiper_For_for_loop___129_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__129_device(
+__device__ static void Kuiper_Sparse_Common_foreach__1e2b33_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___129_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___e1ac45_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -9592,7 +9592,7 @@ Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__126_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -9726,7 +9726,7 @@ Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__129_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__1e2b33_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___130_device(
@@ -9827,7 +9827,7 @@ Klas_SPMM_g_spmm_f32_64x256x16_on_kernel_29(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__131_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -9961,7 +9961,7 @@ Klas_SPMM_g_spmm_f32_64x256x16_on_kernel_29(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__129_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__1e2b33_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___133_device(
@@ -10030,7 +10030,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__135_device(
     Kuiper_For_for_loop___135_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___137_device(
+__device__ static void Kuiper_For_for_loop___8d607d_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -10038,7 +10038,7 @@ __device__ static void Kuiper_For_for_loop___137_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 16) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -10046,10 +10046,10 @@ __device__ static void Kuiper_For_for_loop___137_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__137_device(
+__device__ static void Kuiper_Sparse_Common_foreach__c51f5e_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___137_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___8d607d_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -10085,7 +10085,7 @@ Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__134_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -10219,7 +10219,7 @@ Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__137_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c51f5e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___138_device(
@@ -10321,7 +10321,7 @@ Klas_SPMM_g_spmm_f32_64x512x16_on_kernel_31(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__139_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -10455,7 +10455,7 @@ Klas_SPMM_g_spmm_f32_64x512x16_on_kernel_31(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__137_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c51f5e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___141_device(
@@ -10556,7 +10556,7 @@ Klas_SPMM_g_spmm_f32_128x64x16_kernel_32(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__142_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -10690,7 +10690,7 @@ Klas_SPMM_g_spmm_f32_128x64x16_kernel_32(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__114_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__60f413_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___144_device(
@@ -10791,7 +10791,7 @@ Klas_SPMM_g_spmm_f32_128x64x16_on_kernel_33(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__145_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -10925,7 +10925,7 @@ Klas_SPMM_g_spmm_f32_128x64x16_on_kernel_33(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__114_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__60f413_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___147_device(
@@ -11026,7 +11026,7 @@ Klas_SPMM_g_spmm_f32_128x128x16_kernel_34(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__148_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -11160,7 +11160,7 @@ Klas_SPMM_g_spmm_f32_128x128x16_kernel_34(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__121_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__4ab11e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___150_device(
@@ -11261,7 +11261,7 @@ Klas_SPMM_g_spmm_f32_128x128x16_on_kernel_35(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__151_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -11395,7 +11395,7 @@ Klas_SPMM_g_spmm_f32_128x128x16_on_kernel_35(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__121_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__4ab11e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___153_device(
@@ -11440,7 +11440,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__154_device(
     Kuiper_For_for_loop___154_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___155_device(
+__device__ static void Kuiper_For_for_loop___9a2356_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -11452,11 +11452,11 @@ __device__ static void Kuiper_For_for_loop___155_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__155_device(
+__device__ static void Kuiper_Sparse_Common_foreach__935863_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___155_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___9a2356_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___156_device(
@@ -11483,7 +11483,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__156_device(
     Kuiper_For_for_loop___156_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___157_device(
+__device__ static void Kuiper_For_for_loop___7c1e37_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -11491,7 +11491,7 @@ __device__ static void Kuiper_For_for_loop___157_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 32) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -11499,10 +11499,10 @@ __device__ static void Kuiper_For_for_loop___157_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__157_device(
+__device__ static void Kuiper_Sparse_Common_foreach__944256_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___157_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___7c1e37_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -11537,7 +11537,7 @@ Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__154_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -11671,7 +11671,7 @@ Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__157_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__944256_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___158_device(
@@ -11772,7 +11772,7 @@ Klas_SPMM_g_spmm_f32_128x128x32_on_kernel_37(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__159_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -11906,7 +11906,7 @@ Klas_SPMM_g_spmm_f32_128x128x32_on_kernel_37(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__157_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__944256_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___161_device(
@@ -12008,7 +12008,7 @@ Klas_SPMM_g_spmm_f32_128x256x16_kernel_38(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__162_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -12142,7 +12142,7 @@ Klas_SPMM_g_spmm_f32_128x256x16_kernel_38(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__129_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__1e2b33_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___164_device(
@@ -12244,7 +12244,7 @@ Klas_SPMM_g_spmm_f32_128x256x16_on_kernel_39(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__165_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -12378,7 +12378,7 @@ Klas_SPMM_g_spmm_f32_128x256x16_on_kernel_39(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__129_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__1e2b33_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___167_device(
@@ -12447,7 +12447,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__169_device(
     Kuiper_For_for_loop___169_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___170_device(
+__device__ static void Kuiper_For_for_loop___270b45_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -12455,7 +12455,7 @@ __device__ static void Kuiper_For_for_loop___170_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 32) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -12463,10 +12463,10 @@ __device__ static void Kuiper_For_for_loop___170_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__170_device(
+__device__ static void Kuiper_Sparse_Common_foreach__7dff61_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___170_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___270b45_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -12501,7 +12501,7 @@ Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__168_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -12635,7 +12635,7 @@ Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__170_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7dff61_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___171_device(
@@ -12736,7 +12736,7 @@ Klas_SPMM_g_spmm_f32_128x256x32_on_kernel_41(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__172_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -12870,7 +12870,7 @@ Klas_SPMM_g_spmm_f32_128x256x32_on_kernel_41(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__170_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7dff61_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___174_device(
@@ -12973,7 +12973,7 @@ Klas_SPMM_g_spmm_f32_128x512x16_kernel_42(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__175_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -13107,7 +13107,7 @@ Klas_SPMM_g_spmm_f32_128x512x16_kernel_42(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__137_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c51f5e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___177_device(
@@ -13210,7 +13210,7 @@ Klas_SPMM_g_spmm_f32_128x512x16_on_kernel_43(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__178_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -13344,7 +13344,7 @@ Klas_SPMM_g_spmm_f32_128x512x16_on_kernel_43(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__137_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c51f5e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___180_device(
@@ -13413,7 +13413,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__182_device(
     Kuiper_For_for_loop___182_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___183_device(
+__device__ static void Kuiper_For_for_loop___7ce560_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -13421,7 +13421,7 @@ __device__ static void Kuiper_For_for_loop___183_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 32) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -13429,10 +13429,10 @@ __device__ static void Kuiper_For_for_loop___183_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__183_device(
+__device__ static void Kuiper_Sparse_Common_foreach__517976_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___183_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___7ce560_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -13468,7 +13468,7 @@ Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__181_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -13602,7 +13602,7 @@ Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__183_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__517976_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___184_device(
@@ -13704,7 +13704,7 @@ Klas_SPMM_g_spmm_f32_128x512x32_on_kernel_45(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__185_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -13838,7 +13838,7 @@ Klas_SPMM_g_spmm_f32_128x512x32_on_kernel_45(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__183_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__517976_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___187_device(
@@ -13939,7 +13939,7 @@ Klas_SPMM_g_spmm_f32_256x64x16_kernel_46(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__188_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -14073,7 +14073,7 @@ Klas_SPMM_g_spmm_f32_256x64x16_kernel_46(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__114_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__60f413_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___190_device(
@@ -14174,7 +14174,7 @@ Klas_SPMM_g_spmm_f32_256x64x16_on_kernel_47(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__191_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -14308,7 +14308,7 @@ Klas_SPMM_g_spmm_f32_256x64x16_on_kernel_47(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__114_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__60f413_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___193_device(
@@ -14409,7 +14409,7 @@ Klas_SPMM_g_spmm_f32_256x128x16_kernel_48(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__194_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -14543,7 +14543,7 @@ Klas_SPMM_g_spmm_f32_256x128x16_kernel_48(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__121_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__4ab11e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___196_device(
@@ -14644,7 +14644,7 @@ Klas_SPMM_g_spmm_f32_256x128x16_on_kernel_49(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__197_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -14778,7 +14778,7 @@ Klas_SPMM_g_spmm_f32_256x128x16_on_kernel_49(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__121_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__4ab11e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___199_device(
@@ -14879,7 +14879,7 @@ Klas_SPMM_g_spmm_f32_256x128x32_kernel_50(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__200_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -15013,7 +15013,7 @@ Klas_SPMM_g_spmm_f32_256x128x32_kernel_50(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__157_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__944256_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___202_device(
@@ -15114,7 +15114,7 @@ Klas_SPMM_g_spmm_f32_256x128x32_on_kernel_51(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__203_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -15248,7 +15248,7 @@ Klas_SPMM_g_spmm_f32_256x128x32_on_kernel_51(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__157_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__944256_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___205_device(
@@ -15350,7 +15350,7 @@ Klas_SPMM_g_spmm_f32_256x256x16_kernel_52(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__206_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -15484,7 +15484,7 @@ Klas_SPMM_g_spmm_f32_256x256x16_kernel_52(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__129_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__1e2b33_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___208_device(
@@ -15586,7 +15586,7 @@ Klas_SPMM_g_spmm_f32_256x256x16_on_kernel_53(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__209_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -15720,7 +15720,7 @@ Klas_SPMM_g_spmm_f32_256x256x16_on_kernel_53(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__129_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__1e2b33_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___211_device(
@@ -15821,7 +15821,7 @@ Klas_SPMM_g_spmm_f32_256x256x32_kernel_54(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__212_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -15955,7 +15955,7 @@ Klas_SPMM_g_spmm_f32_256x256x32_kernel_54(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__170_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7dff61_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___214_device(
@@ -16056,7 +16056,7 @@ Klas_SPMM_g_spmm_f32_256x256x32_on_kernel_55(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__215_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -16190,7 +16190,7 @@ Klas_SPMM_g_spmm_f32_256x256x32_on_kernel_55(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__170_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7dff61_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___217_device(
@@ -16259,7 +16259,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__219_device(
     Kuiper_For_for_loop___219_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___220_device(
+__device__ static void Kuiper_For_for_loop___19ed6c_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -16267,7 +16267,7 @@ __device__ static void Kuiper_For_for_loop___220_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 64) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -16275,10 +16275,10 @@ __device__ static void Kuiper_For_for_loop___220_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__220_device(
+__device__ static void Kuiper_Sparse_Common_foreach__ae7d34_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___220_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___19ed6c_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -16313,7 +16313,7 @@ Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__218_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 63) - tid) / 64);
-        Kuiper_Sparse_Common_foreach__9_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__770b2e_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -16447,7 +16447,7 @@ Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__220_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__ae7d34_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___221_device(
@@ -16548,7 +16548,7 @@ Klas_SPMM_g_spmm_f32_256x256x64_on_kernel_57(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__222_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 63) - tid) / 64);
-        Kuiper_Sparse_Common_foreach__9_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__770b2e_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -16682,7 +16682,7 @@ Klas_SPMM_g_spmm_f32_256x256x64_on_kernel_57(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__220_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__ae7d34_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___224_device(
@@ -16785,7 +16785,7 @@ Klas_SPMM_g_spmm_f32_256x512x16_kernel_58(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__225_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -16919,7 +16919,7 @@ Klas_SPMM_g_spmm_f32_256x512x16_kernel_58(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__137_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c51f5e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___227_device(
@@ -17022,7 +17022,7 @@ Klas_SPMM_g_spmm_f32_256x512x16_on_kernel_59(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__228_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -17156,7 +17156,7 @@ Klas_SPMM_g_spmm_f32_256x512x16_on_kernel_59(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__137_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c51f5e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___230_device(
@@ -17258,7 +17258,7 @@ Klas_SPMM_g_spmm_f32_256x512x32_kernel_60(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__231_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -17392,7 +17392,7 @@ Klas_SPMM_g_spmm_f32_256x512x32_kernel_60(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__183_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__517976_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___233_device(
@@ -17494,7 +17494,7 @@ Klas_SPMM_g_spmm_f32_256x512x32_on_kernel_61(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__234_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -17628,7 +17628,7 @@ Klas_SPMM_g_spmm_f32_256x512x32_on_kernel_61(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__183_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__517976_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___236_device(
@@ -17729,7 +17729,7 @@ Klas_SPMM_g_spmm_f32_256x512x64_kernel_62(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__237_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 63) - tid) / 64);
-        Kuiper_Sparse_Common_foreach__9_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__770b2e_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -17863,7 +17863,7 @@ Klas_SPMM_g_spmm_f32_256x512x64_kernel_62(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__12_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__983a3f_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___239_device(
@@ -17964,7 +17964,7 @@ Klas_SPMM_g_spmm_f32_256x512x64_on_kernel_63(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__240_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 63) - tid) / 64);
-        Kuiper_Sparse_Common_foreach__9_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__770b2e_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -18098,7 +18098,7 @@ Klas_SPMM_g_spmm_f32_256x512x64_on_kernel_63(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__12_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__983a3f_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___242_device(
@@ -18199,7 +18199,7 @@ Klas_SPMM_g_spmm_f32_512x64x16_kernel_64(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__243_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -18333,7 +18333,7 @@ Klas_SPMM_g_spmm_f32_512x64x16_kernel_64(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__114_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__60f413_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___245_device(
@@ -18434,7 +18434,7 @@ Klas_SPMM_g_spmm_f32_512x64x16_on_kernel_65(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__246_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -18568,7 +18568,7 @@ Klas_SPMM_g_spmm_f32_512x64x16_on_kernel_65(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__114_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__60f413_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___248_device(
@@ -18669,7 +18669,7 @@ Klas_SPMM_g_spmm_f32_512x128x16_kernel_66(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__249_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -18803,7 +18803,7 @@ Klas_SPMM_g_spmm_f32_512x128x16_kernel_66(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__121_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__4ab11e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___251_device(
@@ -18904,7 +18904,7 @@ Klas_SPMM_g_spmm_f32_512x128x16_on_kernel_67(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__252_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -19038,7 +19038,7 @@ Klas_SPMM_g_spmm_f32_512x128x16_on_kernel_67(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__121_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__4ab11e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___254_device(
@@ -19139,7 +19139,7 @@ Klas_SPMM_g_spmm_f32_512x128x32_kernel_68(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__255_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -19273,7 +19273,7 @@ Klas_SPMM_g_spmm_f32_512x128x32_kernel_68(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__157_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__944256_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___257_device(
@@ -19374,7 +19374,7 @@ Klas_SPMM_g_spmm_f32_512x128x32_on_kernel_69(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__258_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -19508,7 +19508,7 @@ Klas_SPMM_g_spmm_f32_512x128x32_on_kernel_69(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__157_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__944256_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___260_device(
@@ -19610,7 +19610,7 @@ Klas_SPMM_g_spmm_f32_512x256x16_kernel_70(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__261_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -19744,7 +19744,7 @@ Klas_SPMM_g_spmm_f32_512x256x16_kernel_70(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__129_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__1e2b33_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___263_device(
@@ -19846,7 +19846,7 @@ Klas_SPMM_g_spmm_f32_512x256x16_on_kernel_71(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__264_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -19980,7 +19980,7 @@ Klas_SPMM_g_spmm_f32_512x256x16_on_kernel_71(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__129_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__1e2b33_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___266_device(
@@ -20081,7 +20081,7 @@ Klas_SPMM_g_spmm_f32_512x256x32_kernel_72(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__267_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -20215,7 +20215,7 @@ Klas_SPMM_g_spmm_f32_512x256x32_kernel_72(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__170_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7dff61_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___269_device(
@@ -20316,7 +20316,7 @@ Klas_SPMM_g_spmm_f32_512x256x32_on_kernel_73(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__270_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -20450,7 +20450,7 @@ Klas_SPMM_g_spmm_f32_512x256x32_on_kernel_73(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__170_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__7dff61_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___272_device(
@@ -20551,7 +20551,7 @@ Klas_SPMM_g_spmm_f32_512x256x64_kernel_74(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__273_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 63) - tid) / 64);
-        Kuiper_Sparse_Common_foreach__9_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__770b2e_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -20685,7 +20685,7 @@ Klas_SPMM_g_spmm_f32_512x256x64_kernel_74(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__220_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__ae7d34_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___275_device(
@@ -20786,7 +20786,7 @@ Klas_SPMM_g_spmm_f32_512x256x64_on_kernel_75(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__276_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 63) - tid) / 64);
-        Kuiper_Sparse_Common_foreach__9_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__770b2e_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -20920,7 +20920,7 @@ Klas_SPMM_g_spmm_f32_512x256x64_on_kernel_75(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__220_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__ae7d34_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___278_device(
@@ -21023,7 +21023,7 @@ Klas_SPMM_g_spmm_f32_512x512x16_kernel_76(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__279_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -21157,7 +21157,7 @@ Klas_SPMM_g_spmm_f32_512x512x16_kernel_76(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__137_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c51f5e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___281_device(
@@ -21260,7 +21260,7 @@ Klas_SPMM_g_spmm_f32_512x512x16_on_kernel_77(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__282_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 15) - tid) / 16);
-        Kuiper_Sparse_Common_foreach__112_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__ad8740_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -21394,7 +21394,7 @@ Klas_SPMM_g_spmm_f32_512x512x16_on_kernel_77(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__137_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__c51f5e_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___284_device(
@@ -21496,7 +21496,7 @@ Klas_SPMM_g_spmm_f32_512x512x32_kernel_78(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__285_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -21630,7 +21630,7 @@ Klas_SPMM_g_spmm_f32_512x512x32_kernel_78(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__183_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__517976_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___287_device(
@@ -21732,7 +21732,7 @@ Klas_SPMM_g_spmm_f32_512x512x32_on_kernel_79(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__288_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 31) - tid) / 32);
-        Kuiper_Sparse_Common_foreach__155_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__935863_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -21866,7 +21866,7 @@ Klas_SPMM_g_spmm_f32_512x512x32_on_kernel_79(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__183_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__517976_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___290_device(
@@ -21967,7 +21967,7 @@ Klas_SPMM_g_spmm_f32_512x512x64_kernel_80(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__291_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 63) - tid) / 64);
-        Kuiper_Sparse_Common_foreach__9_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__770b2e_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -22101,7 +22101,7 @@ Klas_SPMM_g_spmm_f32_512x512x64_kernel_80(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__12_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__983a3f_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___293_device(
@@ -22202,7 +22202,7 @@ Klas_SPMM_g_spmm_f32_512x512x64_on_kernel_81(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__294_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 63) - tid) / 64);
-        Kuiper_Sparse_Common_foreach__9_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__770b2e_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -22336,7 +22336,7 @@ Klas_SPMM_g_spmm_f32_512x512x64_on_kernel_81(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__12_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__983a3f_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___296_device(
@@ -22381,7 +22381,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__297_device(
     Kuiper_For_for_loop___297_device(tmp, tmp1, tmp2, tmp3);
 }
 
-__device__ static void Kuiper_For_for_loop___298_device(
+__device__ static void Kuiper_For_for_loop___fdddcb_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2)
 {
     uint32_t i = 0;
@@ -22393,11 +22393,11 @@ __device__ static void Kuiper_For_for_loop___298_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__298_device(
+__device__ static void Kuiper_Sparse_Common_foreach__f5e216_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3)
 {
     (void) tmp3;
-    Kuiper_For_for_loop___298_device(tmp, tmp1, tmp2);
+    Kuiper_For_for_loop___fdddcb_device(tmp, tmp1, tmp2);
 }
 
 __device__ static void Kuiper_For_for_loop___299_device(
@@ -22424,7 +22424,7 @@ __device__ static void Kuiper_Sparse_Common_foreach__299_device(
     Kuiper_For_for_loop___299_device(tmp, tmp1, tmp2, tmp3, tmp4, tmp5);
 }
 
-__device__ static void Kuiper_For_for_loop___300_device(
+__device__ static void Kuiper_For_for_loop___ff6dfb_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
     uint32_t i = 0;
@@ -22432,7 +22432,7 @@ __device__ static void Kuiper_For_for_loop___300_device(
         uint32_t __anf0 = i;
         uint32_t off = (tmp3 + ((__anf0 * 128) * 4));
         if (off < tmp) {
-            Kuiper_Sparse_Common_foreach__13_device(
+            Kuiper_Sparse_Common_foreach__fa09d1_device(
                 tmp, tmp1, tmp2, tmp4, __anf0, off);
         }
         uint32_t __anf01 = i;
@@ -22440,10 +22440,10 @@ __device__ static void Kuiper_For_for_loop___300_device(
     }
 }
 
-__device__ static void Kuiper_Sparse_Common_foreach__300_device(
+__device__ static void Kuiper_Sparse_Common_foreach__0827c2_device(
     uint32_t tmp, float *tmp1, uint32_t tmp2, uint32_t tmp3, float *tmp4)
 {
-    Kuiper_For_for_loop___300_device(tmp, tmp1, tmp2, tmp3, tmp4);
+    Kuiper_For_for_loop___ff6dfb_device(tmp, tmp1, tmp2, tmp3, tmp4);
 }
 
 /* hoisted by the Custard Kuiper rule */
@@ -22478,7 +22478,7 @@ Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
         Kuiper_Sparse_Common_foreach__297_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 127) - tid) / 128);
-        Kuiper_Sparse_Common_foreach__298_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__f5e216_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -22613,7 +22613,7 @@ Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__300_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__0827c2_device(cols, gC, m_idx, n_idx, out);
 }
 
 __device__ static void Kuiper_For_for_loop___301_device(
@@ -22714,7 +22714,7 @@ Klas_SPMM_g_spmm_f32_512x512x128_on_kernel_83(uint32_t *row_indices,
         Kuiper_Sparse_Common_foreach__302_device(gA, tid, sh._2._1, ri_);
         __syncthreads();
         uint32_t to_ = ((((ri - ri_) + 127) - tid) / 128);
-        Kuiper_Sparse_Common_foreach__298_device(tid, sh._1, ri, to_);
+        Kuiper_Sparse_Common_foreach__f5e216_device(tid, sh._1, ri, to_);
         __syncthreads();
         if (n_idx < cols) {
             uint32_t k = 0;
@@ -22849,7 +22849,7 @@ Klas_SPMM_g_spmm_f32_512x512x128_on_kernel_83(uint32_t *row_indices,
             k_2 = (k_2 + 1);
         }
     }
-    Kuiper_Sparse_Common_foreach__300_device(cols, gC, m_idx, n_idx, out);
+    Kuiper_Sparse_Common_foreach__0827c2_device(cols, gC, m_idx, n_idx, out);
 }
 
 void Klas_SPMM_spmm_u32(uint32_t rows, uint32_t shared, uint32_t cols,

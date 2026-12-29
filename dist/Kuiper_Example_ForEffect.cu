@@ -7,7 +7,7 @@ static void Kuiper_For_for_loop___uint_to_t(uint32_t *tmp, uint32_t tmp1)
 {
     uint32_t i = 0;
     while (i < 10) {
-        tmp[0] = (tmp[0] + tmp1);
+        *tmp = (*tmp + tmp1);
         uint32_t __anf0 = i;
         i = (__anf0 + 1);
     }
