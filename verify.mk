@@ -3,6 +3,7 @@ include .common.mk
 
 all: verify-all
 all: extract-all
+all: check-no-admits
 
 minimal: verify-minimal
 minimal: extract-minimal
@@ -29,11 +30,31 @@ endif
 .DELETE_ON_ERROR:
 MAKEFLAGS += --no-builtin-rules
 
-KRML_EXE  := $(CURDIR)/inst/bin/krml
+# FSTAR_EXE, set in the environment or on the command line, selects an F*
+# installation to use as it is: Kuiper's makefiles then neither download nor
+# build F* (inst/ is left alone).  Otherwise F* is the one in inst/, managed
+# below.
+ifeq ($(origin FSTAR_EXE),undefined)
 FSTAR_EXE := $(CURDIR)/inst/bin/fstar.exe
+else
+CUSTOM_FSTAR := 1
+override FSTAR_EXE := $(shell command -v '$(FSTAR_EXE)')
+ifeq ($(FSTAR_EXE),)
+$(error FSTAR_EXE: fstar.exe not found)
+endif
+override FSTAR_EXE := $(abspath $(FSTAR_EXE))
+endif
 
 export FSTAR_EXE
-export KRML_EXE
+
+# The C compiler fstar.exe builds the extraction plugin with.  Left to itself
+# it runs the one recorded where it was built, e.g. clang-21 for a nightly,
+# which is rarely installed here (FStarLang/FStar#5051).
+ifeq ($(origin FSTAR_CC),undefined)
+ifneq ($(shell command -v clang),)
+export FSTAR_CC := clang
+endif
+endif
 
 # Hack to print a newline in the $(error ...)
 define newline
@@ -43,57 +64,88 @@ endef
 
 # In a binary package (see scripts/mk-package.sh) the toolchain (inst/), the
 # Kuiper checked files (obj/), and the extraction plugin all ship prebuilt, and
-# the FStar/karamel submodules are absent. The `.packaged` marker file disables
+# there is no F* source tree. The `.packaged` marker file disables
 # the rules below that would otherwise try to (re)build them from source. The
 # accompanying touch files ship in the package and are already up to date, so
 # these no-op recipes never actually run unless a source becomes newer.
 PACKAGED := $(wildcard .packaged)
 
-ifeq ($(PACKAGED),)
+# The F* commit Kuiper is pinned to.  F* is not a submodule: the default build
+# downloads that commit's nightly binary package, and the targets that need
+# F*'s source (FSTAR_FROM_SOURCE=1, lint-fstar, depgraph) clone it into FStar/
+# on demand.  An existing FStar/ is used as it is, whatever its commit, so that
+# it can carry an F* change being tested.
+FSTAR_PIN := $(shell tr -d '[:space:]' < fstar-commit 2>/dev/null)
+FSTAR_REPO ?= https://github.com/FStarLang/FStar
 
 FStar/Makefile:
-	$(error $@ not found${newline}Run `git submodule init && git submodule update` if you haven't)
-karamel/Makefile:
-	$(error $@ not found${newline}Run `git submodule init && git submodule update` if you haven't)
+	$(call msg,"CLONE","FStar $(FSTAR_PIN)")
+	$(Q)rm -rf FStar.tmp
+	$(Q)git clone -q --filter=blob:none --no-checkout $(FSTAR_REPO) FStar.tmp
+	$(Q)git -C FStar.tmp checkout -q --detach $(FSTAR_PIN)
+	$(Q)mv FStar.tmp FStar
+
+ifneq ($(CUSTOM_FSTAR),)
+
+.fstar.src.touch .fstar.touch:
+	@touch $@
+
+else ifeq ($(PACKAGED),)
+
+# By default F* is not built: inst/ gets F*'s nightly binary package for the
+# commit pinned in fstar-commit (scripts/get-fstar-nightly.sh), and is
+# replaced when the pin moves.  FSTAR_FROM_SOURCE=1 builds the F* source tree
+# in FStar/ instead, which needs OCaml, and is what a pin without a nightly
+# (an F* change being tested, say) needs.
+ifeq ($(FSTAR_FROM_SOURCE),)
 
 .fstar.src.touch: .force
 	[ -f $@ ] || touch $@
+	$(FSTAR_EXE) --version 2>/dev/null | grep -q "^commit=$(FSTAR_PIN)" || touch $@
+
+.fstar.touch: .fstar.src.touch
+	@echo FSTAR
+	./scripts/get-fstar-nightly.sh
+	@touch $@
+
+else
+
+.fstar.src.touch: FStar/Makefile .force
+	[ -f $@ ] || touch $@
 	find FStar/ -type f -newer $@ -exec touch $@ \; -quit
 
+# F*'s `make install` does not install the Cherry compiler (the default) and
+# fails on a clean tree (FStarLang/FStar#5049); __do-install-stage3, which F*'s
+# packages use, does.  Kuiper needs no karamel, the only other thing it adds.
 .fstar.touch: .fstar.src.touch
 	@echo FSTAR
 	git -C FStar submodule init
 	git -C FStar submodule update
 	$(MAKE) -C FStar ADMIT=1
-	$(MAKE) -C FStar ADMIT=1 PREFIX=$(CURDIR)/inst install
+	$(MAKE) -C FStar ADMIT=1 PREFIX=$(CURDIR)/inst __do-install-stage3
 	@touch .fstar.src.touch # building will change files
 	@touch $@
 
-.krml.src.touch: .force
-	[ -f $@ ] || touch $@
-	find karamel -type f -newer $@ -exec touch $@ \; -quit
-
-.krml.touch: .fstar.touch # Make sure we reinstall after installing F*, since it also install a krml binary
-.krml.touch: .krml.src.touch karamel/Makefile
-	@echo KRML
-	@# karamel needs builtin rules which we disable, so clear MAKEFLAGS but still set -j
-	$(MAKE) MAKEFLAGS=-j$(shell $(nproc)) -C karamel ADMIT=1 LOWSTAR=false
-	$(MAKE) MAKEFLAGS=-j$(shell $(nproc)) -C karamel LOWSTAR=false PREFIX=$(CURDIR)/inst install
-	@touch .krml.src.touch # building will change files
-	@touch $@
+endif
 
 else
 
 # Package mode: the toolchain and plugin are prebuilt and their touch files ship
 # with the package. Provide trivial recipes so that if make ever considers these
-# targets it simply refreshes the marker instead of rebuilding from submodules.
-.fstar.src.touch .fstar.touch .krml.src.touch .krml.touch:
+# targets it simply refreshes the marker instead of rebuilding from source.
+.fstar.src.touch .fstar.touch:
 	@touch $@
 
 endif
 
+# Which F* is in use, so that the plugin is rebuilt when switching between F*s
+# (FSTAR_EXE, the nightly, a source build), even when no touch file moves.
+.fstar.id: .fstar.touch .force
+	@id="$(FSTAR_EXE) $$($(FSTAR_EXE) --version | tr '\n' ' ')"; \
+	[ "$$id" = "$$(cat $@ 2>/dev/null)" ] || echo "$$id" > $@
+
 .PHONY: prepare
-prepare: .fstar.touch .krml.touch .plugin.touch $(CLANG_FORMAT)
+prepare: .fstar.touch .plugin.touch $(CLANG_FORMAT)
 
 AUTOGEN_SCRIPTS := $(shell find src -name '*.fst.sh')
 AUTOGEND := $(patsubst %.fst.sh,%.fst,$(AUTOGEN_SCRIPTS))
@@ -149,43 +201,13 @@ FSTAR = $(RAMON) $(FSTAR_EXE)						\
 	--include $(abspath src)					\
 	$(FSTAR_FLAGS)
 
-KOTHERFLAGS += $(KO)
-
-KRML_FLAGS :=
-KRML_FLAGS += -add-early-include '<kuiper.h>'
-KRML_FLAGS += -fc++-compat
-KRML_FLAGS += -fcast-allocations
-KRML_FLAGS += -skip-compilation
-KRML_FLAGS += -skip-makefiles
-KRML_FLAGS += -faggressive-inlining
-KRML_FLAGS += -fauto-for-loops
-KRML_FLAGS += -fnoshort-enums
-KRML_FLAGS += -cuda
-KRML_FLAGS += -dbacktrace
-KRML_FLAGS += $(if $(V),-verbose,-silent)
-KRML_FLAGS += -drop Prims
-KRML_FLAGS += -minimal
-KRML_FLAGS += -header /dev/null
-KRML_FLAGS += -warn-error @6 # VLA
-KRML_FLAGS += -warn-error -2@4-10@18
-KRML_FLAGS += $(KOTHERFLAGS)
-
-KRML := $(RAMON) $(KRML_EXE) $(KRML_FLAGS)
-
-# 2: unimplemented function (we trick krml into extracting macros, and we cannot give a prototype)
-# 4: type error / malformed input; krml usually skips the decl, we fail hard
-# 10: do not warn about -drop being deprecated (though we should use -bundle instead)
-# Warning 18: After bundling, two C files are named XXX
-
 # This sandwich is needed so all is the first rule (and not
 # something in the include), and verify-all can refer to ALL_CHECKED_FILES,
 # which is empty before including .depend. Sigh.
 ifneq ($(MAKECMDGOALS),clean)
 ifneq ($(MAKECMDGOALS),echo-fstar)
-ifneq ($(MAKECMDGOALS),echo-krml)
 ifneq ($(MAKECMDGOALS),.fstar.touch)
 include .depend
-endif
 endif
 endif
 endif
@@ -207,12 +229,12 @@ $(CACHEDIR)/%.checked: | .fstar.touch
 	$(Q)$(FSTAR) --already_cached '*' -c $< -o $@
 	@touch -c $@
 
-# Without .cmxs extension
-PLUGIN=extraction/dune/_build/default/kuiper_extr
+# Without its extension: .so for a Cherry fstar.exe, .cmxs for an OCaml one.
+PLUGIN=extraction/out/KuiperCustard
 
 ifeq ($(PACKAGED),)
-.plugin.touch: .fstar.touch $(shell find extraction -type f)
-	+$(MAKE) -C extraction build
+.plugin.touch: .fstar.id $(shell find extraction -type f)
+	+$(MAKE) -C extraction build FSTAR_EXE=$(FSTAR_EXE)
 	touch $@
 else
 # Package mode: the plugin ships prebuilt; its touch file is already up to date.
@@ -224,68 +246,29 @@ endif
 echo-fstar:
 	@echo $(FSTAR)
 
-.PHONY: echo-krml
-echo-krml:
-	@echo $(KRML)
-
 .depend: $(ROOTS) .fstar.touch
 	$(call msg,"DEPEND",$@)
-	$(Q)$(FSTAR) --codegen KrmlC --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' --dep full $(ROOTS) -o $@
+	$(Q)$(FSTAR) --codegen C --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' --dep full $(ROOTS) -o $@
 
 depgraph: depend.pdf
-depend.pdf: .depend .force
+depend.pdf: .depend FStar/Makefile .force
 	$(call msg, "DEPEND GRAPH", $(SRC))
-	$(FSTAR) --dep graph --codegen KrmlC --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' $(ROOTS) $(DEPFLAGS) -o .depend.graph
+	$(FSTAR) --dep graph --codegen C --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' $(ROOTS) $(DEPFLAGS) -o .depend.graph
 	./FStar/.scripts/simpl_graph.py .depend.graph > .depend.simpl
 	# Tweak ratio
 	$(sed) -i 's/^digraph{/& ratio=1;/' .depend.simpl
 	dot -Tpdf -o $@ .depend.simpl
 	echo "Wrote $@"
 
-# Extraction goes through Custard, F*'s whole-program extractor, with its
-# karamel backend: the program reachable from $(MOD) is written to a single
-# .krml file (whose module is called Custard), with Kuiper's own primitives
-# (kernel launches, CUDA memory operations, floats, tensor cores...)
-# translated by the rules in the plugin.
-CUSTARD_FLAGS :=
-CUSTARD_FLAGS += --codegen KrmlC
-CUSTARD_FLAGS += --custard_sizet_width 32 # SizeT.t is uint32_t
-CUSTARD_FLAGS += --custard_norm_budget 1000000000
-CUSTARD_FLAGS += --warn_error @381 # a rule with the wrong arity
-CUSTARD_FLAGS += --load_cmxs $(PLUGIN)
-
-# F*'s dependency analysis has no rules for Custard's output.  A .krml
-# depends on its entry module's checked file (found by the same renaming as
-# MOD), on the plugin, and, since Custard inlines across modules and so reads
-# the implementation of everything reachable (not just the interfaces the
-# entry module's checked file depends on), on every implementation's checked
-# file.  (The filter must live in a variable: a % in a pattern rule's
-# prerequisites would be replaced by the stem.)
-ALL_IMPL_CHECKED_FILES = $(filter $(CACHEDIR)/%.fst.checked,$(ALL_CHECKED_FILES))
-.SECONDEXPANSION:
-$(OUTDIR)/%.krml: MOD=$(subst _,.,$(basename $(notdir $@)))
-$(OUTDIR)/%.krml: $(CACHEDIR)/$$(subst _,.,$$*).fst.checked $$(ALL_IMPL_CHECKED_FILES) .plugin.touch | .fstar.touch
-	@# Stupid renaming!
-	$(call msg,"EXTRACT")
-	$(Q)$(FSTAR) $(CUSTARD_FLAGS) --already_cached '*' --custard_entry_module $(MOD) -o $@ $<
-
-# Turning something like obj/Kuiper_DotProduct2.krml into Kuiper_DotProduct2.{cu,h}
-$(OUTDIR)/pre/%.cu $(OUTDIR)/pre/%.h &: NAME=$(basename $(notdir $<))
-$(OUTDIR)/pre/%.cu $(OUTDIR)/pre/%.h &: $(OUTDIR)/%.krml .krml.touch
-	$(call msg,"KRML")
-	# Output into pre/
-	$(KRML) -bundle "Custard=*[rename=$(NAME)]" -tmpdir $(OUTDIR)/pre/ $<
-
 # Postprocess via sed and generate the actual target
 # Do NOT use a wildcard without an extension or this can match
 # objects files and whatnot.
-$(OUTDIR)/%.cu: $(OUTDIR)/pre/%.cu scripts/fixup.sed .clang-format $(CLANG_FORMAT)
-	$(sed) -f scripts/fixup.sed $< | \
-		$(CLANG_FORMAT) $(CLANG_FORMAT_FLAGS) --assume-filename=$@ | \
-		$(NORMALIZE_LEADING_BLANKS) > $@
-$(OUTDIR)/%.h: $(OUTDIR)/pre/%.h scripts/fixup.sed .clang-format $(CLANG_FORMAT)
-	$(sed) -f scripts/fixup.sed $< | \
-		$(CLANG_FORMAT) $(CLANG_FORMAT_FLAGS) --assume-filename=$@ | \
-		$(NORMALIZE_LEADING_BLANKS) > $@
+$(OUTDIR)/%.cu: $(OUTDIR)/pre/%.cu .clang-format $(CLANG_FORMAT)
+	$(call msg,"FORMAT")
+	$(Q)$(CLANG_FORMAT) $(CLANG_FORMAT_FLAGS) --assume-filename=$@ < $< > $@
+$(OUTDIR)/%.h: $(OUTDIR)/pre/%.h .clang-format $(CLANG_FORMAT)
+	$(call msg,"FORMAT")
+	$(Q)$(CLANG_FORMAT) $(CLANG_FORMAT_FLAGS) --assume-filename=$@ < $< > $@
 
 include nvcc.mk
+include custard.mk

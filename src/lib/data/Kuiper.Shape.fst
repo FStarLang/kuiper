@@ -127,6 +127,21 @@ let rec bring_forward_commute2 (#n:nat) (i : natlt n) (d : shape n)
         let hh, tt = idx <: szlt (d @! 0) & conc (modulo_i (i-1) ts) in
         bring_forward_commute2 (i-1) ts j tt
 
+(* [conc d], computed from the concrete shape instead.  Extraction erases the
+shape [t] that [CCons] stores, so a tuple typed [szlt h & conc t] from a match
+on [cd] cannot have its type computed; [cconc ct] can, [ct] being a value. *)
+inline_for_extraction noextract
+let rec cconc (#r : erased nat) (#d : shape r) (cd : cshape d) : Type0 =
+  match cd with
+  | CNil -> unit
+  | CCons #_ #h _ ct -> szlt h & cconc ct
+
+let rec cconc_eq (#r : erased nat) (#d : shape r) (cd : cshape d)
+  : Lemma (cconc cd == conc d)
+  = match cd with
+    | CNil -> ()
+    | CCons _ ct -> cconc_eq ct
+
 [@@strict_on_arguments [2]]
 inline_for_extraction noextract
 let rec cunflatten
@@ -142,7 +157,9 @@ let rec cunflatten
     | CCons #_ #h ch #t ct ->
       let major : szlt h          = x /^ csizeof ct in
       let minor : szlt (sizeof t) = x %^ csizeof ct in
-      ((major, cunflatten ct minor) <: (szlt h & conc t))
+      let rest : cconc ct = cconc_eq ct; cunflatten ct minor in
+      cconc_eq cd;
+      ((major, rest) <: (szlt h & cconc ct))
 
 [@@strict_on_arguments [2]]
 inline_for_extraction noextract

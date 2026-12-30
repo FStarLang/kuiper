@@ -39,4 +39,26 @@ static __host__ __device__ __forceinline__ bool kpr_bf16_bit_eq(
     return __bfloat16_as_ushort(x) == __bfloat16_as_ushort(y);
 }
 
+/* IEEE negation: flips the sign bit only, so it also negates zeros and NaNs. */
+static __host__ __device__ __forceinline__ float kpr_f32_neg(float x)
+{
+    return -x;
+}
+
+static __host__ __device__ __forceinline__ double kpr_f64_neg(double x)
+{
+    return -x;
+}
+
+static __host__ __device__ __forceinline__ __half kpr_f16_neg(__half x)
+{
+    return __ushort_as_half(__half_as_ushort(x) ^ 0x8000u);
+}
+
+static __host__ __device__ __forceinline__ __nv_bfloat16 kpr_bf16_neg(
+    __nv_bfloat16 x)
+{
+    return __ushort_as_bfloat16(__bfloat16_as_ushort(x) ^ 0x8000u);
+}
+
 #endif

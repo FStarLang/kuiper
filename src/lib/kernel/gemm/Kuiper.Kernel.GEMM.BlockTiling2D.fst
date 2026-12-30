@@ -1236,8 +1236,8 @@ fn kf_compute
   assert pure (SZ.v mrow == SZ.v bid / (SZ.v n / SZ.v bn));
   assert pure (SZ.v mcol == SZ.v bid % (SZ.v n / SZ.v bn));
 
-  let threadRow = tid /^ (bn/^tn);
-  let threadCol = tid %^ (bn/^tn);
+  let [@@@inline_let] (threadRow) = tid /^ (bn/^tn);
+  let [@@@inline_let] (threadCol) = tid %^ (bn/^tn);
   (* [tid < bm/tm * (bn/tn)] no longer yields [tid/(bn/tn) < bm/tm] for free. *)
   assert pure (SZ.v bn / SZ.v tn > 0);
   div_lt_bound (SZ.v tid) (SZ.v bn / SZ.v tn) (SZ.v bm / SZ.v tm);

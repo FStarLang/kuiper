@@ -7,18 +7,18 @@ module M = Kuiper.Float.Model
 module R = Kuiper.Float.Realops
 
 let t = M.value B.t
+let of_int (x:Int64.t) : t = { repr = B.of_int x; ideal = R.r_of_int x }
 let zero : t = { repr = B.zero; ideal = 0.0R }
 let one : t = { repr = B.one; ideal = 1.0R }
 let add (x y:t) : t = M.binary B.add R.r_add x y
 let mul (x y:t) : t = M.binary B.mul R.r_mul x y
 let lt (x y:t) = B.lt x.repr y.repr
 let lte (x y:t) = B.lte x.repr y.repr
-let eq (x y:t) = B.eq x.repr y.repr
+let ieee_eq (x y:t) = B.eq x.repr y.repr
 let bit_eq (x y:t) = B.bit_eq x.repr y.repr
 let neg (x:t) : t = M.unary B.neg R.r_neg x
 let sub (x y:t) : t = M.binary B.sub R.r_sub x y
 let div (x y:t) : t = M.binary B.div M.div x y
-let of_int (x:Int64.t) : t = { repr = B.of_int x; ideal = R.r_of_int x }
 let of_int_zero = let _ = B.of_int_zero in ()
 let of_int_one = let _ = B.of_int_one in ()
 let of_literal (x:string) : t = { repr = B.of_literal x; ideal = R.r_of_literal x }

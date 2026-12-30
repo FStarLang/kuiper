@@ -4,7 +4,13 @@ module Kuiper.Float64.Base
 
 open Kuiper.Floating.Base
 
-(* The semantic representation is hidden; it is not the native F* float type. *)
+(* The semantic representation is hidden; it is not the native F* float type.
+   Custard extracts it as the native binary64 type all the same: the record
+   behind it is never extracted, since clients only see this interface, and
+   [custard_float] maps this module's [zero], [one], [add], [sub], [mul],
+   [div], [lt], [lte], [ieee_eq], [of_int] and [of_literal] to native
+   operations.  The ideal component is ghost and has no runtime counterpart. *)
+[@@FStar.Attributes.custard_float 64]
 val t : Type0
 
 val zero : t
@@ -13,9 +19,18 @@ val add : t -> t -> t
 val mul : t -> t -> t
 val lt : t -> t -> bool
 val lte : t -> t -> bool
-val eq : t -> t -> bool
-inline_for_extraction let ieee_eq = eq
+(* Custard's float vocabulary spells IEEE equality [ieee_eq]; a bare [eq]
+   would fall through to an external symbol, so [ieee_eq] has to be the
+   declared name and [eq] the abbreviation. *)
+val ieee_eq : t -> t -> bool
+unfold let eq (x y : t) : bool = ieee_eq x y
+(* Not in Custard's float vocabulary: no C operator compares representations. *)
+[@@FStar.Attributes.custard_extern "kpr_f64_bit_eq";
+   FStar.Attributes.custard_c_header "kuiper/float_bits.h"]
 val bit_eq : t -> t -> bool
+(* Native unary minus, not subtraction from positive zero. *)
+[@@FStar.Attributes.custard_extern "kpr_f64_neg";
+   FStar.Attributes.custard_c_header "kuiper/float_bits.h"]
 val neg : t -> t
 val sub : t -> t -> t
 val div : t -> t -> t
@@ -28,7 +43,12 @@ val kind : t -> fkind
 val is_zero : t -> GTot bool
 val bits : t -> GTot int
 
+[@@FStar.Attributes.custard_extern "DBL_MAX";
+   FStar.Attributes.custard_c_header "float.h"]
 val largest : t
+
+[@@FStar.Attributes.custard_extern "INFINITY";
+   FStar.Attributes.custard_c_header "math.h"]
 val infinity : t
 
 val kind_one      : squash (kind one == Finite)
@@ -155,6 +175,8 @@ val infinity_val_spec : (x : t) ->
           (ensures lte x infinity)
           [SMTPat (lte x infinity)]
 
+[@@FStar.Attributes.custard_extern "fmax";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val fmax : t -> t -> t
 
 val fmax_spec : (x : t) -> (y : t) ->
@@ -162,6 +184,8 @@ val fmax_spec : (x : t) -> (y : t) ->
           (ensures eq (fmax x y) (if lt x y then y else x))
           [SMTPat (fmax x y)]
 
+[@@FStar.Attributes.custard_extern "exp";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val fexp : t -> t
 
 (* Trusted CUDA exp special values, separate from real approximation. *)
@@ -173,31 +197,87 @@ val exp_special_values (x : t)
        (NaN? (kind x) ==> NaN? (kind (fexp x)))))
       [SMTPat (fexp x)]
 
+[@@FStar.Attributes.custard_extern "log";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val flog : t -> t
+[@@FStar.Attributes.custard_extern "expm1";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val fexpm1 : t -> t
+[@@FStar.Attributes.custard_extern "log1p";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val flog1p : t -> t
+[@@FStar.Attributes.custard_extern "sqrt";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val sqrt : t -> t
+[@@FStar.Attributes.custard_extern "rsqrt";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val rsqrt : t -> t
+[@@FStar.Attributes.custard_extern "sin";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val sin : t -> t
+[@@FStar.Attributes.custard_extern "cos";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val cos : t -> t
+[@@FStar.Attributes.custard_extern "tan";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val tan : t -> t
+[@@FStar.Attributes.custard_extern "asin";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val asin : t -> t
+[@@FStar.Attributes.custard_extern "acos";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val acos : t -> t
+[@@FStar.Attributes.custard_extern "atan";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val atan : t -> t
+[@@FStar.Attributes.custard_extern "sinh";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val sinh : t -> t
+[@@FStar.Attributes.custard_extern "cosh";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val cosh : t -> t
+[@@FStar.Attributes.custard_extern "tanh";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val tanh : t -> t
+[@@FStar.Attributes.custard_extern "ceil";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val ceil : t -> t
+[@@FStar.Attributes.custard_extern "floor";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val floor : t -> t
+[@@FStar.Attributes.custard_extern "round";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val round : t -> t
+[@@FStar.Attributes.custard_extern "fabs";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val fabs : t -> t
+[@@FStar.Attributes.custard_extern "erf";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val erf : t -> t
+[@@FStar.Attributes.custard_extern "log2";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val log2 : t -> t
+[@@FStar.Attributes.custard_extern "log10";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val log10 : t -> t
+[@@FStar.Attributes.custard_extern "exp2";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val exp2 : t -> t
+[@@FStar.Attributes.custard_extern "pow";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val pow : t -> t -> t
+[@@FStar.Attributes.custard_extern "atan2";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val atan2 : t -> t -> t
+[@@FStar.Attributes.custard_extern "fmin";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val fmin : t -> t -> t
+[@@FStar.Attributes.custard_extern "fmod";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val fmod : t -> t -> t
+[@@FStar.Attributes.custard_extern "copysign";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val copysign : t -> t -> t
+[@@FStar.Attributes.custard_extern "fma";
+   FStar.Attributes.custard_c_header "kuiper/math.h"]
 val fma : t -> t -> t -> t

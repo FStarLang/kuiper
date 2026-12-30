@@ -140,14 +140,14 @@ fn kf
   let mcol = kb_rem bid num_n_tiles (n / bn);
   assert pure (SZ.v mcol == SZ.v bid % (SZ.v n / SZ.v bn));
   assert pure (mcol < n / bn);
-  let wid = tid /^ warp_size;
+  let [@@@inline_let] (wid) = tid /^ warp_size;
   assert pure (SZ.v wid == SZ.v tid / warp_size);
-  let nwc = bn /^ (wn *^ tn);
+  let [@@@inline_let] (nwc) = bn /^ (wn *^ tn);
   assert pure (SZ.v nwc == SZ.v bn / (SZ.v wn * SZ.v tn));
-  let warpRow : szlt (bm / (wm * tm)) = wid /^ nwc;
+  let [@@@inline_let] (warpRow) : szlt (bm / (wm * tm)) = wid /^ nwc;
   assert pure (SZ.v warpRow == (SZ.v tid / warp_size) /
                  (SZ.v bn / (SZ.v wn * SZ.v tn)));
-  let warpCol : szlt (bn / (wn * tn)) = kb_rem wid nwc (bn / (wn * tn));
+  let [@@@inline_let] (warpCol) : szlt (bn / (wn * tn)) = kb_rem wid nwc (bn / (wn * tn));
   assert pure (SZ.v warpCol == (SZ.v tid / warp_size) %
                  (SZ.v bn / (SZ.v wn * SZ.v tn)));
 

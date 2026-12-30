@@ -4,14 +4,12 @@ module Klas.GEMM.TensorCore
 open Kuiper
 open Klas.GEMM.TensorCore.Inst
 
-let g_gemm_f16_f16_64x64x16_16x16x16 = specialize_gpu half half 64sz 64sz 16sz 16sz 16sz 16sz
-
 let g_gemm_f16_f16_32x32x32_32x8x16 = specialize_gpu half half 32sz 32sz 32sz 32sz 8sz 16sz
 let g_gemm_f16_f16_32x32x32_8x32x16 = specialize_gpu half half 32sz 32sz 32sz 8sz 32sz 16sz
 
-let g_gemm_f16_f16_32x8x16_32x8x16 = specialize_gpu half half 32sz 8sz 16sz 32sz 8sz 16sz
+let g_gemm_f16_f16_32x8x32_32x8x16 = specialize_gpu half half 32sz 8sz 32sz 32sz 8sz 16sz
 
-let g_gemm_f16_f16_8x32x16_8x32x16 = specialize_gpu half half 32sz 32sz 32sz 8sz 32sz 16sz
+let g_gemm_f16_f16_8x32x32_8x32x16 = specialize_gpu half half 8sz 32sz 32sz 8sz 32sz 16sz
 
 // These instances are tested.
 let g_gemm_f16_f16_64x64x64_16x16x16 = specialize_gpu half half 64sz 64sz 64sz 16sz 16sz 16sz
