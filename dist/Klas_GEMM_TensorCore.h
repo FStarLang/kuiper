@@ -4,19 +4,16 @@
 
 #include <kuiper.h>
 
-void Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x16_16x16x16(uint32_t rows,
-    uint32_t shared, uint32_t cols, half *gA, half *gB, half *gC);
-
 void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16(uint32_t rows,
     uint32_t shared, uint32_t cols, half *gA, half *gB, half *gC);
 
 void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16(uint32_t rows,
     uint32_t shared, uint32_t cols, half *gA, half *gB, half *gC);
 
-void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16(uint32_t rows,
+void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x32_32x8x16(uint32_t rows,
     uint32_t shared, uint32_t cols, half *gA, half *gB, half *gC);
 
-void Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16(uint32_t rows,
+void Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x32_8x32x16(uint32_t rows,
     uint32_t shared, uint32_t cols, half *gA, half *gB, half *gC);
 
 void Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16(uint32_t rows,
