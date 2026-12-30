@@ -1,9 +1,12 @@
 .configure.output
 /inst
+# F* source tree, cloned at the commit in fstar-commit when needed
+/FStar
 obj
 .depend*
 depend.pdf
 .*.touch
+.fstar.id
 dep.graph
 *.smt2
 
