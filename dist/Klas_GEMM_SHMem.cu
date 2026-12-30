@@ -87,7 +87,7 @@ __global__ static void Klas_GEMM_SHMem_g_matmul_f32_rrr_kernel_0(float *gA,
     float *gB, uint32_t kk, uint32_t tile, uint32_t nn, uint32_t k, uint32_t n,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
@@ -136,7 +136,7 @@ __global__ static void Klas_GEMM_SHMem_g_matmul_f64_rrr_kernel_1(double *gA,
     double *gB, uint32_t kk, uint32_t tile, uint32_t nn, uint32_t k, uint32_t n,
     double *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
@@ -185,7 +185,7 @@ __global__ static void Klas_GEMM_SHMem_g_matmul_u32_rrr_kernel_2(uint32_t *gA,
     uint32_t *gB, uint32_t kk, uint32_t tile, uint32_t nn, uint32_t k,
     uint32_t n, uint32_t *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
@@ -234,7 +234,7 @@ __global__ static void Klas_GEMM_SHMem_g_matmul_u64_rrr_kernel_3(uint64_t *gA,
     uint64_t *gB, uint32_t kk, uint32_t tile, uint32_t nn, uint32_t k,
     uint32_t n, uint64_t *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);
@@ -283,7 +283,7 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_SHMem_g_matmul_f32_tile32_rrr_kernel_4(float *gA, float *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
@@ -333,7 +333,7 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_SHMem_g_matmul_f64_tile32_rrr_kernel_5(double *gA, double *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, double *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
@@ -383,7 +383,7 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_SHMem_g_matmul_u32_tile32_rrr_kernel_6(uint32_t *gA, uint32_t *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, uint32_t *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
@@ -433,7 +433,7 @@ __global__ __launch_bounds__(1024) static void
 Klas_GEMM_SHMem_g_matmul_u64_tile32_rrr_kernel_7(uint64_t *gA, uint64_t *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, uint64_t *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);
@@ -483,7 +483,7 @@ __global__ __launch_bounds__(256) static void
 Klas_GEMM_SHMem_g_matmul_f32_tile16_rrr_kernel_8(float *gA, float *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
@@ -533,7 +533,7 @@ __global__ __launch_bounds__(256) static void
 Klas_GEMM_SHMem_g_matmul_f64_tile16_rrr_kernel_9(double *gA, double *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, double *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
@@ -583,7 +583,7 @@ __global__ __launch_bounds__(256) static void
 Klas_GEMM_SHMem_g_matmul_u32_tile16_rrr_kernel_10(uint32_t *gA, uint32_t *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, uint32_t *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
@@ -633,7 +633,7 @@ __global__ __launch_bounds__(256) static void
 Klas_GEMM_SHMem_g_matmul_u64_tile16_rrr_kernel_11(uint64_t *gA, uint64_t *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, uint64_t *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);
@@ -683,7 +683,7 @@ __global__ static void Klas_GEMM_SHMem_g_gemm_f32_rrr_kernel_12(float *gA,
     float *gB, uint32_t kk, uint32_t tile, uint32_t nn, uint32_t k, uint32_t n,
     float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
@@ -734,7 +734,7 @@ __global__ static void Klas_GEMM_SHMem_g_gemm_f64_rrr_kernel_13(double *gA,
     double *gB, uint32_t kk, uint32_t tile, uint32_t nn, uint32_t k, uint32_t n,
     double *gC, double beta, double alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
@@ -785,7 +785,7 @@ __global__ static void Klas_GEMM_SHMem_g_gemm_u32_rrr_kernel_14(uint32_t *gA,
     uint32_t *gB, uint32_t kk, uint32_t tile, uint32_t nn, uint32_t k,
     uint32_t n, uint32_t *gC, uint32_t beta, uint32_t alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
@@ -836,7 +836,7 @@ __global__ static void Klas_GEMM_SHMem_g_gemm_u64_rrr_kernel_15(uint64_t *gA,
     uint64_t *gB, uint32_t kk, uint32_t tile, uint32_t nn, uint32_t k,
     uint32_t n, uint64_t *gC, uint64_t beta, uint64_t alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);
@@ -888,7 +888,7 @@ Klas_GEMM_SHMem_g_gemm_f32_tile32_rrr_kernel_16(float *gA, float *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, float *gC, float beta,
     float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
@@ -941,7 +941,7 @@ Klas_GEMM_SHMem_g_gemm_f64_tile32_rrr_kernel_17(double *gA, double *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, double *gC, double beta,
     double alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
@@ -994,7 +994,7 @@ Klas_GEMM_SHMem_g_gemm_u32_tile32_rrr_kernel_18(uint32_t *gA, uint32_t *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, uint32_t *gC,
     uint32_t beta, uint32_t alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
@@ -1047,7 +1047,7 @@ Klas_GEMM_SHMem_g_gemm_u64_tile32_rrr_kernel_19(uint64_t *gA, uint64_t *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, uint64_t *gC,
     uint64_t beta, uint64_t alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);
@@ -1100,7 +1100,7 @@ Klas_GEMM_SHMem_g_gemm_f32_tile16_rrr_kernel_20(float *gA, float *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, float *gC, float beta,
     float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float *ar1 = (float *) (shmem_base + 0);
@@ -1153,7 +1153,7 @@ Klas_GEMM_SHMem_g_gemm_f64_tile16_rrr_kernel_21(double *gA, double *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, double *gC, double beta,
     double alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double *ar1 = (double *) (shmem_base + 0);
@@ -1206,7 +1206,7 @@ Klas_GEMM_SHMem_g_gemm_u32_tile16_rrr_kernel_22(uint32_t *gA, uint32_t *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, uint32_t *gC,
     uint32_t beta, uint32_t alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t *ar1 = (uint32_t *) (shmem_base + 0);
@@ -1259,7 +1259,7 @@ Klas_GEMM_SHMem_g_gemm_u64_tile16_rrr_kernel_23(uint64_t *gA, uint64_t *gB,
     uint32_t kk, uint32_t nn, uint32_t k, uint32_t n, uint64_t *gC,
     uint64_t beta, uint64_t alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint64_t *ar1 = (uint64_t *) (shmem_base + 0);

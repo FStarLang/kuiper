@@ -82,7 +82,7 @@ let rec elements (e:expr) : ML (list expr) =
 let die_ty (#a:Type) (want:string) (t:cty) : ML a =
   failwith ("KuiperCustard: expected " ^ want ^ ", got " ^ show t)
 
-let shmem_at_lid = "Kuiper.Externs.kpr_shmem_at"
+let shmem_base_lid = "Kuiper.Externs.kpr_shmem_base"
 
 (* One shared-memory request: [SHArray (Mksized (size, zero)) len].  The
    element *type* was erased from [SHArray], but the [sized] instance carries
@@ -103,27 +103,25 @@ let uconst (n:int) : expr =
 
 let u8buf : cty = TBuf (TInt (Unsigned, W8))
 
-(* The base of the block's dynamic shared memory: [KPR_SHMEM_AT(0)].  Called
+(* The base of the block's dynamic shared memory: [KPR_SHMEM_BASE].  Read
    once and bound to a name; every request is an offset from it. *)
 let shmem_base () : expr =
-  let f = mk (EQual ({ ns = ["Kuiper"; "Externs"];
-                       id = "kpr_shmem_at"; spec = None }, []))
-             (TArrow (usize, E_Pure, u8buf)) E_Pure in
-  mk (EApp (f, [uconst 0])) u8buf E_Pure
+  mk (EQual ({ ns = ["Kuiper"; "Externs"];
+               id = "kpr_shmem_base"; spec = None }, []))
+     u8buf E_Pure
 
 (* [base + off] bytes, cast to the element type.  Deliberately [BufSub] over a
-   bound base rather than a second [KPR_SHMEM_AT(off)] call: an [EOp] over a
-   variable is [Simplify.reeval], an [EApp] is not, and that predicate is what
-   decides whether the [c_shmems] pair built out of these can be substituted
-   into the match that destructures it.  A call per request leaves the pair in
-   the generated code; an offset per request lets it disappear. *)
+   bound base: an [EOp] over a variable is [Simplify.reeval], and that
+   predicate is what decides whether the [c_shmems] pair built out of these
+   can be substituted into the match that destructures it, so that the pair
+   disappears from the generated code. *)
 let shmem_at_base (base:expr) (off:expr) (elt:cty) : expr =
   let sub = mk (EOp ({ po_op = BufSub; po_ty = None }, [base; off])) u8buf E_Pure in
   mk (ECoerce (sub, TBuf elt)) (TBuf elt) E_Pure
 
 (* [c_shmems ds] is a type-level recursion over the descriptor list: one nested
    pair per request, ending in [unit].  The witness is a value of that shape,
-   one [KPR_SHMEM_AT] per request at consecutive byte offsets.
+   one [KPR_SHMEM_BASE + off] per request at consecutive byte offsets.
 
    [exp_ty] is the binder's *own* type, as Custard resolved [c_shmems ds].
    Reuse it rather than rebuilding it: each nested [tuple2] instance is
@@ -249,7 +247,7 @@ let launch (tys : list cty) (args : list expr) : ML expr =
     let inner = bind_idx (base + 1) "kpr_threadidx" inner in
     let inner = bind_idx base       "kpr_blockidx"  inner in
     (* Shared memory: the body destructures its handle as nested pairs, so the
-       witness is a value of that shape, one [KPR_SHMEM_AT] per request at
+       witness is a value of that shape, one [KPR_SHMEM_BASE + off] per request at
        consecutive byte offsets.  [smem] is the tot_bytes the launch must reserve. *)
     let descs = List.map parse_shmem (elements shmems) in
     let inner =
@@ -877,7 +875,7 @@ let _ =
 
   B.register_root (Ident.lid_of_str "Kuiper.Externs.vec_memcpy");
   B.register_root (Ident.lid_of_str "Kuiper.Externs.kpr_gpu_alloc");
-  B.register_root (Ident.lid_of_str shmem_at_lid);
+  B.register_root (Ident.lid_of_str shmem_base_lid);
   (* One launcher per capture count; all of them are the same variadic macro. *)
   B.register_root (Ident.lid_of_str kcall_lid);
   List.iter

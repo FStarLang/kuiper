@@ -6,7 +6,7 @@
 # Custard is a backend of F* itself, so there is no intermediate IR file and no
 # separate compiler run: one fstar.exe invocation per entry module produces the
 # .cu and its .h together.  The extraction rules that give Kuiper's primitives
-# their CUDA spelling (KPR_KCALL, KPR_SHMEM_AT, wmma::, the memcpy and
+# their CUDA spelling (KPR_KCALL, KPR_SHMEM_BASE, wmma::, the memcpy and
 # allocation intrinsics, ...) live in extraction/KuiperCustard.fst.
 
 CUSTARD_FLAGS += --codegen C

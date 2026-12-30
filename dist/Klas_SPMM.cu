@@ -2170,7 +2170,7 @@ __global__ __launch_bounds__(32) static void Klas_SPMM_spmm_u32_kernel_0(
     Kuiper_Sparse_Matrix_csr_matrix__uint32 gA, uint32_t cols, uint32_t *gB,
     uint32_t *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__uint32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__uint32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (uint32_t *) (shmem_base + 0),
@@ -2477,7 +2477,7 @@ __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -2783,7 +2783,7 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols,
     custard_f16 *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -3033,7 +3033,7 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols,
     custard_f16 *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -3302,7 +3302,7 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__bfloat16 gA, uint32_t cols,
     custard_bf16 *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__bfloat16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__bfloat16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_bf16 *) (shmem_base + 0),
@@ -3552,7 +3552,7 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__bfloat16 gA, uint32_t cols,
     custard_bf16 *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__bfloat16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__bfloat16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_bf16 *) (shmem_base + 0),
@@ -3856,7 +3856,7 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols,
     float *gB, custard_f16 *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -4095,7 +4095,7 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_on_kernel_7(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols,
     float *gB, custard_f16 *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -4386,7 +4386,7 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols,
     custard_bf16 *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -4636,7 +4636,7 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols,
     custard_bf16 *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -4938,7 +4938,7 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -5176,7 +5176,7 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_on_kernel_11(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -5474,7 +5474,7 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_kernel_12(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols,
     float *gB, custard_f16 *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -5782,7 +5782,7 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_kernel_13(
     Kuiper_Sparse_Matrix_csr_matrix__float16 gA, uint32_t cols, float *gB,
     custard_f16 *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float16_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (custard_f16 *) (shmem_base + 0),
@@ -6069,7 +6069,7 @@ Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -6343,7 +6343,7 @@ Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -6617,7 +6617,7 @@ Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -6891,7 +6891,7 @@ Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -7146,7 +7146,7 @@ Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -7379,7 +7379,7 @@ Klas_SPMM_g_spmm_f32_32x4x1_on_kernel_19(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -7612,7 +7612,7 @@ Klas_SPMM_g_spmm_f32_32x8x2_on_kernel_20(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -7845,7 +7845,7 @@ Klas_SPMM_g_spmm_f32_32x16x4_on_kernel_21(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -8078,7 +8078,7 @@ Klas_SPMM_g_spmm_f32_32x32x8_on_kernel_22(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -8311,7 +8311,7 @@ Klas_SPMM_g_spmm_f32_32x64x8_on_kernel_23(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -8586,7 +8586,7 @@ Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -8820,7 +8820,7 @@ Klas_SPMM_g_spmm_f32_64x64x16_on_kernel_25(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -9076,7 +9076,7 @@ Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -9310,7 +9310,7 @@ Klas_SPMM_g_spmm_f32_64x128x16_on_kernel_27(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -9566,7 +9566,7 @@ Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -9801,7 +9801,7 @@ Klas_SPMM_g_spmm_f32_64x256x16_on_kernel_29(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -10058,7 +10058,7 @@ Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -10294,7 +10294,7 @@ Klas_SPMM_g_spmm_f32_64x512x16_on_kernel_31(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -10530,7 +10530,7 @@ Klas_SPMM_g_spmm_f32_128x64x16_kernel_32(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -10765,7 +10765,7 @@ Klas_SPMM_g_spmm_f32_128x64x16_on_kernel_33(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -11000,7 +11000,7 @@ Klas_SPMM_g_spmm_f32_128x128x16_kernel_34(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -11235,7 +11235,7 @@ Klas_SPMM_g_spmm_f32_128x128x16_on_kernel_35(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -11511,7 +11511,7 @@ Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -11746,7 +11746,7 @@ Klas_SPMM_g_spmm_f32_128x128x32_on_kernel_37(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -11981,7 +11981,7 @@ Klas_SPMM_g_spmm_f32_128x256x16_kernel_38(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -12217,7 +12217,7 @@ Klas_SPMM_g_spmm_f32_128x256x16_on_kernel_39(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -12475,7 +12475,7 @@ Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -12710,7 +12710,7 @@ Klas_SPMM_g_spmm_f32_128x256x32_on_kernel_41(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -12945,7 +12945,7 @@ Klas_SPMM_g_spmm_f32_128x512x16_kernel_42(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -13182,7 +13182,7 @@ Klas_SPMM_g_spmm_f32_128x512x16_on_kernel_43(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -13441,7 +13441,7 @@ Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -13677,7 +13677,7 @@ Klas_SPMM_g_spmm_f32_128x512x32_on_kernel_45(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -13913,7 +13913,7 @@ Klas_SPMM_g_spmm_f32_256x64x16_kernel_46(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -14148,7 +14148,7 @@ Klas_SPMM_g_spmm_f32_256x64x16_on_kernel_47(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -14383,7 +14383,7 @@ Klas_SPMM_g_spmm_f32_256x128x16_kernel_48(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -14618,7 +14618,7 @@ Klas_SPMM_g_spmm_f32_256x128x16_on_kernel_49(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -14853,7 +14853,7 @@ Klas_SPMM_g_spmm_f32_256x128x32_kernel_50(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -15088,7 +15088,7 @@ Klas_SPMM_g_spmm_f32_256x128x32_on_kernel_51(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -15323,7 +15323,7 @@ Klas_SPMM_g_spmm_f32_256x256x16_kernel_52(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -15559,7 +15559,7 @@ Klas_SPMM_g_spmm_f32_256x256x16_on_kernel_53(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -15795,7 +15795,7 @@ Klas_SPMM_g_spmm_f32_256x256x32_kernel_54(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -16030,7 +16030,7 @@ Klas_SPMM_g_spmm_f32_256x256x32_on_kernel_55(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -16287,7 +16287,7 @@ Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -16522,7 +16522,7 @@ Klas_SPMM_g_spmm_f32_256x256x64_on_kernel_57(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -16757,7 +16757,7 @@ Klas_SPMM_g_spmm_f32_256x512x16_kernel_58(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -16994,7 +16994,7 @@ Klas_SPMM_g_spmm_f32_256x512x16_on_kernel_59(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -17231,7 +17231,7 @@ Klas_SPMM_g_spmm_f32_256x512x32_kernel_60(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -17467,7 +17467,7 @@ Klas_SPMM_g_spmm_f32_256x512x32_on_kernel_61(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -17703,7 +17703,7 @@ Klas_SPMM_g_spmm_f32_256x512x64_kernel_62(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -17938,7 +17938,7 @@ Klas_SPMM_g_spmm_f32_256x512x64_on_kernel_63(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -18173,7 +18173,7 @@ Klas_SPMM_g_spmm_f32_512x64x16_kernel_64(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -18408,7 +18408,7 @@ Klas_SPMM_g_spmm_f32_512x64x16_on_kernel_65(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -18643,7 +18643,7 @@ Klas_SPMM_g_spmm_f32_512x128x16_kernel_66(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -18878,7 +18878,7 @@ Klas_SPMM_g_spmm_f32_512x128x16_on_kernel_67(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -19113,7 +19113,7 @@ Klas_SPMM_g_spmm_f32_512x128x32_kernel_68(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -19348,7 +19348,7 @@ Klas_SPMM_g_spmm_f32_512x128x32_on_kernel_69(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -19583,7 +19583,7 @@ Klas_SPMM_g_spmm_f32_512x256x16_kernel_70(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -19819,7 +19819,7 @@ Klas_SPMM_g_spmm_f32_512x256x16_on_kernel_71(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -20055,7 +20055,7 @@ Klas_SPMM_g_spmm_f32_512x256x32_kernel_72(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -20290,7 +20290,7 @@ Klas_SPMM_g_spmm_f32_512x256x32_on_kernel_73(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -20525,7 +20525,7 @@ Klas_SPMM_g_spmm_f32_512x256x64_kernel_74(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -20760,7 +20760,7 @@ Klas_SPMM_g_spmm_f32_512x256x64_on_kernel_75(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -20995,7 +20995,7 @@ Klas_SPMM_g_spmm_f32_512x512x16_kernel_76(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -21232,7 +21232,7 @@ Klas_SPMM_g_spmm_f32_512x512x16_on_kernel_77(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -21469,7 +21469,7 @@ Klas_SPMM_g_spmm_f32_512x512x32_kernel_78(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -21705,7 +21705,7 @@ Klas_SPMM_g_spmm_f32_512x512x32_on_kernel_79(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -21941,7 +21941,7 @@ Klas_SPMM_g_spmm_f32_512x512x64_kernel_80(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -22176,7 +22176,7 @@ Klas_SPMM_g_spmm_f32_512x512x64_on_kernel_81(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -22452,7 +22452,7 @@ Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
     Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols, float *gB,
     float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),
@@ -22688,7 +22688,7 @@ Klas_SPMM_g_spmm_f32_512x512x128_on_kernel_83(uint32_t *row_indices,
     uint32_t rows, Kuiper_Sparse_Matrix_csr_matrix__float32 gA, uint32_t cols,
     float *gB, float *gC)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit sh =
         (FStar_Pervasives_Native_tuple2__float32_ptr_tuple2_uintsize_ptr_unit) {
             ._1 = (float *) (shmem_base + 0),

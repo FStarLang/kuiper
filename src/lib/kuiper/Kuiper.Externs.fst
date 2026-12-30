@@ -216,12 +216,11 @@ assume val kpr_blockidx : Kuiper.SizeT.t
    FStar.Attributes.custard_c_header "kuiper.h"]
 assume val kpr_threadidx : Kuiper.SizeT.t
 
-(* The base of the block's dynamic shared memory, plus a byte offset.  The
-   rule casts the result to each request's element type. *)
-[@@FStar.Attributes.custard_extern "KPR_SHMEM_AT";
+(* The base of the block's dynamic shared memory.  The rule offsets it by
+   each request's byte offset and casts that to the request's element type. *)
+[@@FStar.Attributes.custard_extern "KPR_SHMEM_BASE";
    FStar.Attributes.custard_c_header "kuiper.h"]
-assume val kpr_shmem_at (off : Kuiper.SizeT.t)
-  : FStar.All.ML (Pulse.Lib.Array.array FStar.UInt8.t)
+assume val kpr_shmem_base : Pulse.Lib.Array.array FStar.UInt8.t
 
 (* The GPU allocator, in bytes-per-element and element-count form, exactly as
    the Krml plugin spelled it (ExtractKuiper.fst:977-980).  The rule casts the

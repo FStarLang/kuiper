@@ -52,7 +52,8 @@ void __MUST(cudaError_t rc, const char * str, const char * func, const char *fna
 	} while (0)
 
 /*
- * Base of the block's dynamic shared memory region.
+ * Base of the block's dynamic shared memory region, as a uint8_t *: the type
+ * of Kuiper.Externs.kpr_shmem_base, which extracts to it.
  *
  * CUDA documents no alignment guarantee for it -- the 256-byte guarantee in
  * the programming guide covers global memory only. In practice nvcc emits
@@ -61,14 +62,11 @@ void __MUST(cudaError_t rc, const char * str, const char * func, const char *fna
  * lean on that. Kuiper.SHMem.c_shmems_inv assumes it; ./configure runs the
  * macro on the device and refuses to configure if it does not hold.
  */
-#define KPR_SHMEM()									\
+#define KPR_SHMEM_BASE								\
 	({										\
 		extern __shared__ __align__(16) char a[];				\
-		(char*)a;								\
+		(uint8_t*)a;								\
 	})
-
-#define KPR_SHMEM_AT(off)								\
-	(void*)(KPR_SHMEM() + (off))
 
 #define KPR_GUARD(b)								\
 	do {									\

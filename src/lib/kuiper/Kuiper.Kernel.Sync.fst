@@ -196,7 +196,7 @@ fn run_block
   let sh = alloc_c_shmems (L.block_id_loc ctx bid) k.shmems_desc;
   (* Each block gets a single dynamic shared memory region, 16-byte aligned,
   which the extracted code carves into the requested arrays in declaration
-  order (see KPR_SHMEM/KPR_SHMEM_AT in include/kuiper.h). The model allocates
+  order (see KPR_SHMEM_BASE in include/kuiper.h). The model allocates
   them independently, so that layout is assumed here, as with the alignment of
   cudaMalloc'd arrays. Taking the region to start at 0 is fine: only the
   offsets within it are observable. *)

@@ -511,7 +511,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x32x32_8x8_kernel_0(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -642,7 +642,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x32x32_8x8_kernel_1(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -804,7 +804,7 @@ __global__ __launch_bounds__(8) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x32x32_8x16_kernel_2(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -934,7 +934,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x32x32_8x16_kernel_3(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -1083,7 +1083,7 @@ __global__ __launch_bounds__(8) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x32x32_16x8_kernel_4(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -1213,7 +1213,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x32x32_16x8_kernel_5(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -1362,7 +1362,7 @@ __global__ __launch_bounds__(4) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x32x32_16x16_kernel_6(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -1493,7 +1493,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x32x32_16x16_kernel_7(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -1647,7 +1647,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x32x64_8x8_kernel_8(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -1778,7 +1778,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x32x64_8x8_kernel_9(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -1940,7 +1940,7 @@ __global__ __launch_bounds__(8) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x32x64_8x16_kernel_10(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -2070,7 +2070,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x32x64_8x16_kernel_11(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -2219,7 +2219,7 @@ __global__ __launch_bounds__(8) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x32x64_16x8_kernel_12(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -2349,7 +2349,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x32x64_16x8_kernel_13(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -2498,7 +2498,7 @@ __global__ __launch_bounds__(4) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x32x64_16x16_kernel_14(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -2629,7 +2629,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x32x64_16x16_kernel_15(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -2783,7 +2783,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x64x32_8x8_kernel_16(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -2914,7 +2914,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x64x32_8x8_kernel_17(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -3076,7 +3076,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x64x32_8x16_kernel_18(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -3206,7 +3206,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x64x32_8x16_kernel_19(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -3355,7 +3355,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x64x32_16x8_kernel_20(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -3485,7 +3485,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x64x32_16x8_kernel_21(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -3634,7 +3634,7 @@ __global__ __launch_bounds__(8) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x64x32_16x16_kernel_22(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -3765,7 +3765,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x64x32_16x16_kernel_23(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -3919,7 +3919,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x64x64_8x8_kernel_24(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -4050,7 +4050,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x64x64_8x8_kernel_25(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -4212,7 +4212,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x64x64_8x16_kernel_26(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -4342,7 +4342,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x64x64_8x16_kernel_27(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -4491,7 +4491,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x64x64_16x8_kernel_28(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -4621,7 +4621,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x64x64_16x8_kernel_29(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -4770,7 +4770,7 @@ __global__ __launch_bounds__(8) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x64x64_16x16_kernel_30(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -4901,7 +4901,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x64x64_16x16_kernel_31(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -5055,7 +5055,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x128x32_8x8_kernel_32(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -5186,7 +5186,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x128x32_8x8_kernel_33(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -5348,7 +5348,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x128x32_8x16_kernel_34(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -5478,7 +5478,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x128x32_8x16_kernel_35(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -5627,7 +5627,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x128x32_16x8_kernel_36(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -5757,7 +5757,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x128x32_16x8_kernel_37(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -5906,7 +5906,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x128x32_16x16_kernel_38(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -6037,7 +6037,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x128x32_16x16_kernel_39(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -6191,7 +6191,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x128x64_8x8_kernel_40(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -6322,7 +6322,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x128x64_8x8_kernel_41(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -6484,7 +6484,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x128x64_8x16_kernel_42(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -6614,7 +6614,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x128x64_8x16_kernel_43(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -6763,7 +6763,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x128x64_16x8_kernel_44(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -6893,7 +6893,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x128x64_16x8_kernel_45(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -7042,7 +7042,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_32x128x64_16x16_kernel_46(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -7173,7 +7173,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_32x128x64_16x16_kernel_47(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -7327,7 +7327,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x32x32_8x8_kernel_48(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -7458,7 +7458,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x32x32_8x8_kernel_49(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -7620,7 +7620,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x32x32_8x16_kernel_50(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -7750,7 +7750,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x32x32_8x16_kernel_51(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -7899,7 +7899,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x32x32_16x8_kernel_52(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -8029,7 +8029,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x32x32_16x8_kernel_53(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -8178,7 +8178,7 @@ __global__ __launch_bounds__(8) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x32x32_16x16_kernel_54(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -8309,7 +8309,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x32x32_16x16_kernel_55(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -8463,7 +8463,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x32x64_8x8_kernel_56(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -8594,7 +8594,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x32x64_8x8_kernel_57(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -8756,7 +8756,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x32x64_8x16_kernel_58(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -8886,7 +8886,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x32x64_8x16_kernel_59(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -9035,7 +9035,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x32x64_16x8_kernel_60(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -9165,7 +9165,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x32x64_16x8_kernel_61(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -9314,7 +9314,7 @@ __global__ __launch_bounds__(8) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x32x64_16x16_kernel_62(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -9445,7 +9445,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x32x64_16x16_kernel_63(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -9599,7 +9599,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x64x32_8x8_kernel_64(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -9730,7 +9730,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x64x32_8x8_kernel_65(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -9892,7 +9892,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x64x32_8x16_kernel_66(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -10022,7 +10022,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x64x32_8x16_kernel_67(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -10171,7 +10171,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x64x32_16x8_kernel_68(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -10301,7 +10301,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x64x32_16x8_kernel_69(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -10450,7 +10450,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x64x32_16x16_kernel_70(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -10581,7 +10581,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x64x32_16x16_kernel_71(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -10735,7 +10735,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x64x64_8x8_kernel_72(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -10866,7 +10866,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x64x64_8x8_kernel_73(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -11028,7 +11028,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x64x64_8x16_kernel_74(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -11158,7 +11158,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x64x64_8x16_kernel_75(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -11307,7 +11307,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x64x64_16x8_kernel_76(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -11437,7 +11437,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x64x64_16x8_kernel_77(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -11586,7 +11586,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x64x64_16x16_kernel_78(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -11717,7 +11717,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x64x64_16x16_kernel_79(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -11871,7 +11871,7 @@ __global__ __launch_bounds__(128) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x128x32_8x8_kernel_80(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -12002,7 +12002,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x128x32_8x8_kernel_81(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -12164,7 +12164,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x128x32_8x16_kernel_82(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -12294,7 +12294,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x128x32_8x16_kernel_83(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -12443,7 +12443,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x128x32_16x8_kernel_84(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -12573,7 +12573,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x128x32_16x8_kernel_85(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -12722,7 +12722,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x128x32_16x16_kernel_86(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -12853,7 +12853,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x128x32_16x16_kernel_87(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -13007,7 +13007,7 @@ __global__ __launch_bounds__(128) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x128x64_8x8_kernel_88(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -13138,7 +13138,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x128x64_8x8_kernel_89(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -13300,7 +13300,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x128x64_8x16_kernel_90(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -13430,7 +13430,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x128x64_8x16_kernel_91(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -13579,7 +13579,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x128x64_16x8_kernel_92(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -13709,7 +13709,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x128x64_16x8_kernel_93(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -13858,7 +13858,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_64x128x64_16x16_kernel_94(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -13989,7 +13989,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_64x128x64_16x16_kernel_95(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -14143,7 +14143,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x32x32_8x8_kernel_96(float *gA, float *gB,
     uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -14274,7 +14274,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x32x32_8x8_kernel_97(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -14436,7 +14436,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x32x32_8x16_kernel_98(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -14566,7 +14566,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x32x32_8x16_kernel_99(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -14715,7 +14715,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x32x32_16x8_kernel_100(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -14845,7 +14845,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x32x32_16x8_kernel_101(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -14994,7 +14994,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x32x32_16x16_kernel_102(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -15125,7 +15125,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x32x32_16x16_kernel_103(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -15279,7 +15279,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x32x64_8x8_kernel_104(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -15410,7 +15410,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x32x64_8x8_kernel_105(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -15572,7 +15572,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x32x64_8x16_kernel_106(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -15702,7 +15702,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x32x64_8x16_kernel_107(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -15851,7 +15851,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x32x64_16x8_kernel_108(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -15981,7 +15981,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x32x64_16x8_kernel_109(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -16130,7 +16130,7 @@ __global__ __launch_bounds__(16) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x32x64_16x16_kernel_110(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -16261,7 +16261,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x32x64_16x16_kernel_111(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -16415,7 +16415,7 @@ __global__ __launch_bounds__(128) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x64x32_8x8_kernel_112(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -16546,7 +16546,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x64x32_8x8_kernel_113(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -16708,7 +16708,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x64x32_8x16_kernel_114(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -16838,7 +16838,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x64x32_8x16_kernel_115(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -16987,7 +16987,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x64x32_16x8_kernel_116(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -17117,7 +17117,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x64x32_16x8_kernel_117(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -17266,7 +17266,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x64x32_16x16_kernel_118(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -17397,7 +17397,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x64x32_16x16_kernel_119(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -17551,7 +17551,7 @@ __global__ __launch_bounds__(128) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x64x64_8x8_kernel_120(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -17682,7 +17682,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x64x64_8x8_kernel_121(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -17844,7 +17844,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x64x64_8x16_kernel_122(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -17974,7 +17974,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x64x64_8x16_kernel_123(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -18123,7 +18123,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x64x64_16x8_kernel_124(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -18253,7 +18253,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x64x64_16x8_kernel_125(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -18402,7 +18402,7 @@ __global__ __launch_bounds__(32) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x64x64_16x16_kernel_126(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -18533,7 +18533,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x64x64_16x16_kernel_127(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -18687,7 +18687,7 @@ __global__ __launch_bounds__(256) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x128x32_8x8_kernel_128(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -18818,7 +18818,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x128x32_8x8_kernel_129(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -18980,7 +18980,7 @@ __global__ __launch_bounds__(128) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x128x32_8x16_kernel_130(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -19110,7 +19110,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x128x32_8x16_kernel_131(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -19259,7 +19259,7 @@ __global__ __launch_bounds__(128) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x128x32_16x8_kernel_132(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -19389,7 +19389,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x128x32_16x8_kernel_133(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -19538,7 +19538,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x128x32_16x16_kernel_134(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -19669,7 +19669,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x128x32_16x16_kernel_135(
     custard_bf16 *gA, custard_bf16 *gB, uint32_t k, uint32_t n,
     custard_bf16 *gC, custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -19823,7 +19823,7 @@ __global__ __launch_bounds__(256) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x128x64_8x8_kernel_136(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -19954,7 +19954,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x128x64_8x8_kernel_137(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -20116,7 +20116,7 @@ __global__ __launch_bounds__(128) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x128x64_8x16_kernel_138(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -20246,7 +20246,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x128x64_8x16_kernel_139(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -20395,7 +20395,7 @@ __global__ __launch_bounds__(128) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x128x64_16x8_kernel_140(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -20525,7 +20525,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x128x64_16x8_kernel_141(custard_bf16 *gA,
     custard_bf16 *gB, uint32_t k, uint32_t n, custard_bf16 *gC,
     custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -20674,7 +20674,7 @@ __global__ __launch_bounds__(64) static void
 Klas_GEMM_BlockTiling2D_g_gemm_f32_128x128x64_16x16_kernel_142(float *gA,
     float *gB, uint32_t k, uint32_t n, float *gC, float beta, float alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);
@@ -20805,7 +20805,7 @@ Klas_GEMM_BlockTiling2D_g_gemm_bf16_128x128x64_16x16_kernel_143(
     custard_bf16 *gA, custard_bf16 *gB, uint32_t k, uint32_t n,
     custard_bf16 *gC, custard_bf16 beta, custard_bf16 alpha)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     uint32_t page = (bid % 1);

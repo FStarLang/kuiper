@@ -51,7 +51,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x16_16x16x16_kernel_0(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -163,7 +163,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_1(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -275,7 +275,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_2(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -387,7 +387,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -499,7 +499,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -611,7 +611,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_5(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -723,7 +723,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_6(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -835,7 +835,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_7(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -947,7 +947,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_8(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -1059,7 +1059,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_9(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
@@ -1170,7 +1170,7 @@ __global__ static void
 Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_10(uint32_t shared,
     uint32_t cols, float *gC, custard_f16 *gA, uint32_t nthr, custard_f16 *gB)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);

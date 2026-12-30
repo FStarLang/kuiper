@@ -70,7 +70,7 @@ Klas_LogSoftmax_log_softmax_f64_kernel_23(
 __global__ static void Klas_LogSoftmax_log_softmax_gpu_n_f16_kernel_0(
     uint32_t lena, custard_f16 *x_, uint32_t nth, custard_f16 *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 acc = CUSTARD_F16_LIT(0U);
@@ -127,7 +127,7 @@ Klas_LogSoftmax_log_softmax_gpu_n_f16_kernel_1(
 __global__ static void Klas_LogSoftmax_log_softmax_gpu_n_f32_kernel_2(
     uint32_t lena, float *x_, uint32_t nth, float *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float acc = 0.0f;
@@ -183,7 +183,7 @@ Klas_LogSoftmax_log_softmax_gpu_n_f32_kernel_3(
 __global__ static void Klas_LogSoftmax_log_softmax_gpu_n_f64_kernel_4(
     uint32_t lena, double *x_, uint32_t nth, double *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double acc = 0.0;
@@ -240,7 +240,7 @@ __global__ __launch_bounds__(1024) static void
 Klas_LogSoftmax_log_softmax_gpu_f16_kernel_6(
     uint32_t lena, custard_f16 *x_, custard_f16 *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 acc = CUSTARD_F16_LIT(0U);
@@ -298,7 +298,7 @@ __global__ __launch_bounds__(1024) static void
 Klas_LogSoftmax_log_softmax_gpu_f32_kernel_8(
     uint32_t lena, float *x_, float *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float acc = 0.0f;
@@ -354,7 +354,7 @@ __global__ __launch_bounds__(1024) static void
 Klas_LogSoftmax_log_softmax_gpu_f64_kernel_10(
     uint32_t lena, double *x_, double *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double acc = 0.0;
@@ -410,7 +410,7 @@ Klas_LogSoftmax_log_softmax_gpu_f64_kernel_11(
 __global__ static void Klas_LogSoftmax_log_softmax_n_f16_kernel_12(
     uint32_t lena, custard_f16 *x_, uint32_t nth, custard_f16 *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 acc = CUSTARD_F16_LIT(0U);
@@ -467,7 +467,7 @@ Klas_LogSoftmax_log_softmax_n_f16_kernel_13(
 __global__ static void Klas_LogSoftmax_log_softmax_n_f32_kernel_14(
     uint32_t lena, float *x_, uint32_t nth, float *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float acc = 0.0f;
@@ -522,7 +522,7 @@ Klas_LogSoftmax_log_softmax_n_f32_kernel_15(uint32_t lena, float *ga, float sum)
 __global__ static void Klas_LogSoftmax_log_softmax_n_f64_kernel_16(
     uint32_t lena, double *x_, uint32_t nth, double *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double acc = 0.0;
@@ -579,7 +579,7 @@ __global__ __launch_bounds__(1024) static void
 Klas_LogSoftmax_log_softmax_f16_kernel_18(
     uint32_t lena, custard_f16 *x_, custard_f16 *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     custard_f16 acc = CUSTARD_F16_LIT(0U);
@@ -636,7 +636,7 @@ Klas_LogSoftmax_log_softmax_f16_kernel_19(
 __global__ __launch_bounds__(1024) static void
 Klas_LogSoftmax_log_softmax_f32_kernel_20(uint32_t lena, float *x_, float *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     float acc = 0.0f;
@@ -692,7 +692,7 @@ __global__ __launch_bounds__(1024) static void
 Klas_LogSoftmax_log_softmax_f64_kernel_22(
     uint32_t lena, double *x_, double *out)
 {
-    uint8_t *shmem_base = (uint8_t *) (KPR_SHMEM_AT(((uint32_t) 0U)));
+    uint8_t *shmem_base = (KPR_SHMEM_BASE);
     uint32_t bid = (blockIdx.x);
     uint32_t tid = (threadIdx.x);
     double acc = 0.0;

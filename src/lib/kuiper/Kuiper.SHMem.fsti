@@ -66,7 +66,7 @@ let c_shmem_at (#d : shmem_desc) (c : c_shmem d) (base : nat) : prop =
   | SHArray ty len -> base_address #ty c == base
 
 (* There is a single shared memory region per block; each request is a slice
-of it, laid out consecutively in declaration order (see KPR_SHMEM_AT). *)
+of it, laid out consecutively in declaration order (see KPR_SHMEM_BASE). *)
 let rec c_shmems_at (#ds : list shmem_desc) (c:c_shmems ds) (base : nat) : prop =
   match ds with
   | [] -> True
