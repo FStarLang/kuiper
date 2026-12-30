@@ -5,7 +5,7 @@ __device__ static void Kuiper_Example_Polymorphism1_kswap__t(
     uint64_t *r1, uint64_t *r2);
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Polymorphism1_swap_U64_kernel_0(uint64_t *gr1, uint64_t *gr2);
-__device__ static void Kuiper_Example_Polymorphism1_kswap__t_7957ea(
+__device__ static void Kuiper_Example_Polymorphism1_kswap__t_09b8d2(
     float *r1, float *r2);
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Polymorphism1_swap_F32_kernel_1(float *gr1, float *gr2);
@@ -26,7 +26,7 @@ Kuiper_Example_Polymorphism1_swap_U64_kernel_0(uint64_t *gr1, uint64_t *gr2)
     Kuiper_Example_Polymorphism1_kswap__t(gr1, gr2);
 }
 
-__device__ static void Kuiper_Example_Polymorphism1_kswap__t_7957ea(
+__device__ static void Kuiper_Example_Polymorphism1_kswap__t_09b8d2(
     float *r1, float *r2)
 {
     float v1 = r1[0];
@@ -39,7 +39,7 @@ __device__ static void Kuiper_Example_Polymorphism1_kswap__t_7957ea(
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Polymorphism1_swap_F32_kernel_1(float *gr1, float *gr2)
 {
-    Kuiper_Example_Polymorphism1_kswap__t_7957ea(gr1, gr2);
+    Kuiper_Example_Polymorphism1_kswap__t_09b8d2(gr1, gr2);
 }
 
 __device__ void Kuiper_Example_Polymorphism1_kswap_U64(
@@ -50,7 +50,7 @@ __device__ void Kuiper_Example_Polymorphism1_kswap_U64(
 
 __device__ void Kuiper_Example_Polymorphism1_kswap_F32(float *r1, float *r2)
 {
-    Kuiper_Example_Polymorphism1_kswap__t_7957ea(r1, r2);
+    Kuiper_Example_Polymorphism1_kswap__t_09b8d2(r1, r2);
 }
 
 void Kuiper_Example_Polymorphism1_swap_U64(uint64_t *r1, uint64_t *r2)

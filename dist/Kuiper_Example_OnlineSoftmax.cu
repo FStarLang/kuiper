@@ -26,8 +26,7 @@ Kuiper_Example_OnlineSoftmax__test_kernel_0(uint32_t len, float *a, float *b)
             float sum_ = ((sum * y1) + y2);
             max = max_;
             sum = sum_;
-            uint32_t __anf0 = i;
-            i = (__anf0 + 1);
+            i = (i + 1);
         }
         float y = ((expf((a[gid] - max))) / sum);
         b[gid] = y;
@@ -54,8 +53,7 @@ Kuiper_Example_OnlineSoftmax__testh_kernel_1(
             custard_f16 sum_ = custard_f16_add(custard_f16_mul(sum, y1), y2);
             max = max_;
             sum = sum_;
-            uint32_t __anf0 = i;
-            i = (__anf0 + 1);
+            i = (i + 1);
         }
         custard_f16 y =
             custard_f16_div((hexp(custard_f16_sub(a[gid], max))), sum);
