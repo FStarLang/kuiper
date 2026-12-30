@@ -48,6 +48,11 @@ eval $(opam env)
 make -skj32 FSTAR_FROM_SOURCE=1
 ```
 
+To use an existing F\* installation instead, set `FSTAR_EXE` to its `fstar.exe`
+(in the environment or on the make command line; `./fstar.sh` honours it too).
+Kuiper's makefiles then neither download nor build F\*, and leave `inst/`
+alone. Switching F\* rebuilds the extraction plugin.
+
 **Always build in parallel.** Every make target here is parallel-safe, and
 verification is the bulk of the wall-clock time, so a serial run wastes most
 of the machine. Pass `-j` to *every* invocation, including `dist`, `test` and

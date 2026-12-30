@@ -6,6 +6,7 @@ obj
 .depend*
 depend.pdf
 .*.touch
+.fstar.id
 dep.graph
 *.smt2
 

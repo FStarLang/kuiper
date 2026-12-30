@@ -72,7 +72,7 @@ clean-modules:
 	[ ! -d FStar ] || git -C FStar clean -dXf
 
 clean-full: clean clean-modules
-	rm -f .*.touch
+	rm -f .*.touch .fstar.id
 
 dist: extract-all
 	@./scripts/update-dist.sh

@@ -30,7 +30,20 @@ endif
 .DELETE_ON_ERROR:
 MAKEFLAGS += --no-builtin-rules
 
+# FSTAR_EXE, set in the environment or on the command line, selects an F*
+# installation to use as it is: Kuiper's makefiles then neither download nor
+# build F* (inst/ is left alone).  Otherwise F* is the one in inst/, managed
+# below.
+ifeq ($(origin FSTAR_EXE),undefined)
 FSTAR_EXE := $(CURDIR)/inst/bin/fstar.exe
+else
+CUSTOM_FSTAR := 1
+override FSTAR_EXE := $(shell command -v '$(FSTAR_EXE)')
+ifeq ($(FSTAR_EXE),)
+$(error FSTAR_EXE: fstar.exe not found)
+endif
+override FSTAR_EXE := $(abspath $(FSTAR_EXE))
+endif
 
 export FSTAR_EXE
 
@@ -72,7 +85,12 @@ FStar/Makefile:
 	$(Q)git -C FStar.tmp checkout -q --detach $(FSTAR_PIN)
 	$(Q)mv FStar.tmp FStar
 
-ifeq ($(PACKAGED),)
+ifneq ($(CUSTOM_FSTAR),)
+
+.fstar.src.touch .fstar.touch:
+	@touch $@
+
+else ifeq ($(PACKAGED),)
 
 # By default F* is not built: inst/ gets F*'s nightly binary package for the
 # commit pinned in fstar-commit (scripts/get-fstar-nightly.sh), and is
@@ -119,6 +137,12 @@ else
 	@touch $@
 
 endif
+
+# Which F* is in use, so that the plugin is rebuilt when switching between F*s
+# (FSTAR_EXE, the nightly, a source build), even when no touch file moves.
+.fstar.id: .fstar.touch .force
+	@id="$(FSTAR_EXE) $$($(FSTAR_EXE) --version | tr '\n' ' ')"; \
+	[ "$$id" = "$$(cat $@ 2>/dev/null)" ] || echo "$$id" > $@
 
 .PHONY: prepare
 prepare: .fstar.touch .plugin.touch $(CLANG_FORMAT)
@@ -209,8 +233,8 @@ $(CACHEDIR)/%.checked: | .fstar.touch
 PLUGIN=extraction/out/KuiperCustard
 
 ifeq ($(PACKAGED),)
-.plugin.touch: .fstar.touch $(shell find extraction -type f)
-	+$(MAKE) -C extraction build
+.plugin.touch: .fstar.id $(shell find extraction -type f)
+	+$(MAKE) -C extraction build FSTAR_EXE=$(FSTAR_EXE)
 	touch $@
 else
 # Package mode: the plugin ships prebuilt; its touch file is already up to date.

@@ -132,7 +132,10 @@ commit pinned in `fstar-commit` into `inst/`, and does so again when the pin
 moves (`scripts/advance-fstar.sh` moves it to the newest nightly). It ships Z3,
 so neither OCaml nor Z3 is needed. To build F\* from source instead (to try out a change to F\*,
 say, or a pin with no nightly), pass `FSTAR_FROM_SOURCE=1` to every `make`; see
-[building F\* from source](#building-f-from-source).
+[building F\* from source](#building-f-from-source). To use an F\* you have
+installed elsewhere, set `FSTAR_EXE` (in the environment or on the `make` command
+line) to its `fstar.exe`: Kuiper then uses it as it is, and neither downloads
+nor builds F\*.
 
 ### devcontainer (codespace)
 
