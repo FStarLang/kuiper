@@ -51,25 +51,39 @@ endef
 
 # In a binary package (see scripts/mk-package.sh) the toolchain (inst/), the
 # Kuiper checked files (obj/), and the extraction plugin all ship prebuilt, and
-# the FStar submodule is absent. The `.packaged` marker file disables
+# there is no F* source tree. The `.packaged` marker file disables
 # the rules below that would otherwise try to (re)build them from source. The
 # accompanying touch files ship in the package and are already up to date, so
 # these no-op recipes never actually run unless a source becomes newer.
 PACKAGED := $(wildcard .packaged)
 
+# The F* commit Kuiper is pinned to.  F* is not a submodule: the default build
+# downloads that commit's nightly binary package, and the targets that need
+# F*'s source (FSTAR_FROM_SOURCE=1, lint-fstar, depgraph) clone it into FStar/
+# on demand.  An existing FStar/ is used as it is, whatever its commit, so that
+# it can carry an F* change being tested.
+FSTAR_PIN := $(shell tr -d '[:space:]' < fstar-commit 2>/dev/null)
+FSTAR_REPO ?= https://github.com/FStarLang/FStar
+
+FStar/Makefile:
+	$(call msg,"CLONE","FStar $(FSTAR_PIN)")
+	$(Q)rm -rf FStar.tmp
+	$(Q)git clone -q --filter=blob:none --no-checkout $(FSTAR_REPO) FStar.tmp
+	$(Q)git -C FStar.tmp checkout -q --detach $(FSTAR_PIN)
+	$(Q)mv FStar.tmp FStar
+
 ifeq ($(PACKAGED),)
 
 # By default F* is not built: inst/ gets F*'s nightly binary package for the
-# commit the FStar submodule is pinned to (scripts/get-fstar-nightly.sh), and
-# is replaced when the pin moves.  FSTAR_FROM_SOURCE=1 builds the submodule
-# instead, which needs OCaml, and is what a pin without a nightly (an F*
-# change being tested, say) needs.
+# commit pinned in fstar-commit (scripts/get-fstar-nightly.sh), and is
+# replaced when the pin moves.  FSTAR_FROM_SOURCE=1 builds the F* source tree
+# in FStar/ instead, which needs OCaml, and is what a pin without a nightly
+# (an F* change being tested, say) needs.
 ifeq ($(FSTAR_FROM_SOURCE),)
 
 .fstar.src.touch: .force
 	[ -f $@ ] || touch $@
-	pin=$$(git rev-parse :FStar); \
-	$(FSTAR_EXE) --version 2>/dev/null | grep -q "^commit=$$pin" || touch $@
+	$(FSTAR_EXE) --version 2>/dev/null | grep -q "^commit=$(FSTAR_PIN)" || touch $@
 
 .fstar.touch: .fstar.src.touch
 	@echo FSTAR
@@ -78,10 +92,7 @@ ifeq ($(FSTAR_FROM_SOURCE),)
 
 else
 
-FStar/Makefile:
-	$(error $@ not found${newline}Run `git submodule init && git submodule update` if you haven't)
-
-.fstar.src.touch: .force
+.fstar.src.touch: FStar/Makefile .force
 	[ -f $@ ] || touch $@
 	find FStar/ -type f -newer $@ -exec touch $@ \; -quit
 
@@ -103,7 +114,7 @@ else
 
 # Package mode: the toolchain and plugin are prebuilt and their touch files ship
 # with the package. Provide trivial recipes so that if make ever considers these
-# targets it simply refreshes the marker instead of rebuilding from submodules.
+# targets it simply refreshes the marker instead of rebuilding from source.
 .fstar.src.touch .fstar.touch:
 	@touch $@
 
@@ -216,7 +227,7 @@ echo-fstar:
 	$(Q)$(FSTAR) --codegen C --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' --dep full $(ROOTS) -o $@
 
 depgraph: depend.pdf
-depend.pdf: .depend .force
+depend.pdf: .depend FStar/Makefile .force
 	$(call msg, "DEPEND GRAPH", $(SRC))
 	$(FSTAR) --dep graph --codegen C --already_cached 'FStar,LowStar,Prims,Pulse,PulseCore' $(ROOTS) $(DEPFLAGS) -o .depend.graph
 	./FStar/.scripts/simpl_graph.py .depend.graph > .depend.simpl

@@ -31,14 +31,15 @@ only when the bundled toolchain/plugin are suitable. For changes to F\* or
 the checkout was seeded.
 
 Without seeding, F\* is still not built: `make prepare` (or any build) installs
-F\*'s nightly binary package for the commit the `FStar` submodule is pinned to
-into `inst/` (`scripts/get-fstar-nightly.sh`), with its Z3. That needs neither
-the submodule checked out nor OCaml, only clang (or GCC 15+) to compile
+F\*'s nightly binary package for the commit pinned in `fstar-commit` into
+`inst/` (`scripts/get-fstar-nightly.sh`), with its Z3. That needs neither F\*'s
+source nor OCaml, only clang (or GCC 15+) to compile
 Kuiper's extraction plugin to C; set `FSTAR_CC` to pick the compiler.
 
-To change F\*, or for a pin with no nightly, build it from the submodule by
-passing `FSTAR_FROM_SOURCE=1` to *every* make invocation. This needs the
-submodule initialized and OCaml on the `PATH`; if `ocamlfind`/`dune` are
+To change F\*, or for a pin with no nightly, build it from source by passing
+`FSTAR_FROM_SOURCE=1` to *every* make invocation. That uses the F\* source tree
+in `FStar/` (git-ignored), cloning it at the pinned commit if it is missing; an
+existing `FStar/` is used as it is. It needs OCaml on the `PATH`; if `ocamlfind`/`dune` are
 missing, set up the opam environment first (non-interactive shells do not
 inherit it):
 
@@ -137,13 +138,13 @@ make lint-c         # clang-format test/*.cu and test/*.c.inc files
 - **`test/`** — CUDA test drivers and `.output.expected` files
 - **`bench/`** — Benchmarking infrastructure
 
-### Submodules
+### F\* pin
 
-Tracks upstream `master`, at the newest commit that has a nightly binary
-package (the daily `advance.yml` workflow moves it, via `try-rebase.sh`). Now
-that Custard has merged, Kuiper needs no F\* patches of its own:
-
-- `FStar/` — F\* compiler, standard library, Pulse separation logic framework, and the Custard extraction backend
+F\* (compiler, standard library, Pulse, and the Custard extraction backend) is
+not a submodule: `fstar-commit` pins an upstream `master` commit, the newest one
+with a nightly binary package (OlympusMons advances it automatically;
+`scripts/advance-fstar.sh` does so by hand). Now that Custard has merged,
+Kuiper needs no F\* patches of its own.
 
 ## Key Conventions
 

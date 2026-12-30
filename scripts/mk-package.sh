@@ -160,7 +160,7 @@ cp -a "$PLUGIN" "$PKG/extraction/out/"
 
 # Build system and helpers.
 cp -a Makefile verify.mk nvcc.mk custard.mk .common.mk .configure.mk .clang-format configure \
-      fstar.sh "$PKG/"
+      fstar.sh fstar-commit "$PKG/"
 # Keep an explicitly selected solver version consistent with verification.
 printf '%s\n' "$Z3_VERSION" > "$PKG/.z3-version"
 # Referenced by README.md for macOS packages; harmless on Linux ones.
@@ -189,7 +189,7 @@ touch "$PKG/.packaged"
 # --- Metadata -------------------------------------------------------------
 
 commit="$(git rev-parse HEAD 2>/dev/null || echo unknown)"
-fstar_commit="$(git rev-parse HEAD:FStar 2>/dev/null || echo unknown)"
+fstar_commit="$(tr -d '[:space:]' < fstar-commit)"
 cat > "$PKG/BUILD_INFO" <<EOF
 Kuiper binary package [https://github.com/FStarLang/kuiper]
 Built:          $(date -u '+%Y-%m-%d %H:%M:%S UTC')

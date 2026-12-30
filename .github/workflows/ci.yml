@@ -24,8 +24,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# When updating this tag, also update .devcontainer/devcontainer.json
-# and advance.yml.
+# When updating this tag, also update .devcontainer/devcontainer.json.
 jobs:
   verify:
     # Verification and extraction need no GPU, so this runs on a GitHub-hosted
@@ -68,8 +67,8 @@ jobs:
           command -v clang >/dev/null || { sudo apt-get update && sudo apt-get install -y --no-install-recommends clang; }
 
       # F* is not built: verify.mk installs the nightly binary package for the
-      # commit the FStar submodule is pinned to, which ships its Z3.  Neither
-      # the submodule nor OCaml is needed.
+      # commit pinned in fstar-commit, which ships its Z3.  Neither F*'s
+      # source nor OCaml is needed.
       - name: Get F*
         run: |
           make -f verify.mk .fstar.touch

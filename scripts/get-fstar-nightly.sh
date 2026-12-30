@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Install into PREFIX (default: inst) the F* nightly binary package built from
-# exactly COMMIT, by default the commit the FStar submodule is pinned to.
+# exactly COMMIT, by default the commit pinned in fstar-commit.
 #
 # F* publishes a nightly of its master branch to FStarLang/FStar-nightly,
 # tagged nightly-YYYY-MM-DD.  This finds the tag whose commit is COMMIT, so it
-# fails for a commit that had no nightly: pin the submodule to one (see
-# try-rebase.sh), or build F* from source with `make FSTAR_FROM_SOURCE=1`.
+# fails for a commit that had no nightly: pin one (see scripts/advance-fstar.sh), or
+# build F* from source with `make FSTAR_FROM_SOURCE=1`.
 #
 # Usage: scripts/get-fstar-nightly.sh [COMMIT [PREFIX]]
 
@@ -15,16 +15,14 @@ NIGHTLY_REPO=${FSTAR_NIGHTLY_REPO:-https://github.com/FStarLang/FStar-nightly}
 
 die() { echo "get-fstar-nightly: $*" >&2; exit 1; }
 
-# The commit in the index, so that a staged submodule bump is honoured without
-# the submodule being checked out.
-COMMIT=${1:-$(git rev-parse :FStar)}
+COMMIT=${1:-$(tr -d '[:space:]' < fstar-commit)}
 PREFIX=${2:-inst}
 
 TAG=$(git ls-remote --tags "$NIGHTLY_REPO" 'nightly-*' \
         | awk -v c="$COMMIT" '$1 == c { sub("refs/tags/", "", $2); print $2 }' \
         | grep -E '^nightly-[0-9]{4}-[0-9]{2}-[0-9]{2}$' | sort | tail -n1 || true)
 [ -n "$TAG" ] || die "no F* nightly for commit $COMMIT.
-Pin the FStar submodule to a nightly's commit, or build F* from source with
+Pin a nightly's commit in fstar-commit, or build F* from source with
   make FSTAR_FROM_SOURCE=1"
 
 ASSET="fstar-$(uname -s)-$(uname -m).tar.gz"

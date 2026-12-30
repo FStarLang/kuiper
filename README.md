@@ -126,11 +126,11 @@ checkout verifies almost instantly.
 
 ## Getting Started (from source)
 
-F\* is a submodule, but it is not normally built: `make prepare` downloads
-F\*'s [nightly binary package](https://github.com/FStarLang/FStar-nightly) for
-the commit the submodule is pinned to (`git rev-parse HEAD:FStar`) into `inst/`,
-and does so again when the pin moves. It ships Z3, so neither OCaml nor Z3 is
-needed. To build F\* from the submodule instead (to try out a change to F\*,
+F\* is not normally built: `make prepare` downloads F\*'s
+[nightly binary package](https://github.com/FStarLang/FStar-nightly) for the
+commit pinned in `fstar-commit` into `inst/`, and does so again when the pin
+moves (`scripts/advance-fstar.sh` moves it to the newest nightly). It ships Z3,
+so neither OCaml nor Z3 is needed. To build F\* from source instead (to try out a change to F\*,
 say, or a pin with no nightly), pass `FSTAR_FROM_SOURCE=1` to every `make`; see
 [building F\* from source](#building-f-from-source).
 
@@ -206,12 +206,14 @@ To verify a single file:
 
 ### Building F\* from source
 
-This needs the FStar submodule, OCaml 5.4.0 with OPAM and some packages (other
+This builds the F\* source tree in `FStar/` (git-ignored); make clones it at
+the pinned commit if it is missing, and uses an existing one as it is, so you
+can check out any F\* there. It needs OCaml 5.4.0 with OPAM and some packages (other
 OCaml versions may work, but this is the one we test, YMMV), and Z3 5.3.0
 (pinned in `.z3-version`):
 
 ```bash
-git submodule update --init --recursive
+git clone https://github.com/FStarLang/FStar && git -C FStar checkout $(cat fstar-commit)
 sudo ./FStar/.scripts/get_fstar_z3.sh /usr/local/bin   # or put z3-5.3.0 on PATH
 sudo apt-get install opam
 opam init --compiler=5.4.0

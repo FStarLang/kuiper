@@ -5,8 +5,8 @@
 #
 # It copies the prebuilt toolchain (inst/), the extraction plugin, and the
 # verified library (obj/*.checked) out of a package into this checkout, marks
-# the tree as `.packaged` (so make does not rebuild F* from the
-# submodules), and then lets F*'s content-hash-based incremental build figure
+# the tree as `.packaged` (so make does not rebuild F* or the plugin from
+# source), and then lets F*'s content-hash-based incremental build figure
 # out which .checked files are stale and rebuild exactly those (and whatever
 # transitively depends on them).
 #
@@ -152,7 +152,7 @@ DEP_STAMP="$(date -d "@$((oldest - 60))"  '+%Y-%m-%d %H:%M:%S')"
 
 # See the `.packaged` guards in verify.mk: with these markers present and older
 # than the checked files, make treats the toolchain and plugin as prebuilt and
-# up to date and never tries to rebuild them from the (absent) submodules.
+# up to date and never tries to rebuild them from source.
 touch .packaged
 touch -d "$OLD_STAMP" .fstar.src.touch .fstar.touch .plugin.touch
 # .depend newer than the sources/touch files (so it is not needlessly
