@@ -225,6 +225,57 @@ To verify a single file:
 ./fstar.sh src/path/to/Module.fst
 ```
 
+### Register-level BF16 tensor-core MMA
+
+`Kuiper.TensorCore.MMA` exposes the specific
+`mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32` operation on `sm_80` or newer.
+It accepts strided row-major 16x16 BF16 A and column-major 16x8 BF16 B views,
+with a row-major 16x8 FP32 accumulator. Layout offsets and leading dimensions
+are preserved during extraction. This is a 32-thread operation, not WMMA's
+opaque fragment layout or WGMMA's 128-thread operation.
+
+All operations require the `gpu` capability. As with the existing tensor-core
+interfaces, callers must arrange full-warp convergent participation with the
+same operation sequence, matrix views and fill values, and publish input writes.
+Those obligations are not proved by the capability. The interface adds no hidden
+barrier or scalar fallback.
+
+The hardware result is opaque and distinct from the other tensor-core
+operations. Its real approximation is trusted; it does not equate unspecified
+hardware accumulation/rounding behavior with a scalar FMA loop.
+
+The extracted example covers multiplication and repeated accumulation through
+nonzero-offset subtiles. Its regression compares with independent direct PTX
+and an exact small-integer oracle, including two warps in a multidimensional
+block, special values and untouched output padding:
+`make -j$(nproc) NVCC_ARCH=sm_80 obj/Test_Kuiper_Example_TensorCore_MMA.test`.
+
+`Kuiper.TensorCore.MMA.FP8` adds the FP8 forms
+`mma.sync.aligned.m16n8k32.row.col.f32.{e4m3,e5m2}.{e4m3,e5m2}.f32` on `sm_89` or newer
+(`mma_sync_e4m3`, `mma_sync_e5m2`; A and B use the same format). A is a strided
+row-major 16x32 view and B a strided column-major 32x8 view. They share the
+FP32 accumulator fragment, so `fill`, `load_accum` and `store` above apply. Each
+has its own opaque result (`emma_e4m3`, `emma_e5m2`) with the same real
+approximation assumption. Its regression covers both formats against direct
+PTX and an exact small-integer oracle, including subnormals, signed zeros,
+infinities, NaNs, strided subtiles and untouched padding:
+`make -j$(nproc) obj/Test_Kuiper_Example_TensorCore_MMA_FP8.test`.
+
+### FP8 types
+
+`Kuiper.Float8E4M3`, `Kuiper.Float8E5M2` and `Kuiper.Float8E8M0` model the
+OCP FP8 formats and extract to CUDA's `__nv_fp8_e4m3`, `__nv_fp8_e5m2` and
+`__nv_fp8_e8m0` (`include/kuiper/fp8.h`). E4M3 and E5M2 have the usual scalar
+operations; each operation computes in FP32 and rounds to nearest-even once.
+E4M3 has no infinity: out-of-range results saturate to ±448 (its `inf` constant
+is a label for that value). E5M2 arithmetic overflows to infinity; casts into
+E5M2 saturate to ±57344, matching `__NV_SATFINITE`. E8M0 is a scale type with
+only bit conversions and casts to and from FP32.
+`Kuiper.Float8.Casts` converts between the FP8 types and the other float types.
+The regression checks every value and every pair of operands against a
+bit-exact host reference, on host and device:
+`make -j$(nproc) obj/Test_Kuiper_Example_Float8.test`.
+
 ### Project Structure
 
 Kuiper source lives under `src/`. The core library (`src/lib/kuiper/`) provides
