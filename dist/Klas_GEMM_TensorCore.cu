@@ -2,164 +2,48 @@
 #include "Klas_GEMM_TensorCore.h"
 
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x16_16x16x16_kernel_0(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_0(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB);
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_1(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_1(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB);
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_2(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x32_32x8x16_kernel_2(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB);
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x32_8x32x16_kernel_3(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB);
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_4(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB);
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_5(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_5(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB);
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_6(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_6(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB);
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_7(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_7(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB);
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_8(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_8(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB);
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_9(uint32_t shared,
-    uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
-    custard_f16 *gB);
-__global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_10(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_9(uint32_t shared,
     uint32_t cols, float *gC, custard_f16 *gA, uint32_t nthr, custard_f16 *gB);
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x16_16x16x16_kernel_0(uint32_t shared,
-    uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
-    custard_f16 *gB)
-{
-    uint8_t *shmem_base = (KPR_SHMEM_BASE);
-    uint32_t bid = (blockIdx.x);
-    uint32_t tid = (threadIdx.x);
-    custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
-    custard_f16 *sarB =
-        (custard_f16 *) (shmem_base +
-                         (0 + (((uint32_t) 2U) * ((uint32_t) 1024U))));
-    uint32_t num_k_tiles = (shared / 16);
-    uint32_t num_n_tiles = (cols / 64);
-    uint32_t mrow = (bid / num_n_tiles);
-    uint32_t mcol = (bid % num_n_tiles);
-    uint32_t wid = (tid / 32);
-    uint32_t warpRow = (wid / 4);
-    uint32_t warpCol = (wid % 4);
-    nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_f16,
-        nvcuda::wmma::row_major>
-        aFrag = (nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-            custard_f16, nvcuda::wmma::row_major>) {0};
-    nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16, custard_f16,
-        nvcuda::wmma::row_major>
-        bFrag = (nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-            custard_f16, nvcuda::wmma::row_major>) {0};
-    nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, custard_f16,
-        void>
-        accumFrag = (nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16,
-            16, custard_f16, void>) {0};
-    KPR_LOAD_ACCUM(accumFrag,
-        (gC + ((((0 + (cols * ((bid / (cols / 64)) * 64))) +
-                    ((bid % (cols / 64)) * 64)) +
-                   (cols * (((tid / 32) / 4) * 16))) +
-                  (((tid / 32) % 4) * 16))),
-        cols);
-    uint32_t bkIdx = 0;
-    while (bkIdx < num_k_tiles) {
-        __syncthreads();
-        uint32_t __anf0 = bkIdx;
-        uint32_t offset = (tid * 8);
-        uint32_t i = 0;
-        while (i < 1024) {
-            custard_f16 local[8] = {CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
-                CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
-                CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U)};
-            uint32_t row = ((i + offset) / 16);
-            uint32_t col = ((i + offset) % 16);
-            uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
-                     (shared * row)) +
-                    col);
-            vec_memcpy((local + 0), (gA + offset1));
-            uint32_t k = 0;
-            while (k < 8) {
-                custard_f16 v = local[k];
-                uint32_t cidx = (col + k);
-                uint32_t ni = ((row * 16) + cidx);
-                sarA[ni] = v;
-                k = (k + 1);
-            }
-            uint32_t vi = i;
-            i = (vi + (nthr * 8));
-        }
-        uint32_t offset1_1 = (tid * 8);
-        uint32_t i1 = 0;
-        while (i1 < 1024) {
-            custard_f16 local_1[8] = {CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
-                CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
-                CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U)};
-            uint32_t row_1 = ((i1 + offset1_1) / 64);
-            uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
-            vec_memcpy((local_1 + 0), (gB + offset2));
-            uint32_t k_1 = 0;
-            while (k_1 < 8) {
-                custard_f16 v_1 = local_1[k_1];
-                uint32_t cidx_1 = (col_1 + k_1);
-                uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                sarB[ni_1] = v_1;
-                k_1 = (k_1 + 1);
-            }
-            uint32_t vi_1 = i1;
-            i1 = (vi_1 + (nthr * 8));
-        }
-        __syncthreads();
-        uint32_t dotIdx = 0;
-        while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
-            uint32_t __anf02 = dotIdx;
-            wmma::load_matrix_sync(aFrag,
-                (sarA + ((0 + (16 * (warpRow * 16))) + (__anf01 * 16))),
-                ((uint32_t) 16U));
-            wmma::load_matrix_sync(bFrag,
-                (sarB + ((0 + (64 * (__anf02 * 16))) + (warpCol * 16))),
-                ((uint32_t) 64U));
-            wmma::mma_sync(accumFrag, aFrag, bFrag, accumFrag);
-            dotIdx = (dotIdx + 1);
-        }
-        bkIdx = (bkIdx + 1);
-    }
-    KPR_STORE((gC + ((((0 + (cols * ((bid / (cols / 64)) * 64))) +
-                          ((bid % (cols / 64)) * 64)) +
-                         (cols * ((wid / 4) * 16))) +
-                        ((wid % 4) * 16))),
-        accumFrag, cols);
-}
-
-/* hoisted by the Custard Kuiper rule */
-__global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_1(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_0(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
@@ -271,7 +155,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_1(uint32_t shared,
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_2(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_1(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
@@ -383,7 +267,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_2(uint32_t shared,
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x32_32x8x16_kernel_2(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
@@ -393,8 +277,8 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3(uint32_t shared,
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
     custard_f16 *sarB =
         (custard_f16 *) (shmem_base +
-                         (0 + (((uint32_t) 2U) * ((uint32_t) 512U))));
-    uint32_t num_k_tiles = (shared / 16);
+                         (0 + (((uint32_t) 2U) * ((uint32_t) 1024U))));
+    uint32_t num_k_tiles = (shared / 32);
     uint32_t num_n_tiles = (cols / 8);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
@@ -425,14 +309,14 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3(uint32_t shared,
         uint32_t __anf0 = bkIdx;
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
-        while (i < 512) {
+        while (i < 1024) {
             custard_f16 local[8] = {CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U)};
-            uint32_t row = ((i + offset) / 16);
-            uint32_t col = ((i + offset) % 16);
+            uint32_t row = ((i + offset) / 32);
+            uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 32))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 32))) + (__anf0 * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -440,7 +324,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3(uint32_t shared,
             while (k < 8) {
                 custard_f16 v = local[k];
                 uint32_t cidx = (col + k);
-                uint32_t ni = ((row * 16) + cidx);
+                uint32_t ni = ((row * 32) + cidx);
                 sarA[ni] = v;
                 k = (k + 1);
             }
@@ -449,13 +333,13 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3(uint32_t shared,
         }
         uint32_t offset1_1 = (tid * 8);
         uint32_t i1 = 0;
-        while (i1 < 128) {
+        while (i1 < 256) {
             custard_f16 local_1[8] = {CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 8);
             uint32_t col_1 = ((i1 + offset1_1) % 8);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 8)) +
+            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 8)) +
                                     (cols * row_1)) +
                                 col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
@@ -472,12 +356,12 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3(uint32_t shared,
         }
         __syncthreads();
         uint32_t dotIdx = 0;
-        while (dotIdx < 1) {
+        while (dotIdx < 2) {
             uint32_t __anf01 = dotIdx;
             uint32_t __anf02 = dotIdx;
             wmma::load_matrix_sync(aFrag,
-                (sarA + ((0 + (16 * (warpRow * 32))) + (__anf01 * 16))),
-                ((uint32_t) 16U));
+                (sarA + ((0 + (32 * (warpRow * 32))) + (__anf01 * 16))),
+                ((uint32_t) 32U));
             wmma::load_matrix_sync(bFrag,
                 (sarB + ((0 + (8 * (__anf02 * 16))) + (warpCol * 8))),
                 ((uint32_t) 8U));
@@ -495,7 +379,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3(uint32_t shared,
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x32_8x32x16_kernel_3(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
@@ -505,7 +389,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4(uint32_t shared,
     custard_f16 *sarA = (custard_f16 *) (shmem_base + 0);
     custard_f16 *sarB =
         (custard_f16 *) (shmem_base +
-                         (0 + (((uint32_t) 2U) * ((uint32_t) 1024U))));
+                         (0 + (((uint32_t) 2U) * ((uint32_t) 256U))));
     uint32_t num_k_tiles = (shared / 32);
     uint32_t num_n_tiles = (cols / 32);
     uint32_t mrow = (bid / num_n_tiles);
@@ -526,7 +410,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4(uint32_t shared,
         accumFrag = (nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 8, 32,
             16, custard_f16, void>) {0};
     KPR_LOAD_ACCUM(accumFrag,
-        (gC + ((((0 + (cols * ((bid / (cols / 32)) * 32))) +
+        (gC + ((((0 + (cols * ((bid / (cols / 32)) * 8))) +
                     ((bid % (cols / 32)) * 32)) +
                    (cols * (((tid / 32) / 1) * 8))) +
                   (((tid / 32) % 1) * 32))),
@@ -537,16 +421,15 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4(uint32_t shared,
         uint32_t __anf0 = bkIdx;
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
-        while (i < 1024) {
+        while (i < 256) {
             custard_f16 local[8] = {CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U)};
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
-            uint32_t offset1 =
-                ((((0 + (shared * (mrow * 32))) + (__anf0 * 32)) +
-                     (shared * row)) +
-                    col);
+            uint32_t offset1 = ((((0 + (shared * (mrow * 8))) + (__anf0 * 32)) +
+                                    (shared * row)) +
+                                col);
             vec_memcpy((local + 0), (gA + offset1));
             uint32_t k = 0;
             while (k < 8) {
@@ -598,7 +481,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4(uint32_t shared,
         }
         bkIdx = (bkIdx + 1);
     }
-    KPR_STORE((gC + ((((0 + (cols * ((bid / (cols / 32)) * 32))) +
+    KPR_STORE((gC + ((((0 + (cols * ((bid / (cols / 32)) * 8))) +
                           ((bid % (cols / 32)) * 32)) +
                          (cols * ((wid / 1) * 8))) +
                         ((wid % 1) * 32))),
@@ -607,7 +490,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4(uint32_t shared,
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_5(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_4(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
@@ -719,7 +602,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_5(uint32_t shared,
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_6(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_5(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
@@ -831,7 +714,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_6(uint32_t shared,
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_7(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_6(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
@@ -943,7 +826,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_7(uint32_t shared,
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_8(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_7(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
@@ -1055,7 +938,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_8(uint32_t shared,
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_9(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_8(uint32_t shared,
     uint32_t cols, custard_f16 *gC, custard_f16 *gA, uint32_t nthr,
     custard_f16 *gB)
 {
@@ -1167,7 +1050,7 @@ Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_9(uint32_t shared,
 
 /* hoisted by the Custard Kuiper rule */
 __global__ static void
-Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_10(uint32_t shared,
+Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_9(uint32_t shared,
     uint32_t cols, float *gC, custard_f16 *gA, uint32_t nthr, custard_f16 *gB)
 {
     uint8_t *shmem_base = (KPR_SHMEM_BASE);
@@ -1275,32 +1158,6 @@ Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_10(uint32_t shared,
         accumFrag, cols);
 }
 
-void Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x16_16x16x16(uint32_t rows,
-    uint32_t shared, uint32_t cols, custard_f16 *gA, custard_f16 *gB,
-    custard_f16 *gC)
-{
-    KPR_GUARD(((rows * cols) <= 2097152U));
-    KPR_GUARD(((rows % 64) == 0));
-    KPR_GUARD(((shared % 16) == 0));
-    KPR_GUARD(((cols % 64) == 0));
-    uint32_t nblk = ((rows / 64) * (cols / 64));
-    KPR_ASSERT((nblk <= 2097152U));
-    cudaStream_t s = (KPR_FRESH_STREAM());
-    KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
-                    (((uint32_t) 2U) * ((uint32_t) 1024U))));
-    KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x16_16x16x16_kernel_0,
-        ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
-            (((uint32_t) 2U) * ((uint32_t) 1024U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x16_16x16x16_kernel_0,
-        nblk, ((uint32_t) 512U),
-        ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
-            (((uint32_t) 2U) * ((uint32_t) 1024U))),
-        s, shared, cols, gC, gA, ((uint32_t) 512U), gB);
-    KPR_MUST_stream_sync(s);
-    KPR_MUST_stream_destroy(s);
-}
-
 void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16(uint32_t rows,
     uint32_t shared, uint32_t cols, custard_f16 *gA, custard_f16 *gB,
     custard_f16 *gC)
@@ -1315,10 +1172,10 @@ void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16(uint32_t rows,
     KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 2U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_1,
+        Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_0,
         ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_1,
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_32x8x16_kernel_0,
         nblk, ((uint32_t) 128U),
         ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))),
@@ -1341,10 +1198,10 @@ void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16(uint32_t rows,
     KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 2U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_2,
+        Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_1,
         ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_2,
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16_kernel_1,
         nblk, ((uint32_t) 128U),
         ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))),
@@ -1353,54 +1210,54 @@ void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_8x32x16(uint32_t rows,
     KPR_MUST_stream_destroy(s);
 }
 
-void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16(uint32_t rows,
-    uint32_t shared, uint32_t cols, custard_f16 *gA, custard_f16 *gB,
-    custard_f16 *gC)
-{
-    KPR_GUARD(((rows * cols) <= 2097152U));
-    KPR_GUARD(((rows % 32) == 0));
-    KPR_GUARD(((shared % 16) == 0));
-    KPR_GUARD(((cols % 8) == 0));
-    uint32_t nblk = ((rows / 32) * (cols / 8));
-    KPR_ASSERT((nblk <= 2097152U));
-    cudaStream_t s = (KPR_FRESH_STREAM());
-    KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 512U))) +
-                    (((uint32_t) 2U) * ((uint32_t) 128U))));
-    KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3,
-        ((0 + (((uint32_t) 2U) * ((uint32_t) 512U))) +
-            (((uint32_t) 2U) * ((uint32_t) 128U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x16_32x8x16_kernel_3,
-        nblk, ((uint32_t) 32U),
-        ((0 + (((uint32_t) 2U) * ((uint32_t) 512U))) +
-            (((uint32_t) 2U) * ((uint32_t) 128U))),
-        s, shared, cols, gC, gA, ((uint32_t) 32U), gB);
-    KPR_MUST_stream_sync(s);
-    KPR_MUST_stream_destroy(s);
-}
-
-void Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16(uint32_t rows,
+void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x32_32x8x16(uint32_t rows,
     uint32_t shared, uint32_t cols, custard_f16 *gA, custard_f16 *gB,
     custard_f16 *gC)
 {
     KPR_GUARD(((rows * cols) <= 2097152U));
     KPR_GUARD(((rows % 32) == 0));
     KPR_GUARD(((shared % 32) == 0));
-    KPR_GUARD(((cols % 32) == 0));
-    uint32_t nblk = ((rows / 32) * (cols / 32));
+    KPR_GUARD(((cols % 8) == 0));
+    uint32_t nblk = ((rows / 32) * (cols / 8));
     KPR_ASSERT((nblk <= 2097152U));
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
+                    (((uint32_t) 2U) * ((uint32_t) 256U))));
+    KPR_SET_MAX_DYN_SHMEM(
+        Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x32_32x8x16_kernel_2,
+        ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
+            (((uint32_t) 2U) * ((uint32_t) 256U))));
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_32x8x32_32x8x16_kernel_2,
+        nblk, ((uint32_t) 32U),
+        ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
+            (((uint32_t) 2U) * ((uint32_t) 256U))),
+        s, shared, cols, gC, gA, ((uint32_t) 32U), gB);
+    KPR_MUST_stream_sync(s);
+    KPR_MUST_stream_destroy(s);
+}
+
+void Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x32_8x32x16(uint32_t rows,
+    uint32_t shared, uint32_t cols, custard_f16 *gA, custard_f16 *gB,
+    custard_f16 *gC)
+{
+    KPR_GUARD(((rows * cols) <= 2097152U));
+    KPR_GUARD(((rows % 8) == 0));
+    KPR_GUARD(((shared % 32) == 0));
+    KPR_GUARD(((cols % 32) == 0));
+    uint32_t nblk = ((rows / 8) * (cols / 32));
+    KPR_ASSERT((nblk <= 2097152U));
+    cudaStream_t s = (KPR_FRESH_STREAM());
+    KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 256U))) +
                     (((uint32_t) 2U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4,
-        ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
+        Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x32_8x32x16_kernel_3,
+        ((0 + (((uint32_t) 2U) * ((uint32_t) 256U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x16_8x32x16_kernel_4,
-        nblk, ((uint32_t) 128U),
-        ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_8x32x32_8x32x16_kernel_3,
+        nblk, ((uint32_t) 32U),
+        ((0 + (((uint32_t) 2U) * ((uint32_t) 256U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))),
-        s, shared, cols, gC, gA, ((uint32_t) 128U), gB);
+        s, shared, cols, gC, gA, ((uint32_t) 32U), gB);
     KPR_MUST_stream_sync(s);
     KPR_MUST_stream_destroy(s);
 }
@@ -1419,10 +1276,10 @@ void Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16(uint32_t rows,
     KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 4096U))) +
                     (((uint32_t) 2U) * ((uint32_t) 4096U))));
     KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_5,
+        Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_4,
         ((0 + (((uint32_t) 2U) * ((uint32_t) 4096U))) +
             (((uint32_t) 2U) * ((uint32_t) 4096U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_5,
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_16x16x16_kernel_4,
         nblk, ((uint32_t) 512U),
         ((0 + (((uint32_t) 2U) * ((uint32_t) 4096U))) +
             (((uint32_t) 2U) * ((uint32_t) 4096U))),
@@ -1445,10 +1302,10 @@ void Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16(uint32_t rows,
     KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 4096U))) +
                     (((uint32_t) 2U) * ((uint32_t) 4096U))));
     KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_6,
+        Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_5,
         ((0 + (((uint32_t) 2U) * ((uint32_t) 4096U))) +
             (((uint32_t) 2U) * ((uint32_t) 4096U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_6,
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_32x8x16_kernel_5,
         nblk, ((uint32_t) 512U),
         ((0 + (((uint32_t) 2U) * ((uint32_t) 4096U))) +
             (((uint32_t) 2U) * ((uint32_t) 4096U))),
@@ -1471,10 +1328,10 @@ void Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16(uint32_t rows,
     KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 4096U))) +
                     (((uint32_t) 2U) * ((uint32_t) 4096U))));
     KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_7,
+        Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_6,
         ((0 + (((uint32_t) 2U) * ((uint32_t) 4096U))) +
             (((uint32_t) 2U) * ((uint32_t) 4096U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_7,
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_64x64x64_8x32x16_kernel_6,
         nblk, ((uint32_t) 512U),
         ((0 + (((uint32_t) 2U) * ((uint32_t) 4096U))) +
             (((uint32_t) 2U) * ((uint32_t) 4096U))),
@@ -1497,10 +1354,10 @@ void Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16(uint32_t rows,
     KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 2U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_8,
+        Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_7,
         ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_8,
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_32x32x32_16x16x16_kernel_7,
         nblk, ((uint32_t) 128U),
         ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))),
@@ -1523,10 +1380,10 @@ void Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16(uint32_t rows,
     KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 256U))) +
                     (((uint32_t) 2U) * ((uint32_t) 256U))));
     KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_9,
+        Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_8,
         ((0 + (((uint32_t) 2U) * ((uint32_t) 256U))) +
             (((uint32_t) 2U) * ((uint32_t) 256U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_9,
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f16_16x16x16_16x16x16_kernel_8,
         nblk, ((uint32_t) 32U),
         ((0 + (((uint32_t) 2U) * ((uint32_t) 256U))) +
             (((uint32_t) 2U) * ((uint32_t) 256U))),
@@ -1548,10 +1405,10 @@ void Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16(uint32_t rows,
     KPR_SHMEM_FITS(((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
                     (((uint32_t) 2U) * ((uint32_t) 1024U))));
     KPR_SET_MAX_DYN_SHMEM(
-        Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_10,
+        Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_9,
         ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))));
-    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_10,
+    KPR_KCALL(Klas_GEMM_TensorCore_g_gemm_f16_f32_32x32x32_16x16x16_kernel_9,
         nblk, ((uint32_t) 128U),
         ((0 + (((uint32_t) 2U) * ((uint32_t) 1024U))) +
             (((uint32_t) 2U) * ((uint32_t) 1024U))),
