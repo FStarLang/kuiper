@@ -207,10 +207,10 @@ fn kf
     (bm / (wm*tm) * (bn / (wn*tn))) warp_size;
   div_lt_bound (SZ.v tid) warp_size
     (bm / (wm*tm) * (bn / (wn*tn)));
-  let wid = tid /^ warp_size;
+  let [@@@inline_let] (wid) = tid /^ warp_size;
   div_lt_bound (SZ.v wid) (bn / (wn*tn)) (bm / (wm*tm));
-  let warpRow : szlt (bm / (wm*tm)) = wid /^ (bn/^(wn*^tn));
-  let warpCol : szlt (bn / (wn*tn)) = wid %^ (bn/^(wn*^tn));
+  let [@@@inline_let] (warpRow) : szlt (bm / (wm*tm)) = wid /^ (bn/^(wn*^tn));
+  let [@@@inline_let] (warpCol) : szlt (bn / (wn*tn)) = wid %^ (bn/^(wn*^tn));
 
   (* Tensor core fragments *)
   let aFrags = __alloc_array_fragment et_ab FragA tm tn tk FragLRM wm;
