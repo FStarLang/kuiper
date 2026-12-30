@@ -52,6 +52,8 @@ fn specialize_gpu
   (#_ : squash (bm/tm * bn/tn * warp_size <= max_threads))
   (#_ : squash (SZ.fits (bm*bk + bm/tm * bn/tn * warp_size)))
   (#_ : squash (SZ.fits (bk*bn + bm/tm * bn/tn * warp_size)))
+  (#_ : squash (chunk et_ab * ((bm/tm) * (bn/tn) * warp_size) /?+ (bm * bk)))
+  (#_ : squash (chunk et_ab * ((bm/tm) * (bn/tn) * warp_size) /?+ (bk * bn)))
 
   // do not specialize
   (rows shared cols : szp)
@@ -60,8 +62,6 @@ fn specialize_gpu
   (gC : array2 et_c (rm rows cols) { is_global gC })
   (#_ : squash (aligned 16 (core gA)))
   (#_ : squash (aligned 16 (core gB)))
-  (#_ : squash (chunk et_ab * ((bm/tm) * (bn/tn) * warp_size) /?+ (bm * bk)))
-  (#_ : squash (chunk et_ab * ((bm/tm) * (bn/tn) * warp_size) /?+ (bk * bn)))
   (#eA : chest2 et_ab rows shared)
   (#eB : chest2 et_ab shared cols)
   (#eC : chest2 et_c rows cols)
