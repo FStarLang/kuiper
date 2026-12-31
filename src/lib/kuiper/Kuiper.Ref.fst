@@ -13,10 +13,6 @@ module C = Kuiper.Array.Core
 
 include Kuiper.Ref.Base
 
-// Keep the dereference marker through specialization so accesses print as *r.
-[@@FStar.Custard.no_specialize]
-let deref_index : FStar.SizeT.t = FStar.SizeT.uint32_to_sizet _zero_for_deref
-
 ghost
 fn _unfold_loc (#a:Type0) (r:ref a) (#f:perm) (#v:a)
   requires on gpu_loc (pts_to r #f v)
@@ -76,7 +72,7 @@ fn read (#a:Type0) (r:ref a) (#f:perm) (#v:erased a)
   ensures pure (x == reveal v)
 {
   unfold pts_to;
-  let x = A.op_Dot_Lparen_Rparen (to_array r) deref_index;
+  let x = A.op_Dot_Lparen_Rparen (to_array r) 0sz;
   fold (pts_to r #f (reveal v));
   x
 }
@@ -87,13 +83,13 @@ fn write (#a:Type0) (r:ref a) (v:a)
   ensures r |-> v
 {
   unfold pts_to;
-  A.op_Dot_Lparen_Rparen_Less_Minus (to_array r) deref_index v;
+  A.op_Dot_Lparen_Rparen_Less_Minus (to_array r) 0sz v;
   with s. assert A.pts_to (to_array r) s;
   assert pure (Seq.equal s seq![v]);
   fold (pts_to r v);
 }
 
-inline_for_extraction noextract
+noextract
 fn memcpy_host_to_device (#a:Type0) {| sized a |}
   (dst:ref a) (src:R.ref a)
   preserves cpu
@@ -108,7 +104,7 @@ fn memcpy_host_to_device (#a:Type0) {| sized a |}
   _fold_loc dst;
 }
 
-inline_for_extraction noextract
+noextract
 fn memcpy_device_to_host (#a:Type0) {| sized a |}
   (dst:R.ref a) (src:ref a)
   preserves cpu
@@ -123,7 +119,7 @@ fn memcpy_device_to_host (#a:Type0) {| sized a |}
   _fold_loc src;
 }
 
-inline_for_extraction noextract
+noextract
 fn memcpy_device_to_device (#a:Type0) {| sized a |}
   (dst src:ref a)
   preserves cpu

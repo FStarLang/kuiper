@@ -40,7 +40,9 @@ fn write (#a:Type0) (r:ref a) (v:a)
 inline_for_extraction noextract
 let ( := ) = write
 
-inline_for_extraction noextract
+// Verified, but not inlined: the extraction plugin replaces each call with a
+// single CUDA copy of one element (KuiperCustard.fst, section 79).
+noextract
 fn memcpy_host_to_device (#a:Type0) {| sized a |}
   (dst:ref a) (src:R.ref a)
   preserves cpu
@@ -48,7 +50,7 @@ fn memcpy_host_to_device (#a:Type0) {| sized a |}
   requires on gpu_loc (dst |-> ('old <: a))
   ensures on gpu_loc (dst |-> 'v)
 
-inline_for_extraction noextract
+noextract
 fn memcpy_device_to_host (#a:Type0) {| sized a |}
   (dst:R.ref a) (src:ref a)
   preserves cpu
@@ -56,7 +58,7 @@ fn memcpy_device_to_host (#a:Type0) {| sized a |}
   requires dst |-> ('old <: a)
   ensures dst |-> 'v
 
-inline_for_extraction noextract
+noextract
 fn memcpy_device_to_device (#a:Type0) {| sized a |}
   (dst src:ref a)
   preserves cpu

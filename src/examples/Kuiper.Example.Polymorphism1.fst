@@ -23,7 +23,7 @@ fn kswap
 inline_for_extraction noextract
 let kernel
   (#t : Type0)
-  (#v1 #v2 : _)
+  (#v1 #v2 : erased t)
   (r1 : ref t{visibility_of_ref r1 == gpu_of})
   (r2 : ref t{visibility_of_ref r2 == gpu_of})
   : kernel_desc

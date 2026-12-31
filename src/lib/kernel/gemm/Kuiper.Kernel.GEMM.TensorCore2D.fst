@@ -95,12 +95,12 @@ let self_div (x : pos) : Lemma (x / x == 1)
   = FStar.Math.Lemmas.lemma_div_exact x x
 #pop-options
 
-#push-options "--fuel 1 --ifuel 1 --z3rlimit 10"
+#push-options "--fuel 1 --ifuel 1 --z3rlimit 20"
 inline_for_extraction noextract
 fn kf
   (#et_ab #et_c : Type0)
   {| scalar et_ab, has_vec_cpy et_ab, sc : scalar et_c |}
-  {| real_like et_ab, real_like et_c |}
+  {| real_like et_ab, real_like et_c, mma_approximation et_ab et_c |}
   (#m #n #k : szp)
   (#lA : layout2 m k) {| T.ctlayout lA |}
   (gA : array2 et_ab lA)
@@ -207,10 +207,10 @@ fn kf
     (bm / (wm*tm) * (bn / (wn*tn))) warp_size;
   div_lt_bound (SZ.v tid) warp_size
     (bm / (wm*tm) * (bn / (wn*tn)));
-  let wid = tid /^ warp_size;
+  let [@@@inline_let] (wid) = tid /^ warp_size;
   div_lt_bound (SZ.v wid) (bn / (wn*tn)) (bm / (wm*tm));
-  let warpRow : szlt (bm / (wm*tm)) = wid /^ (bn/^(wn*^tn));
-  let warpCol : szlt (bn / (wn*tn)) = wid %^ (bn/^(wn*^tn));
+  let [@@@inline_let] (warpRow) : szlt (bm / (wm*tm)) = wid /^ (bn/^(wn*^tn));
+  let [@@@inline_let] (warpCol) : szlt (bn / (wn*tn)) = wid %^ (bn/^(wn*^tn));
 
   (* Tensor core fragments *)
   let aFrags = __alloc_array_fragment et_ab FragA tm tn tk FragLRM wm;
@@ -502,7 +502,7 @@ inline_for_extraction noextract
 let mk_kernel
   (#et_ab #et_c : Type0)
   {| scalar et_ab, has_vec_cpy et_ab, scalar et_c |}
-  {| real_like et_ab, real_like et_c |}
+  {| real_like et_ab, real_like et_c, mma_approximation et_ab et_c |}
   (#m #n #k : szp)
   (#lA : layout2 m k) {| T.ctlayout lA |}
   (gA : array2 et_ab lA  { is_global gA })

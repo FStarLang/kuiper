@@ -23,15 +23,17 @@ let size_req rows shared cols blockWidth blockItemsK blockItemsX =
 
 inline_for_extraction
 type parameters (et : Type0) {| sized et, has_vec_cpy et |} = {
+  // Thread-to-column grouping; B and C keep their native vector widths.
+  workChunk : (k : szp { k <= 16 });
   rows : szp;
   shared : szp;
-  cols : (k : szp { chunk et /? k});
+  cols : (k : szp { workChunk /? k});
   blockItemsK : szp;
   blockItemsX : szp;
   blockWidth : (k : szp {
     (k * chunk et) /? blockItemsK /\
     (k * chunk sz) /? blockItemsK /\
-    (k * chunk et) /? blockItemsX
+    (k * workChunk) /? blockItemsX
   });
   sz_req : squash (size_req rows shared cols blockWidth blockItemsK blockItemsX);
 }
@@ -77,7 +79,13 @@ let allthreads
   (p : parameters et)
 : Pure sz
   (ensures fun r -> SZ.v r == allthreads_ p)
-= assert fits (max_blocks * max_threads); nblocks p *^ nthreads p
+= let nb = nblocks p in
+  let nt = nthreads p in
+  // nb * nt <= max_blocks * max_threads, which fits (nonlinear, spelled out)
+  FStar.Math.Lemmas.lemma_mult_le_right (SZ.v nt) (SZ.v nb) (SZ.v max_blocks);
+  FStar.Math.Lemmas.lemma_mult_le_left (SZ.v max_blocks) (SZ.v nt) (SZ.v max_threads);
+  assert fits (max_blocks * max_threads);
+  nb *^ nt
 #pop-options
 
 let brow
@@ -138,23 +146,43 @@ let tcol
   (p : parameters et)
   (bid : natlt (nblocks_ p))
   (tid : nat)
-: Ghost nat (requires true) (ensures fun c -> chunk et /? c)
+: Ghost nat (requires true) (ensures fun c -> p.workChunk /? c)
 =
-  lemma_divides_product (chunk et) tid;
-  assert chunk et /? (tid * chunk et);
+  lemma_divides_product p.workChunk tid;
+  assert p.workChunk /? (tid * p.workChunk);
   lemma_divides_product p.blockItemsX (bid / p.rows);
   assert p.blockItemsX /? bcol p bid;
-  Math.prod_divides (p.blockWidth) (chunk et) p.blockItemsX;
-  assert chunk et /? p.blockItemsX;
-  Math.divides_chain (chunk et) p.blockItemsX (bcol p bid);
-  lemma_divides_sum (chunk et) (bcol p bid) (tid * chunk et);
-  bcol p bid + tid * chunk et
+  Math.prod_divides p.blockWidth p.workChunk p.blockItemsX;
+  assert p.workChunk /? p.blockItemsX;
+  Math.divides_chain p.workChunk p.blockItemsX (bcol p bid);
+  lemma_divides_sum p.workChunk (bcol p bid) (tid * p.workChunk);
+  bcol p bid + tid * p.workChunk
 
 (* [c * s == 16] implies [c <= 16], with explicit nonlinear steps *)
 let chunk_le_16 (c s : nat)
   : Lemma (requires c * s == 16) (ensures c <= 16)
   = if s = 0 then FStar.Math.Lemmas.mul_zero_right_is_zero c
     else FStar.Math.Lemmas.lemma_mult_le_left c 1 s
+
+// Native vectors contain 16 bytes, so their element counts are comparable
+// powers of two. Their maximum is therefore a multiple of both counts.
+#push-options "--z3rlimit 30"
+let native_chunk_cases (c : pos) (s : nat)
+  : Lemma (requires c * s == 16)
+          (ensures c == 1 \/ c == 2 \/ c == 4 \/ c == 8 \/ c == 16)
+  = chunk_le_16 c s;
+    if c = 1 then () else if c = 2 then () else if c = 4 then ()
+    else if c = 8 then () else if c = 16 then () else ()
+
+inline_for_extraction noextract
+let working_chunk
+  (tb tc : Type0) {| sized tb, has_vec_cpy tb, sized tc, has_vec_cpy tc |}
+  : Tot (w : szp { w <= 16 /\ chunk tb /? w /\ chunk tc /? w /\
+                   SZ.v w == max (SZ.v (chunk tb)) (SZ.v (chunk tc)) })
+  = native_chunk_cases (chunk tb) (size #tb);
+    native_chunk_cases (chunk tc) (size #tc);
+    if chunk tb <=^ chunk tc then chunk tc else chunk tb
+#pop-options
 
 #push-options "--z3rlimit 15"
 inline_for_extraction noextract
@@ -164,15 +192,13 @@ let tcol_
   (bid : szlt (nblocks_ p))
   (tid : szlt p.blockWidth)
 : Pure sz (requires true) (ensures fun c -> SZ.v c == tcol p bid tid)
-= assert (SZ.v (chunk et) * SZ.v (size #et) == 16);
-  chunk_le_16 (SZ.v (chunk et)) (SZ.v (size #et));
-  assert (SZ.v (chunk et) <= 16);
+= assert (SZ.v p.workChunk <= 16);
   assert (SZ.v tid < SZ.v p.blockWidth /\ SZ.v p.blockWidth <= SZ.v max_threads);
-  let c : (c : sz { SZ.v c == SZ.v tid * SZ.v (chunk et) }) = tid *^ chunk et in
+  let c : (c : sz { SZ.v c == SZ.v tid * SZ.v p.workChunk }) = tid *^ p.workChunk in
   let b : (b : sz { SZ.v b == bcol p bid }) = bcol_ p bid in
   (* [c <= 1024 * 16] and [b < 10000], so [b + c] fits in 16 bits *)
-  FStar.Math.Lemmas.lemma_mult_le_right (SZ.v (chunk et)) (SZ.v tid) 1024;
-  FStar.Math.Lemmas.lemma_mult_le_left 1024 (SZ.v (chunk et)) 16;
+  FStar.Math.Lemmas.lemma_mult_le_right (SZ.v p.workChunk) (SZ.v tid) 1024;
+  FStar.Math.Lemmas.lemma_mult_le_left 1024 (SZ.v p.workChunk) 16;
   assert (SZ.v c <= 16384);
   assert_norm (pow2 16 == 65536);
   FStar.SizeT.fits_at_least_16 (SZ.v b + SZ.v c);
@@ -183,9 +209,9 @@ let tcol_
 let threadItemsX
   (#et : Type0) {| d : scalar et, sized et, hvc : has_vec_cpy et |}
   (p : parameters et)
-: Ghost nat (requires true) (ensures fun k -> chunk et /? k)
+: Ghost nat (requires true) (ensures fun k -> p.workChunk /? k)
 =
-  Math.prod_cancel_divides p.blockItemsX (chunk et) p.blockWidth;
+  Math.prod_cancel_divides p.blockItemsX p.workChunk p.blockWidth;
   p.blockItemsX / p.blockWidth
 
 (* Description of shared memory used in this kernel. *)
