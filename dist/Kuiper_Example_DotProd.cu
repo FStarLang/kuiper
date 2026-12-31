@@ -12,12 +12,12 @@ float Kuiper_Example_DotProd_matmul_dotprod_via_slice_f32(uint32_t m,
     float sum = 0.0f;
     while (k1 < k) {
         uint32_t vk = k1;
-        float __anf2 = sum;
+        float sum_val = sum;
         uint32_t ni = ((i * k) + vk);
-        float __anf1 = gA[ni];
+        float gA_ni = gA[ni];
         uint32_t ni1 = ((vk * n) + j);
-        float __anf0 = gB[ni1];
-        sum = (__anf2 + (__anf1 * __anf0));
+        float gB_ni1 = gB[ni1];
+        sum = (sum_val + (gA_ni * gB_ni1));
         k1 = (k1 + 1);
     }
     return sum;

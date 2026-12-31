@@ -21,13 +21,13 @@ Kuiper_Example_Fused_GEMM_gemm_sqrt_fused_kernel_0(uint32_t m, uint32_t n,
         float sum = 0.0f;
         while (k1 < k) {
             uint32_t vk = k1;
-            float __anf2 = sum;
+            float sum_val = sum;
             uint32_t ni = ((trow * k) + vk);
-            custard_f16 __anf1 = gA[ni];
+            custard_f16 gA_ni = gA[ni];
             uint32_t ni1 = ((vk * n) + tcol);
-            custard_f16 __anf0 = gB[ni1];
-            sum = (__anf2 + ((sqrtf((kpr_cast_f16_to_f32(__anf1)))) *
-                                (kpr_cast_f16_to_f32(__anf0))));
+            custard_f16 gB_ni1 = gB[ni1];
+            sum = (sum_val + ((sqrtf((kpr_cast_f16_to_f32(gA_ni)))) *
+                                 (kpr_cast_f16_to_f32(gB_ni1))));
             k1 = (k1 + 1);
         }
         custard_f16 v1 = (kpr_cast_f32_to_f16(sum));

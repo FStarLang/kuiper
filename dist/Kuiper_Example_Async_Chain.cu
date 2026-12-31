@@ -12,32 +12,32 @@ Kuiper_Example_Async_Chain_main_kernel_2(uint64_t *r);
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Async_Chain_main_kernel_0(uint64_t *r)
 {
-    uint64_t __anf0 = r[0];
-    r[0] = (__anf0 + 1);
+    uint64_t r_0 = r[0];
+    r[0] = (r_0 + 1);
 }
 
 /* hoisted by the Custard Kuiper rule */
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Async_Chain_main_kernel_1(uint64_t *r)
 {
-    uint64_t __anf0 = r[0];
-    r[0] = (__anf0 + 1);
+    uint64_t r_0 = r[0];
+    r[0] = (r_0 + 1);
 }
 
 /* hoisted by the Custard Kuiper rule */
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Async_Chain_main_kernel_2(uint64_t *r)
 {
-    uint64_t __anf0 = r[0];
-    r[0] = (__anf0 + 1);
+    uint64_t r_0 = r[0];
+    r[0] = (r_0 + 1);
 }
 
 uint64_t *Kuiper_Example_Async_Chain_galloc(uint64_t x)
 {
     uint64_t r = x;
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    uint64_t *gr = (uint64_t *) tmp;
+    uint64_t *gr = (uint64_t *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(gr, &r, (uint64_t) 8);
     return gr;
 }

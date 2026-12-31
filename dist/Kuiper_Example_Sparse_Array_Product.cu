@@ -9,8 +9,8 @@ uint32_t Kuiper_Example_Sparse_Array_Product_sarray_product_dense_u32(
     while (i < a.nnz) {
         uint32_t x = a.elems[i];
         uint32_t y = v[a.pos[i]];
-        uint32_t __anf0 = dp;
-        dp = (__anf0 + (x * y));
+        uint32_t dp_val = dp;
+        dp = (dp_val + (x * y));
         i = (i + 1);
     }
     return dp;

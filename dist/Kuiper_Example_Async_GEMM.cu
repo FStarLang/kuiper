@@ -23,12 +23,12 @@ Kuiper_Example_Async_GEMM_main_kernel_0(float *a, float *b, float *s1)
         float sum = 0.0f;
         while (k < 1024) {
             uint32_t vk = k;
-            float __anf2 = sum;
+            float sum_val = sum;
             uint32_t ni = ((trow * 1024) + vk);
-            float __anf1 = a[ni];
+            float a_ni = a[ni];
             uint32_t ni1 = ((vk * 1024) + tcol);
-            float __anf0 = b[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            float b_ni1 = b[ni1];
+            sum = (sum_val + (a_ni * b_ni1));
             k = (k + 1);
         }
         uint32_t ni_1 = ((trow * 1024) + tcol);
@@ -51,12 +51,12 @@ Kuiper_Example_Async_GEMM_main_kernel_1(float *c, float *d, float *s2)
         float sum = 0.0f;
         while (k < 1024) {
             uint32_t vk = k;
-            float __anf2 = sum;
+            float sum_val = sum;
             uint32_t ni = ((trow * 1024) + vk);
-            float __anf1 = c[ni];
+            float c_ni = c[ni];
             uint32_t ni1 = ((vk * 1024) + tcol);
-            float __anf0 = d[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            float d_ni1 = d[ni1];
+            sum = (sum_val + (c_ni * d_ni1));
             k = (k + 1);
         }
         uint32_t ni_1 = ((trow * 1024) + tcol);
@@ -79,12 +79,12 @@ Kuiper_Example_Async_GEMM_main_kernel_2(float *s1, float *s2, float *r)
         float sum = 0.0f;
         while (k < 1024) {
             uint32_t vk = k;
-            float __anf2 = sum;
+            float sum_val = sum;
             uint32_t ni = ((trow * 1024) + vk);
-            float __anf1 = s1[ni];
+            float s1_ni = s1[ni];
             uint32_t ni1 = ((vk * 1024) + tcol);
-            float __anf0 = s2[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            float s2_ni1 = s2[ni1];
+            sum = (sum_val + (s1_ni * s2_ni1));
             k = (k + 1);
         }
         uint32_t ni_1 = ((trow * 1024) + tcol);
@@ -97,14 +97,14 @@ void Kuiper_Example_Async_GEMM_main(
 {
     cudaStream_t str1 = (KPR_FRESH_STREAM());
     cudaStream_t str2 = (KPR_FRESH_STREAM());
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1048576U)));
-    float *s1 = (float *) tmp;
+    float *s1 = (float *) kpr_gpu_alloc_result;
     KPR_KCALL(Kuiper_Example_Async_GEMM_main_kernel_0, ((uint32_t) 1024U),
         ((uint32_t) 1024U), ((uint32_t) 0U), str1, a, b, s1);
-    uint8_t *tmp1 =
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1048576U)));
-    float *s2 = (float *) tmp1;
+    float *s2 = (float *) kpr_gpu_alloc_result1;
     KPR_KCALL(Kuiper_Example_Async_GEMM_main_kernel_1, ((uint32_t) 1024U),
         ((uint32_t) 1024U), ((uint32_t) 0U), str2, c, d, s2);
     KPR_MUST_stream_sync(str1);

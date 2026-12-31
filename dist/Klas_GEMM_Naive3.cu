@@ -35,9 +35,9 @@ Klas_GEMM_Naive3_g_matmul_bf16_rrr_kernel_0(uint32_t m, uint32_t n, uint32_t k,
         custard_bf16 acc = CUSTARD_BF16_LIT(0U);
         custard_bf16 c = CUSTARD_BF16_LIT(0U);
         while (k1 < k) {
-            uint32_t __anf0 = k1;
-            uint32_t ni = ((trow * k) + __anf0);
-            uint32_t ni1 = ((__anf0 * n) + tcol);
+            uint32_t k1_val = k1;
+            uint32_t ni = ((trow * k) + k1_val);
+            uint32_t ni1 = ((k1_val * n) + tcol);
             custard_bf16 y = custard_bf16_mul(gA[ni], gB[ni1]);
             custard_bf16 old_acc = acc;
             custard_bf16 yc = custard_bf16_sub(y, c);
@@ -68,9 +68,9 @@ Klas_GEMM_Naive3_g_matmul_f32_rrr_kernel_1(
         float acc = 0.0f;
         float c = 0.0f;
         while (k1 < k) {
-            uint32_t __anf0 = k1;
-            uint32_t ni = ((trow * k) + __anf0);
-            uint32_t ni1 = ((__anf0 * n) + tcol);
+            uint32_t k1_val = k1;
+            uint32_t ni = ((trow * k) + k1_val);
+            uint32_t ni1 = ((k1_val * n) + tcol);
             float y = (gA[ni] * gB[ni1]);
             float old_acc = acc;
             float yc = (y - c);
@@ -101,9 +101,9 @@ Klas_GEMM_Naive3_g_matmul_f64_rrr_kernel_2(
         double acc = 0.0;
         double c = 0.0;
         while (k1 < k) {
-            uint32_t __anf0 = k1;
-            uint32_t ni = ((trow * k) + __anf0);
-            uint32_t ni1 = ((__anf0 * n) + tcol);
+            uint32_t k1_val = k1;
+            uint32_t ni = ((trow * k) + k1_val);
+            uint32_t ni1 = ((k1_val * n) + tcol);
             double y = (gA[ni] * gB[ni1]);
             double old_acc = acc;
             double yc = (y - c);
@@ -134,9 +134,9 @@ Klas_GEMM_Naive3_g_matmul_bf16_ccc_kernel_3(uint32_t m, uint32_t n,
         custard_bf16 acc = CUSTARD_BF16_LIT(0U);
         custard_bf16 c = CUSTARD_BF16_LIT(0U);
         while (k1 < k) {
-            uint32_t __anf0 = k1;
-            uint32_t ni = ((__anf0 * m) + trow);
-            uint32_t ni1 = ((tcol * k) + __anf0);
+            uint32_t k1_val = k1;
+            uint32_t ni = ((k1_val * m) + trow);
+            uint32_t ni1 = ((tcol * k) + k1_val);
             custard_bf16 y = custard_bf16_mul(gA[ni], gB[ni1]);
             custard_bf16 old_acc = acc;
             custard_bf16 yc = custard_bf16_sub(y, c);
@@ -167,9 +167,9 @@ Klas_GEMM_Naive3_g_matmul_f32_ccc_kernel_4(
         float acc = 0.0f;
         float c = 0.0f;
         while (k1 < k) {
-            uint32_t __anf0 = k1;
-            uint32_t ni = ((__anf0 * m) + trow);
-            uint32_t ni1 = ((tcol * k) + __anf0);
+            uint32_t k1_val = k1;
+            uint32_t ni = ((k1_val * m) + trow);
+            uint32_t ni1 = ((tcol * k) + k1_val);
             float y = (gA[ni] * gB[ni1]);
             float old_acc = acc;
             float yc = (y - c);
@@ -200,9 +200,9 @@ Klas_GEMM_Naive3_g_matmul_f64_ccc_kernel_5(
         double acc = 0.0;
         double c = 0.0;
         while (k1 < k) {
-            uint32_t __anf0 = k1;
-            uint32_t ni = ((__anf0 * m) + trow);
-            uint32_t ni1 = ((tcol * k) + __anf0);
+            uint32_t k1_val = k1;
+            uint32_t ni = ((k1_val * m) + trow);
+            uint32_t ni1 = ((tcol * k) + k1_val);
             double y = (gA[ni] * gB[ni1]);
             double old_acc = acc;
             double yc = (y - c);

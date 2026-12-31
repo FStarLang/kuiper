@@ -309,7 +309,11 @@ let tile5_reshape_f (batch m k tile : nat)
 let tile5_reshape_inj (batch m k tile : nat)
   : (abs (batch @| m @| k @| tile @| tile @| INil) @~> abs (batch @| (m * tile) @| (k * tile) @| INil))
   = mk_injection (tile5_reshape_f batch m k tile)
-      (fun (p1, (mr1, (kc1, (a1, (b1, ()))))) (p2, (mr2, (kc2, (a2, (b2, ()))))) -> ())
+      (fun (x : abs (batch @| m @| k @| tile @| tile @| INil)) y ->
+        let (p1, (mr1, (kc1, (a1, (b1, ()))))) = x in
+        let (p2, (mr2, (kc2, (a2, (b2, ()))))) = y in
+        lemma_eucl_unique tile mr1 a1 mr2 a2;
+        lemma_eucl_unique tile kc1 b1 kc2 b2)
 
 let tile5_layout (#batch #m #k #tile : nat)
   (l : tlayout (batch @| (m * tile) @| (k * tile) @| INil))

@@ -67,9 +67,9 @@ Kuiper_Example_Float32GPU_arithmetic_kernel_4(
 float Kuiper_Example_Float32GPU_multiply(float x, float y)
 {
     float out = 0.0f;
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *device = (float *) tmp;
+    float *device = (float *) kpr_gpu_alloc_result;
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Float32GPU_multiply_kernel_0, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, x, y, device);
@@ -83,9 +83,9 @@ float Kuiper_Example_Float32GPU_multiply(float x, float y)
 float Kuiper_Example_Float32GPU_exponentiate(float x)
 {
     float out = 0.0f;
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *device = (float *) tmp;
+    float *device = (float *) kpr_gpu_alloc_result;
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Float32GPU_exponentiate_kernel_1, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, x, device);
@@ -99,9 +99,9 @@ float Kuiper_Example_Float32GPU_exponentiate(float x)
 float Kuiper_Example_Float32GPU_reciprocal(float x)
 {
     float out = 0.0f;
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *device = (float *) tmp;
+    float *device = (float *) kpr_gpu_alloc_result;
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Float32GPU_reciprocal_kernel_2, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, x, device);
@@ -115,9 +115,9 @@ float Kuiper_Example_Float32GPU_reciprocal(float x)
 float Kuiper_Example_Float32GPU_inverse_root(float x)
 {
     float out = 0.0f;
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *device = (float *) tmp;
+    float *device = (float *) kpr_gpu_alloc_result;
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_Float32GPU_inverse_root_kernel_3, ((uint32_t) 1U),
         ((uint32_t) 1U), ((uint32_t) 0U), s, x, device);

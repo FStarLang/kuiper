@@ -23,10 +23,10 @@ __global__ static void Klas_HReduce_reduce_f16_plus_kernel_0(
     uint32_t idx = tid;
     while (idx < lena) {
         custard_f16 v = x_[idx];
-        custard_f16 __anf0 = acc;
-        acc = custard_f16_add(__anf0, v);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        custard_f16 acc_val = acc;
+        acc = custard_f16_add(acc_val, v);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -64,10 +64,10 @@ __global__ static void Klas_HReduce_reduce_f32_plus_kernel_1(
     uint32_t idx = tid;
     while (idx < lena) {
         float v = x_[idx];
-        float __anf0 = acc;
-        acc = (__anf0 + v);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        float acc_val = acc;
+        acc = (acc_val + v);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -104,10 +104,10 @@ __global__ static void Klas_HReduce_reduce_f64_plus_kernel_2(
     uint32_t idx = tid;
     while (idx < lena) {
         double v = x_[idx];
-        double __anf0 = acc;
-        acc = (__anf0 + v);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        double acc_val = acc;
+        acc = (acc_val + v);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -144,10 +144,10 @@ __global__ static void Klas_HReduce_reduce_u32_plus_kernel_3(
     uint32_t idx = tid;
     while (idx < lena) {
         uint32_t v = x_[idx];
-        uint32_t __anf0 = acc;
-        acc = (__anf0 + v);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        uint32_t acc_val = acc;
+        acc = (acc_val + v);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((uint32_t *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -184,10 +184,10 @@ __global__ static void Klas_HReduce_reduce_u64_plus_kernel_4(
     uint32_t idx = tid;
     while (idx < lena) {
         uint64_t v = x_[idx];
-        uint64_t __anf0 = acc;
-        acc = (__anf0 + v);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        uint64_t acc_val = acc;
+        acc = (acc_val + v);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((uint64_t *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -219,9 +219,9 @@ custard_f16 Klas_HReduce_reduce_f16_plus(
     uint64_t lena64 = (uint64_t) lena;
     uint64_t nth64 = (uint64_t) nth;
     KPR_ASSERT((!((lena64 + nth64) < lena64)));
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
-    custard_f16 *out0 = (custard_f16 *) tmp;
+    custard_f16 *out0 = (custard_f16 *) kpr_gpu_alloc_result;
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (2 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
@@ -249,9 +249,9 @@ float Klas_HReduce_reduce_f32_plus(uint32_t nth, uint32_t lena, float *a)
     uint64_t lena64 = (uint64_t) lena;
     uint64_t nth64 = (uint64_t) nth;
     KPR_ASSERT((!((lena64 + nth64) < lena64)));
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *out0 = (float *) tmp;
+    float *out0 = (float *) kpr_gpu_alloc_result;
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (4 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
@@ -279,9 +279,9 @@ double Klas_HReduce_reduce_f64_plus(uint32_t nth, uint32_t lena, double *a)
     uint64_t lena64 = (uint64_t) lena;
     uint64_t nth64 = (uint64_t) nth;
     KPR_ASSERT((!((lena64 + nth64) < lena64)));
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    double *out0 = (double *) tmp;
+    double *out0 = (double *) kpr_gpu_alloc_result;
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (8 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
@@ -309,9 +309,9 @@ uint32_t Klas_HReduce_reduce_u32_plus(uint32_t nth, uint32_t lena, uint32_t *a)
     uint64_t lena64 = (uint64_t) lena;
     uint64_t nth64 = (uint64_t) nth;
     KPR_ASSERT((!((lena64 + nth64) < lena64)));
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    uint32_t *out0 = (uint32_t *) tmp;
+    uint32_t *out0 = (uint32_t *) kpr_gpu_alloc_result;
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (4 * nth)));
     KPR_SET_MAX_DYN_SHMEM(
@@ -339,9 +339,9 @@ uint64_t Klas_HReduce_reduce_u64_plus(uint32_t nth, uint32_t lena, uint64_t *a)
     uint64_t lena64 = (uint64_t) lena;
     uint64_t nth64 = (uint64_t) nth;
     KPR_ASSERT((!((lena64 + nth64) < lena64)));
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    uint64_t *out0 = (uint64_t *) tmp;
+    uint64_t *out0 = (uint64_t *) kpr_gpu_alloc_result;
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_SHMEM_FITS((0 + (8 * nth)));
     KPR_SET_MAX_DYN_SHMEM(

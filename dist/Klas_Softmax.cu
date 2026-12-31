@@ -121,21 +121,21 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f16_kernel_0(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         custard_f16 v = a_[idx];
-        custard_f16 __anf0 = acc;
-        acc = (kpr_hfmax(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        custard_f16 acc_val = acc;
+        acc = (kpr_hfmax(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 custard_f16 s =
@@ -180,10 +180,10 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f16_kernel_2(
     uint32_t idx = tid;
     while (idx < lena) {
         custard_f16 v_ = (hexp(a_[idx]));
-        custard_f16 __anf0 = acc;
-        acc = custard_f16_add(__anf0, v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        custard_f16 acc_val = acc;
+        acc = custard_f16_add(acc_val, v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -238,21 +238,21 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f32_kernel_4(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         float v = a_[idx];
-        float __anf0 = acc;
-        acc = (fmaxf(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        float acc_val = acc;
+        acc = (fmaxf(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 float s = (fmaxf(((float *) (shmem_base + 0))[tid],
@@ -295,10 +295,10 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f32_kernel_6(
     uint32_t idx = tid;
     while (idx < lena) {
         float v_ = (expf(a_[idx]));
-        float __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        float acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -351,21 +351,21 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f64_kernel_8(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         double v = a_[idx];
-        double __anf0 = acc;
-        acc = (fmax(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        double acc_val = acc;
+        acc = (fmax(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 double s = (fmax(((double *) (shmem_base + 0))[tid],
@@ -408,10 +408,10 @@ __global__ static void Klas_Softmax_softmax_gpu_n_f64_kernel_10(
     uint32_t idx = tid;
     while (idx < lena) {
         double v_ = (exp(a_[idx]));
-        double __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        double acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -465,21 +465,21 @@ __global__ static void Klas_Softmax_softmax_gpu_f16_kernel_12(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         custard_f16 v = a_[idx];
-        custard_f16 __anf0 = acc;
-        acc = (kpr_hfmax(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        custard_f16 acc_val = acc;
+        acc = (kpr_hfmax(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 custard_f16 s =
@@ -525,10 +525,10 @@ Klas_Softmax_softmax_gpu_f16_kernel_14(
     uint32_t idx = tid;
     while (idx < lena) {
         custard_f16 v_ = (hexp(a_[idx]));
-        custard_f16 __anf0 = acc;
-        acc = custard_f16_add(__anf0, v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + 1024);
+        custard_f16 acc_val = acc;
+        acc = custard_f16_add(acc_val, v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + 1024);
     }
     ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -583,21 +583,21 @@ __global__ static void Klas_Softmax_softmax_gpu_f32_kernel_16(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         float v = a_[idx];
-        float __anf0 = acc;
-        acc = (fmaxf(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        float acc_val = acc;
+        acc = (fmaxf(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 float s = (fmaxf(((float *) (shmem_base + 0))[tid],
@@ -640,10 +640,10 @@ Klas_Softmax_softmax_gpu_f32_kernel_18(uint32_t lena, float *a_, float *sums)
     uint32_t idx = tid;
     while (idx < lena) {
         float v_ = (expf(a_[idx]));
-        float __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + 1024);
+        float acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + 1024);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -696,21 +696,21 @@ __global__ static void Klas_Softmax_softmax_gpu_f64_kernel_20(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         double v = a_[idx];
-        double __anf0 = acc;
-        acc = (fmax(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        double acc_val = acc;
+        acc = (fmax(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 double s = (fmax(((double *) (shmem_base + 0))[tid],
@@ -753,10 +753,10 @@ Klas_Softmax_softmax_gpu_f64_kernel_22(uint32_t lena, double *a_, double *sums)
     uint32_t idx = tid;
     while (idx < lena) {
         double v_ = (exp(a_[idx]));
-        double __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + 1024);
+        double acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + 1024);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -809,21 +809,21 @@ __global__ static void Klas_Softmax_softmax_n_f16_kernel_24(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         custard_f16 v = a_[idx];
-        custard_f16 __anf0 = acc;
-        acc = (kpr_hfmax(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        custard_f16 acc_val = acc;
+        acc = (kpr_hfmax(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 custard_f16 s =
@@ -868,10 +868,10 @@ __global__ static void Klas_Softmax_softmax_n_f16_kernel_26(
     uint32_t idx = tid;
     while (idx < lena) {
         custard_f16 v_ = (hexp(a_[idx]));
-        custard_f16 __anf0 = acc;
-        acc = custard_f16_add(__anf0, v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        custard_f16 acc_val = acc;
+        acc = custard_f16_add(acc_val, v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -926,21 +926,21 @@ __global__ static void Klas_Softmax_softmax_n_f32_kernel_28(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         float v = a_[idx];
-        float __anf0 = acc;
-        acc = (fmaxf(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        float acc_val = acc;
+        acc = (fmaxf(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 float s = (fmaxf(((float *) (shmem_base + 0))[tid],
@@ -983,10 +983,10 @@ __global__ static void Klas_Softmax_softmax_n_f32_kernel_30(
     uint32_t idx = tid;
     while (idx < lena) {
         float v_ = (expf(a_[idx]));
-        float __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        float acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -1039,21 +1039,21 @@ __global__ static void Klas_Softmax_softmax_n_f64_kernel_32(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         double v = a_[idx];
-        double __anf0 = acc;
-        acc = (fmax(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        double acc_val = acc;
+        acc = (fmax(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 double s = (fmax(((double *) (shmem_base + 0))[tid],
@@ -1096,10 +1096,10 @@ __global__ static void Klas_Softmax_softmax_n_f64_kernel_34(
     uint32_t idx = tid;
     while (idx < lena) {
         double v_ = (exp(a_[idx]));
-        double __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        double acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -1152,21 +1152,21 @@ __global__ static void Klas_Softmax_softmax_f16_kernel_36(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         custard_f16 v = a_[idx];
-        custard_f16 __anf0 = acc;
-        acc = (kpr_hfmax(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        custard_f16 acc_val = acc;
+        acc = (kpr_hfmax(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 custard_f16 s =
@@ -1212,10 +1212,10 @@ Klas_Softmax_softmax_f16_kernel_38(
     uint32_t idx = tid;
     while (idx < lena) {
         custard_f16 v_ = (hexp(a_[idx]));
-        custard_f16 __anf0 = acc;
-        acc = custard_f16_add(__anf0, v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + 1024);
+        custard_f16 acc_val = acc;
+        acc = custard_f16_add(acc_val, v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + 1024);
     }
     ((custard_f16 *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -1270,21 +1270,21 @@ __global__ static void Klas_Softmax_softmax_f32_kernel_40(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         float v = a_[idx];
-        float __anf0 = acc;
-        acc = (fmaxf(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        float acc_val = acc;
+        acc = (fmaxf(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 float s = (fmaxf(((float *) (shmem_base + 0))[tid],
@@ -1327,10 +1327,10 @@ Klas_Softmax_softmax_f32_kernel_42(uint32_t lena, float *a_, float *sums)
     uint32_t idx = tid;
     while (idx < lena) {
         float v_ = (expf(a_[idx]));
-        float __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + 1024);
+        float acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + 1024);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -1383,21 +1383,21 @@ __global__ static void Klas_Softmax_softmax_f64_kernel_44(
     uint32_t idx = (tid + nthm);
     while (idx < lena) {
         double v = a_[idx];
-        double __anf0 = acc;
-        acc = (fmax(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        double acc_val = acc;
+        acc = (fmax(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n) < nthm) {
-        uint32_t __anf0_1 = n;
+        uint32_t n_val = n;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n_val + 1)) -
                                  1)) == 0);
             if (b) {
                 double s = (fmax(((double *) (shmem_base + 0))[tid],
@@ -1440,10 +1440,10 @@ Klas_Softmax_softmax_f64_kernel_46(uint32_t lena, double *a_, double *sums)
     uint32_t idx = tid;
     while (idx < lena) {
         double v_ = (exp(a_[idx]));
-        double __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + 1024);
+        double acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + 1024);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n = 0;
@@ -1487,12 +1487,12 @@ Klas_Softmax_softmax_f64_kernel_47(uint32_t lena, double *sums, double *a_)
 
 void Klas_Softmax_softmax_gpu_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
 {
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
-    custard_f16 *maxs = (custard_f16 *) tmp;
-    uint8_t *tmp1 =
+    custard_f16 *maxs = (custard_f16 *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
-    custard_f16 *sums = (custard_f16 *) tmp1;
+    custard_f16 *sums = (custard_f16 *) kpr_gpu_alloc_result1;
     uint32_t nthm;
     if (nth <= lena) {
         nthm = nth;
@@ -1545,12 +1545,12 @@ void Klas_Softmax_softmax_gpu_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
 
 void Klas_Softmax_softmax_gpu_n_f32(uint32_t nth, uint32_t lena, float *a)
 {
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *maxs = (float *) tmp;
-    uint8_t *tmp1 =
+    float *maxs = (float *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *sums = (float *) tmp1;
+    float *sums = (float *) kpr_gpu_alloc_result1;
     uint32_t nthm;
     if (nth <= lena) {
         nthm = nth;
@@ -1603,12 +1603,12 @@ void Klas_Softmax_softmax_gpu_n_f32(uint32_t nth, uint32_t lena, float *a)
 
 void Klas_Softmax_softmax_gpu_n_f64(uint32_t nth, uint32_t lena, double *a)
 {
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    double *maxs = (double *) tmp;
-    uint8_t *tmp1 =
+    double *maxs = (double *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    double *sums = (double *) tmp1;
+    double *sums = (double *) kpr_gpu_alloc_result1;
     uint32_t nthm;
     if (nth <= lena) {
         nthm = nth;
@@ -1661,12 +1661,12 @@ void Klas_Softmax_softmax_gpu_n_f64(uint32_t nth, uint32_t lena, double *a)
 
 void Klas_Softmax_softmax_gpu_f16(uint32_t lena, custard_f16 *a)
 {
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
-    custard_f16 *maxs = (custard_f16 *) tmp;
-    uint8_t *tmp1 =
+    custard_f16 *maxs = (custard_f16 *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
-    custard_f16 *sums = (custard_f16 *) tmp1;
+    custard_f16 *sums = (custard_f16 *) kpr_gpu_alloc_result1;
     uint32_t nthm;
     if (1024 <= lena) {
         nthm = 1024;
@@ -1720,12 +1720,12 @@ void Klas_Softmax_softmax_gpu_f16(uint32_t lena, custard_f16 *a)
 
 void Klas_Softmax_softmax_gpu_f32(uint32_t lena, float *a)
 {
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *maxs = (float *) tmp;
-    uint8_t *tmp1 =
+    float *maxs = (float *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *sums = (float *) tmp1;
+    float *sums = (float *) kpr_gpu_alloc_result1;
     uint32_t nthm;
     if (1024 <= lena) {
         nthm = 1024;
@@ -1779,12 +1779,12 @@ void Klas_Softmax_softmax_gpu_f32(uint32_t lena, float *a)
 
 void Klas_Softmax_softmax_gpu_f64(uint32_t lena, double *a)
 {
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    double *maxs = (double *) tmp;
-    uint8_t *tmp1 =
+    double *maxs = (double *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    double *sums = (double *) tmp1;
+    double *sums = (double *) kpr_gpu_alloc_result1;
     uint32_t nthm;
     if (1024 <= lena) {
         nthm = 1024;
@@ -1838,15 +1838,16 @@ void Klas_Softmax_softmax_gpu_f64(uint32_t lena, double *a)
 
 void Klas_Softmax_softmax_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
 {
-    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), lena));
-    custard_f16 *ga = (custard_f16 *) tmp;
+    uint8_t *kpr_gpu_alloc_result =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), lena));
+    custard_f16 *ga = (custard_f16 *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(ga, a, ((uint64_t) 2 * (uint64_t) lena));
-    uint8_t *tmp1 =
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
-    custard_f16 *maxs = (custard_f16 *) tmp1;
-    uint8_t *tmp2 =
+    custard_f16 *maxs = (custard_f16 *) kpr_gpu_alloc_result1;
+    uint8_t *kpr_gpu_alloc_result2 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
-    custard_f16 *sums = (custard_f16 *) tmp2;
+    custard_f16 *sums = (custard_f16 *) kpr_gpu_alloc_result2;
     uint32_t nthm;
     if (nth <= lena) {
         nthm = nth;
@@ -1901,15 +1902,16 @@ void Klas_Softmax_softmax_n_f16(uint32_t nth, uint32_t lena, custard_f16 *a)
 
 void Klas_Softmax_softmax_n_f32(uint32_t nth, uint32_t lena, float *a)
 {
-    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), lena));
-    float *ga = (float *) tmp;
+    uint8_t *kpr_gpu_alloc_result =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), lena));
+    float *ga = (float *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(ga, a, ((uint64_t) 4 * (uint64_t) lena));
-    uint8_t *tmp1 =
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *maxs = (float *) tmp1;
-    uint8_t *tmp2 =
+    float *maxs = (float *) kpr_gpu_alloc_result1;
+    uint8_t *kpr_gpu_alloc_result2 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *sums = (float *) tmp2;
+    float *sums = (float *) kpr_gpu_alloc_result2;
     uint32_t nthm;
     if (nth <= lena) {
         nthm = nth;
@@ -1964,15 +1966,16 @@ void Klas_Softmax_softmax_n_f32(uint32_t nth, uint32_t lena, float *a)
 
 void Klas_Softmax_softmax_n_f64(uint32_t nth, uint32_t lena, double *a)
 {
-    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), lena));
-    double *ga = (double *) tmp;
+    uint8_t *kpr_gpu_alloc_result =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), lena));
+    double *ga = (double *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(ga, a, ((uint64_t) 8 * (uint64_t) lena));
-    uint8_t *tmp1 =
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    double *maxs = (double *) tmp1;
-    uint8_t *tmp2 =
+    double *maxs = (double *) kpr_gpu_alloc_result1;
+    uint8_t *kpr_gpu_alloc_result2 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    double *sums = (double *) tmp2;
+    double *sums = (double *) kpr_gpu_alloc_result2;
     uint32_t nthm;
     if (nth <= lena) {
         nthm = nth;
@@ -2027,15 +2030,16 @@ void Klas_Softmax_softmax_n_f64(uint32_t nth, uint32_t lena, double *a)
 
 void Klas_Softmax_softmax_f16(uint32_t lena, custard_f16 *a)
 {
-    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), lena));
-    custard_f16 *ga = (custard_f16 *) tmp;
+    uint8_t *kpr_gpu_alloc_result =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), lena));
+    custard_f16 *ga = (custard_f16 *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(ga, a, ((uint64_t) 2 * (uint64_t) lena));
-    uint8_t *tmp1 =
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
-    custard_f16 *maxs = (custard_f16 *) tmp1;
-    uint8_t *tmp2 =
+    custard_f16 *maxs = (custard_f16 *) kpr_gpu_alloc_result1;
+    uint8_t *kpr_gpu_alloc_result2 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 2U), ((uint32_t) 1U)));
-    custard_f16 *sums = (custard_f16 *) tmp2;
+    custard_f16 *sums = (custard_f16 *) kpr_gpu_alloc_result2;
     uint32_t nthm;
     if (1024 <= lena) {
         nthm = 1024;
@@ -2088,15 +2092,16 @@ void Klas_Softmax_softmax_f16(uint32_t lena, custard_f16 *a)
 
 void Klas_Softmax_softmax_f32(uint32_t lena, float *a)
 {
-    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), lena));
-    float *ga = (float *) tmp;
+    uint8_t *kpr_gpu_alloc_result =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), lena));
+    float *ga = (float *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(ga, a, ((uint64_t) 4 * (uint64_t) lena));
-    uint8_t *tmp1 =
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *maxs = (float *) tmp1;
-    uint8_t *tmp2 =
+    float *maxs = (float *) kpr_gpu_alloc_result1;
+    uint8_t *kpr_gpu_alloc_result2 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *sums = (float *) tmp2;
+    float *sums = (float *) kpr_gpu_alloc_result2;
     uint32_t nthm;
     if (1024 <= lena) {
         nthm = 1024;
@@ -2149,15 +2154,16 @@ void Klas_Softmax_softmax_f32(uint32_t lena, float *a)
 
 void Klas_Softmax_softmax_f64(uint32_t lena, double *a)
 {
-    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), lena));
-    double *ga = (double *) tmp;
+    uint8_t *kpr_gpu_alloc_result =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), lena));
+    double *ga = (double *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(ga, a, ((uint64_t) 8 * (uint64_t) lena));
-    uint8_t *tmp1 =
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    double *maxs = (double *) tmp1;
-    uint8_t *tmp2 =
+    double *maxs = (double *) kpr_gpu_alloc_result1;
+    uint8_t *kpr_gpu_alloc_result2 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    double *sums = (double *) tmp2;
+    double *sums = (double *) kpr_gpu_alloc_result2;
     uint32_t nthm;
     if (1024 <= lena) {
         nthm = 1024;

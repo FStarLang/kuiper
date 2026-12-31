@@ -35,21 +35,21 @@ __global__ static void Klas_RowSoftmax_row_softmax_rm_f32_kernel_0(
     while (idx < n) {
         uint32_t ni1 = ((bid * n) + idx);
         float v = a[ni1];
-        float __anf0 = acc;
-        acc = (fmaxf(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        float acc_val = acc;
+        acc = (fmaxf(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n1 = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n1) < nthm) {
-        uint32_t __anf0_1 = n1;
+        uint32_t n1_val = n1;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n1_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n1_val + 1)) -
                                  1)) == 0);
             if (b) {
                 float s = (fmaxf(((float *) (shmem_base + 0))[tid],
@@ -96,10 +96,10 @@ __global__ static void Klas_RowSoftmax_row_softmax_rm_f32_kernel_2(
     while (idx < n) {
         uint32_t ni = ((bid * n) + idx);
         float v_ = (expf(a[ni]));
-        float __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        float acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((float *) (shmem_base + 0))[tid] = acc;
     uint32_t n1 = 0;
@@ -157,21 +157,21 @@ __global__ static void Klas_RowSoftmax_row_softmax_rm_f64_kernel_4(
     while (idx < n) {
         uint32_t ni1 = ((bid * n) + idx);
         double v = a[ni1];
-        double __anf0 = acc;
-        acc = (fmax(__anf0, v));
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nthm);
+        double acc_val = acc;
+        acc = (fmax(acc_val, v));
+        uint32_t idx_val = idx;
+        idx = (idx_val + nthm);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n1 = 0;
     while ((uint32_t) (((uint32_t) 1U) << (uint32_t) n1) < nthm) {
-        uint32_t __anf0_1 = n1;
+        uint32_t n1_val = n1;
         __syncthreads();
         uint32_t nextid =
-            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) __anf0_1));
+            (tid + (uint32_t) (((uint32_t) 1U) << (uint32_t) n1_val));
         if (nextid < nthm) {
             bool b = ((tid & ((uint32_t) (((uint32_t) 1U)
-                                          << (uint32_t) (__anf0_1 + 1)) -
+                                          << (uint32_t) (n1_val + 1)) -
                                  1)) == 0);
             if (b) {
                 double s = (fmax(((double *) (shmem_base + 0))[tid],
@@ -218,10 +218,10 @@ __global__ static void Klas_RowSoftmax_row_softmax_rm_f64_kernel_6(
     while (idx < n) {
         uint32_t ni = ((bid * n) + idx);
         double v_ = (exp(a[ni]));
-        double __anf0 = acc;
-        acc = (__anf0 + v_);
-        uint32_t __anf01 = idx;
-        idx = (__anf01 + nth);
+        double acc_val = acc;
+        acc = (acc_val + v_);
+        uint32_t idx_val = idx;
+        idx = (idx_val + nth);
     }
     ((double *) (shmem_base + 0))[tid] = acc;
     uint32_t n1 = 0;
@@ -269,10 +269,12 @@ Klas_RowSoftmax_row_softmax_rm_f64_kernel_7(
 void Klas_RowSoftmax_row_softmax_rm_f32(
     uint32_t m, uint32_t n, uint32_t nth, float *a)
 {
-    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), m));
-    float *maxs = (float *) tmp;
-    uint8_t *tmp1 = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), m));
-    float *sums = (float *) tmp1;
+    uint8_t *kpr_gpu_alloc_result =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), m));
+    float *maxs = (float *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), m));
+    float *sums = (float *) kpr_gpu_alloc_result1;
     uint32_t nthm;
     if (nth <= n) {
         nthm = nth;
@@ -326,10 +328,12 @@ void Klas_RowSoftmax_row_softmax_rm_f32(
 void Klas_RowSoftmax_row_softmax_rm_f64(
     uint32_t m, uint32_t n, uint32_t nth, double *a)
 {
-    uint8_t *tmp = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), m));
-    double *maxs = (double *) tmp;
-    uint8_t *tmp1 = (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), m));
-    double *sums = (double *) tmp1;
+    uint8_t *kpr_gpu_alloc_result =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), m));
+    double *maxs = (double *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), m));
+    double *sums = (double *) kpr_gpu_alloc_result1;
     uint32_t nthm;
     if (nth <= n) {
         nthm = nth;

@@ -24,8 +24,8 @@ Kuiper_Example_Sparse_GEMM__mm_u32_rr_kernel_0(uint32_t rows, uint32_t cols,
             uint32_t x = gA.elems[k];
             uint32_t ni = ((gA.col_ind[k] * cols) + tcol);
             uint32_t y = gB[ni];
-            uint32_t __anf0 = dp;
-            dp = (__anf0 + (x * y));
+            uint32_t dp_val = dp;
+            dp = (dp_val + (x * y));
             k = (k + 1);
         }
         uint32_t ni_1 = ((trow * cols) + tcol);

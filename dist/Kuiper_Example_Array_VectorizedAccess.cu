@@ -8,24 +8,24 @@ Kuiper_Example_Array_VectorizedAccess_hf_kernel_0(float *a, float two);
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_Array_VectorizedAccess_hf_kernel_0(float *a, float two)
 {
-    float local[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float local[4] = {0};
     vec_memcpy((local + 0), (a + 0));
-    float __anf0 = local[0];
-    local[0] = (two * __anf0);
-    float __anf01 = local[1];
-    local[1] = (two * __anf01);
-    float __anf02 = local[2];
-    local[2] = (two * __anf02);
-    float __anf03 = local[3];
-    local[3] = (two * __anf03);
+    float local_0 = local[0];
+    local[0] = (two * local_0);
+    float local_1 = local[1];
+    local[1] = (two * local_1);
+    float local_2 = local[2];
+    local[2] = (two * local_2);
+    float local_3 = local[3];
+    local[3] = (two * local_3);
     vec_memcpy((a + 0), (local + 0));
 }
 
 void Kuiper_Example_Array_VectorizedAccess_hf(float *v)
 {
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 4U)));
-    float *a = (float *) tmp;
+    float *a = (float *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(a, v, ((uint64_t) 4 * (uint64_t) 4));
     float two = (1.0f + 1.0f);
     cudaStream_t s = (KPR_FRESH_STREAM());

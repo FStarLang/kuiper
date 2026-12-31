@@ -2033,11 +2033,11 @@ __device__ static void Kuiper_For_for_loop___0_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2054,11 +2054,11 @@ __device__ static void Kuiper_For_for_loop___1_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2074,10 +2074,10 @@ __device__ static void Kuiper_For_for_loop___8cb024_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 4) * 4)) + 31) - tmp) / 32)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 32) + tmp)] = 0;
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 32) + tmp)] = 0;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2094,14 +2094,15 @@ __device__ static void Kuiper_For_for_loop___3_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        uint32_t __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        uint32_t tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2117,22 +2118,22 @@ __device__ static void Kuiper_For_for_loop___700243_device(uint32_t tmp,
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t dst = (tmp5 + (__anf0 * 4));
-        uint32_t start = ((tmp4 * 4) + (__anf0 * 4));
+        uint32_t i_val = i;
+        uint32_t dst = (tmp5 + (i_val * 4));
+        uint32_t start = ((tmp4 * 4) + (i_val * 4));
         uint32_t address = ((0 + (tmp * tmp2)) + dst);
         uint32_t combined[4] = {0};
         vec_memcpy((combined + 0), (tmp1 + address));
         uint32_t lane = 0;
         while (lane < 4) {
-            uint32_t __anf4 = lane;
-            uint32_t __anf1 = tmp3[(start + lane)];
-            combined[__anf4] = __anf1;
+            uint32_t lane_val = lane;
+            uint32_t tmp3_val = tmp3[(start + lane)];
+            combined[lane_val] = tmp3_val;
             lane = (lane + 1);
         }
         vec_memcpy((tmp1 + address), (combined + 0));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2147,14 +2148,14 @@ __device__ static void Kuiper_For_for_loop___783763_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 32) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 32) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__ca9675_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2206,27 +2207,27 @@ __global__ __launch_bounds__(32) static void Klas_SPMM_spmm_u32_kernel_0(
                 uint32_t kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
                         uint32_t lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            uint32_t __anf3 = out[((__anf1 * 4) + ix)];
-                            uint32_t __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            uint32_t out_val = out[((k1_val * 4) + ix)];
+                            uint32_t lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -2236,8 +2237,8 @@ __global__ __launch_bounds__(32) static void Klas_SPMM_spmm_u32_kernel_0(
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -2252,28 +2253,29 @@ __global__ __launch_bounds__(32) static void Klas_SPMM_spmm_u32_kernel_0(
                     uint32_t kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
                             uint32_t lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                uint32_t __anf3_1 =
-                                    out[((__anf1_1 * 4) + ix_1)];
-                                uint32_t __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                uint32_t out_val_1 =
+                                    out[((k1_val_1 * 4) + ix_1)];
+                                uint32_t lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -2282,10 +2284,10 @@ __global__ __launch_bounds__(32) static void Klas_SPMM_spmm_u32_kernel_0(
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -2302,27 +2304,27 @@ __global__ __launch_bounds__(32) static void Klas_SPMM_spmm_u32_kernel_0(
             uint32_t kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
                     uint32_t lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        uint32_t __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        uint32_t __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        uint32_t out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        uint32_t lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -2340,11 +2342,11 @@ __device__ static void Kuiper_For_for_loop___7_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2361,11 +2363,11 @@ __device__ static void Kuiper_For_for_loop___8_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2381,10 +2383,10 @@ __device__ static void Kuiper_For_for_loop___08409b_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 4) * 4)) + 63) - tmp) / 64)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 64) + tmp)] = 0.0f;
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 64) + tmp)] = 0.0f;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2401,14 +2403,15 @@ __device__ static void Kuiper_For_for_loop___10_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 63) - tmp1) / 64)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp2[((__anf0 * 64) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp3[((__anf0 * 64) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp2[((i_val * 64) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp3[((i_val * 64) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2424,22 +2427,22 @@ __device__ static void Kuiper_For_for_loop___259619_device(uint32_t tmp,
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t dst = (tmp5 + (__anf0 * 4));
-        uint32_t start = ((tmp4 * 4) + (__anf0 * 4));
+        uint32_t i_val = i;
+        uint32_t dst = (tmp5 + (i_val * 4));
+        uint32_t start = ((tmp4 * 4) + (i_val * 4));
         uint32_t address = ((0 + (tmp * tmp2)) + dst);
-        float combined[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        float combined[4] = {0};
         vec_memcpy((combined + 0), (tmp1 + address));
         uint32_t lane = 0;
         while (lane < 4) {
-            uint32_t __anf4 = lane;
-            float __anf1 = tmp3[(start + lane)];
-            combined[__anf4] = __anf1;
+            uint32_t lane_val = lane;
+            float tmp3_val = tmp3[(start + lane)];
+            combined[lane_val] = tmp3_val;
             lane = (lane + 1);
         }
         vec_memcpy((tmp1 + address), (combined + 0));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2454,14 +2457,14 @@ __device__ static void Kuiper_For_for_loop___643940_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 64) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 64) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2497,7 +2500,7 @@ __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__7_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__8_device(gA, tid, sh._2._1, ri_);
@@ -2513,27 +2516,27 @@ __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 64) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 64) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 64) * 4))) +
+                                           (n_idx + ((k1_val1 * 64) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -2543,8 +2546,8 @@ __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -2559,27 +2562,28 @@ __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 64) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 64) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 64) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 64) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -2588,10 +2592,10 @@ __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -2608,27 +2612,27 @@ __global__ __launch_bounds__(64) static void Klas_SPMM_spmm_f32_kernel_1(
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 64) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 64) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 64) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 64) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -2646,11 +2650,11 @@ __device__ static void Kuiper_For_for_loop___14_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2667,11 +2671,11 @@ __device__ static void Kuiper_For_for_loop___15_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2687,10 +2691,10 @@ __device__ static void Kuiper_For_for_loop___49765d_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 8) * 8)) + 3) - tmp) / 4)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 4) + tmp)] = CUSTARD_F16_LIT(0U);
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 4) + tmp)] = CUSTARD_F16_LIT(0U);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2707,14 +2711,15 @@ __device__ static void Kuiper_For_for_loop___17_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2730,22 +2735,22 @@ __device__ static void Kuiper_For_for_loop___ef0205_device(uint32_t tmp,
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        uint32_t dst = (tmp5 + (__anf0 * 4));
-        uint32_t start = ((tmp4 * 8) + (__anf0 * 4));
+        uint32_t i_val = i;
+        uint32_t dst = (tmp5 + (i_val * 4));
+        uint32_t start = ((tmp4 * 8) + (i_val * 4));
         uint32_t address = ((0 + (tmp * tmp2)) + dst);
-        float combined[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        float combined[4] = {0};
         vec_memcpy((combined + 0), (tmp1 + address));
         uint32_t lane = 0;
         while (lane < 4) {
-            uint32_t __anf4 = lane;
-            float __anf1 = tmp3[(start + lane)];
-            combined[__anf4] = __anf1;
+            uint32_t lane_val = lane;
+            float tmp3_val = tmp3[(start + lane)];
+            combined[lane_val] = tmp3_val;
             lane = (lane + 1);
         }
         vec_memcpy((tmp1 + address), (combined + 0));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2760,14 +2765,14 @@ __device__ static void Kuiper_For_for_loop___a497ff_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 4) * 8));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 4) * 8));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__088aa9_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2802,7 +2807,7 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__14_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__15_device(gA, tid, sh._2._1, ri_);
@@ -2818,10 +2823,10 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
                         custard_f16 lchunk[8] = {CUSTARD_F16_LIT(0U),
                             CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                             CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
@@ -2832,18 +2837,19 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 8)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 8))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 8) + ix)];
-                            custard_f16 __anf11 = lchunk[ix];
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + ((kpr_cast_f16_to_f32(kx)) *
-                                              (kpr_cast_f16_to_f32(__anf11))));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 8) + ix)];
+                            custard_f16 lchunk_ix = lchunk[ix];
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_f16_to_f32(kx)) *
+                                        (kpr_cast_f16_to_f32(lchunk_ix))));
                             ix = (ix + 1);
                         }
                     }
@@ -2853,8 +2859,8 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -2869,10 +2875,10 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
                             custard_f16 lchunk_1[8] = {CUSTARD_F16_LIT(0U),
                                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
@@ -2882,20 +2888,21 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 8)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 8))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 8))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                custard_f16 __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 +
-                                        ((kpr_cast_f16_to_f32(kx_1)) *
-                                            (kpr_cast_f16_to_f32(__anf11_1))));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                custard_f16 lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_f16_to_f32(kx_1)) *
+                                                     (kpr_cast_f16_to_f32(
+                                                         lchunk_ix_1))));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -2904,10 +2911,10 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -2924,10 +2931,10 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
                     custard_f16 lchunk_2[8] = {CUSTARD_F16_LIT(0U),
                         CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                         CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
@@ -2938,18 +2945,19 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_kernel_2(uint32_t *row_indices,
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 8)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 8))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        custard_f16 __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 + ((kpr_cast_f16_to_f32(kx_2)) *
-                                            (kpr_cast_f16_to_f32(__anf11_2))));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        custard_f16 lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_f16_to_f32(kx_2)) *
+                                    (kpr_cast_f16_to_f32(lchunk_ix_2))));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -2967,11 +2975,11 @@ __device__ static void Kuiper_For_for_loop___21_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -2988,11 +2996,11 @@ __device__ static void Kuiper_For_for_loop___22_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3009,14 +3017,15 @@ __device__ static void Kuiper_For_for_loop___23_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3052,7 +3061,7 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__21_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__22_device(gA, tid, sh._2._1, ri_);
@@ -3068,10 +3077,10 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
                         custard_f16 lchunk[8] = {CUSTARD_F16_LIT(0U),
                             CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                             CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
@@ -3082,18 +3091,19 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 8)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 8))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 8) + ix)];
-                            custard_f16 __anf11 = lchunk[ix];
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + ((kpr_cast_f16_to_f32(kx)) *
-                                              (kpr_cast_f16_to_f32(__anf11))));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 8) + ix)];
+                            custard_f16 lchunk_ix = lchunk[ix];
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_f16_to_f32(kx)) *
+                                        (kpr_cast_f16_to_f32(lchunk_ix))));
                             ix = (ix + 1);
                         }
                     }
@@ -3103,8 +3113,8 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -3119,10 +3129,10 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
                             custard_f16 lchunk_1[8] = {CUSTARD_F16_LIT(0U),
                                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                                 CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
@@ -3132,20 +3142,21 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 8)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 8))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 8))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                custard_f16 __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 +
-                                        ((kpr_cast_f16_to_f32(kx_1)) *
-                                            (kpr_cast_f16_to_f32(__anf11_1))));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                custard_f16 lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_f16_to_f32(kx_1)) *
+                                                     (kpr_cast_f16_to_f32(
+                                                         lchunk_ix_1))));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -3154,10 +3165,10 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -3174,10 +3185,10 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
                     custard_f16 lchunk_2[8] = {CUSTARD_F16_LIT(0U),
                         CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
                         CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
@@ -3188,18 +3199,19 @@ Klas_SPMM_g_spmm_f16_f16_f32_f32_32x32x4_on_kernel_3(uint32_t *row_indices,
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 8)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 8))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        custard_f16 __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 + ((kpr_cast_f16_to_f32(kx_2)) *
-                                            (kpr_cast_f16_to_f32(__anf11_2))));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        custard_f16 lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_f16_to_f32(kx_2)) *
+                                    (kpr_cast_f16_to_f32(lchunk_ix_2))));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -3217,11 +3229,11 @@ __device__ static void Kuiper_For_for_loop___24_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3238,11 +3250,11 @@ __device__ static void Kuiper_For_for_loop___25_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3258,10 +3270,10 @@ __device__ static void Kuiper_For_for_loop___f5aa43_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 8) * 8)) + 3) - tmp) / 4)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 4) + tmp)] = CUSTARD_BF16_LIT(0U);
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 4) + tmp)] = CUSTARD_BF16_LIT(0U);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3278,14 +3290,15 @@ __device__ static void Kuiper_For_for_loop___27_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_bf16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_bf16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3321,7 +3334,7 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__24_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__25_device(gA, tid, sh._2._1, ri_);
@@ -3337,10 +3350,10 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
                 custard_bf16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
                         custard_bf16 lchunk[8] = {CUSTARD_BF16_LIT(0U),
                             CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                             CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -3351,18 +3364,19 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 8)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 8))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 8) + ix)];
-                            custard_bf16 __anf11 = lchunk[ix];
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + ((kpr_cast_bf16_to_f32(kx)) *
-                                              (kpr_cast_bf16_to_f32(__anf11))));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 8) + ix)];
+                            custard_bf16 lchunk_ix = lchunk[ix];
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_bf16_to_f32(kx)) *
+                                        (kpr_cast_bf16_to_f32(lchunk_ix))));
                             ix = (ix + 1);
                         }
                     }
@@ -3372,8 +3386,8 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -3388,10 +3402,10 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
                     custard_bf16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
                             custard_bf16 lchunk_1[8] = {CUSTARD_BF16_LIT(0U),
                                 CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                                 CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -3401,20 +3415,21 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 8)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 8))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 8))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                custard_bf16 __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 +
-                                        ((kpr_cast_bf16_to_f32(kx_1)) *
-                                            (kpr_cast_bf16_to_f32(__anf11_1))));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                custard_bf16 lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_bf16_to_f32(kx_1)) *
+                                                     (kpr_cast_bf16_to_f32(
+                                                         lchunk_ix_1))));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -3423,10 +3438,10 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -3443,10 +3458,10 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
             custard_bf16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
                     custard_bf16 lchunk_2[8] = {CUSTARD_BF16_LIT(0U),
                         CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                         CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -3457,18 +3472,19 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_kernel_4(uint32_t *row_indices,
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 8)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 8))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        custard_bf16 __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 + ((kpr_cast_bf16_to_f32(kx_2)) *
-                                            (kpr_cast_bf16_to_f32(__anf11_2))));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        custard_bf16 lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_bf16_to_f32(kx_2)) *
+                                    (kpr_cast_bf16_to_f32(lchunk_ix_2))));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -3486,11 +3502,11 @@ __device__ static void Kuiper_For_for_loop___28_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3507,11 +3523,11 @@ __device__ static void Kuiper_For_for_loop___29_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3528,14 +3544,15 @@ __device__ static void Kuiper_For_for_loop___30_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_bf16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_bf16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3571,7 +3588,7 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__28_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__29_device(gA, tid, sh._2._1, ri_);
@@ -3587,10 +3604,10 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
                 custard_bf16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
                         custard_bf16 lchunk[8] = {CUSTARD_BF16_LIT(0U),
                             CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                             CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -3601,18 +3618,19 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 8)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 8))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 8) + ix)];
-                            custard_bf16 __anf11 = lchunk[ix];
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + ((kpr_cast_bf16_to_f32(kx)) *
-                                              (kpr_cast_bf16_to_f32(__anf11))));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 8) + ix)];
+                            custard_bf16 lchunk_ix = lchunk[ix];
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_bf16_to_f32(kx)) *
+                                        (kpr_cast_bf16_to_f32(lchunk_ix))));
                             ix = (ix + 1);
                         }
                     }
@@ -3622,8 +3640,8 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -3638,10 +3656,10 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
                     custard_bf16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
                             custard_bf16 lchunk_1[8] = {CUSTARD_BF16_LIT(0U),
                                 CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                                 CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -3651,20 +3669,21 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 8)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 8))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 8))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                custard_bf16 __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 +
-                                        ((kpr_cast_bf16_to_f32(kx_1)) *
-                                            (kpr_cast_bf16_to_f32(__anf11_1))));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                custard_bf16 lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_bf16_to_f32(kx_1)) *
+                                                     (kpr_cast_bf16_to_f32(
+                                                         lchunk_ix_1))));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -3673,10 +3692,10 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -3693,10 +3712,10 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
             custard_bf16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
                     custard_bf16 lchunk_2[8] = {CUSTARD_BF16_LIT(0U),
                         CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                         CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -3707,18 +3726,19 @@ Klas_SPMM_g_spmm_bf16_bf16_f32_f32_32x32x4_on_kernel_5(uint32_t *row_indices,
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 8)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 8))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        custard_bf16 __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 + ((kpr_cast_bf16_to_f32(kx_2)) *
-                                            (kpr_cast_bf16_to_f32(__anf11_2))));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        custard_bf16 lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_bf16_to_f32(kx_2)) *
+                                    (kpr_cast_bf16_to_f32(lchunk_ix_2))));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -3736,11 +3756,11 @@ __device__ static void Kuiper_For_for_loop___31_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3757,11 +3777,11 @@ __device__ static void Kuiper_For_for_loop___32_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3778,14 +3798,15 @@ __device__ static void Kuiper_For_for_loop___33_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3801,9 +3822,9 @@ __device__ static void Kuiper_For_for_loop___1acab5_device(uint32_t tmp,
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t dst = (tmp5 + (__anf0 * 8));
-        uint32_t start = ((tmp4 * 8) + (__anf0 * 8));
+        uint32_t i_val = i;
+        uint32_t dst = (tmp5 + (i_val * 8));
+        uint32_t start = ((tmp4 * 8) + (i_val * 8));
         uint32_t address = ((0 + (tmp * tmp2)) + dst);
         custard_f16 combined[8] = {CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
             CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
@@ -3811,14 +3832,14 @@ __device__ static void Kuiper_For_for_loop___1acab5_device(uint32_t tmp,
         vec_memcpy((combined + 0), (tmp1 + address));
         uint32_t lane = 0;
         while (lane < 8) {
-            uint32_t __anf4 = lane;
-            float __anf1 = tmp3[(start + lane)];
-            combined[__anf4] = (kpr_cast_f32_to_f16(__anf1));
+            uint32_t lane_val = lane;
+            float tmp3_val = tmp3[(start + lane)];
+            combined[lane_val] = (kpr_cast_f32_to_f16(tmp3_val));
             lane = (lane + 1);
         }
         vec_memcpy((tmp1 + address), (combined + 0));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3833,14 +3854,14 @@ __device__ static void Kuiper_For_for_loop___c6c5e6_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 4) * 8));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 4) * 8));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__8fd788_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -3875,7 +3896,7 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__31_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__32_device(gA, tid, sh._2._1, ri_);
@@ -3891,28 +3912,28 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
-                        float lchunk[8] = {
-                            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
+                        float lchunk[8] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 2) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 8) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + ((kpr_cast_f16_to_f32(kx)) *__anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 8) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_f16_to_f32(kx)) *lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -3922,8 +3943,8 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -3938,29 +3959,29 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
-                            float lchunk_1[8] = {
-                                0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
+                            float lchunk_1[8] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 2) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 + ((kpr_cast_f16_to_f32(
-                                                    kx_1)) *__anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_f16_to_f32(
+                                                     kx_1)) *lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -3969,10 +3990,10 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -3989,29 +4010,28 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_kernel_6(uint32_t *row_indices,
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
-                    float lchunk_2[8] = {
-                        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
+                    float lchunk_2[8] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 2) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 +
-                                ((kpr_cast_f16_to_f32(kx_2)) *__anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_f16_to_f32(kx_2)) *lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -4029,11 +4049,11 @@ __device__ static void Kuiper_For_for_loop___37_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4050,11 +4070,11 @@ __device__ static void Kuiper_For_for_loop___38_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4071,14 +4091,15 @@ __device__ static void Kuiper_For_for_loop___39_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4114,7 +4135,7 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_on_kernel_7(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__37_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__38_device(gA, tid, sh._2._1, ri_);
@@ -4130,28 +4151,28 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_on_kernel_7(uint32_t *row_indices,
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
-                        float lchunk[8] = {
-                            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
+                        float lchunk[8] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 2) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 8) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + ((kpr_cast_f16_to_f32(kx)) *__anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 8) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_f16_to_f32(kx)) *lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -4161,8 +4182,8 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_on_kernel_7(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -4177,29 +4198,29 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_on_kernel_7(uint32_t *row_indices,
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
-                            float lchunk_1[8] = {
-                                0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
+                            float lchunk_1[8] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 2) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 + ((kpr_cast_f16_to_f32(
-                                                    kx_1)) *__anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_f16_to_f32(
+                                                     kx_1)) *lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -4208,10 +4229,10 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_on_kernel_7(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -4228,29 +4249,28 @@ Klas_SPMM_g_spmm_f16_f32_f16_f32_32x32x4_on_kernel_7(uint32_t *row_indices,
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
-                    float lchunk_2[8] = {
-                        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
+                    float lchunk_2[8] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 2) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 +
-                                ((kpr_cast_f16_to_f32(kx_2)) *__anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_f16_to_f32(kx_2)) *lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -4268,11 +4288,11 @@ __device__ static void Kuiper_For_for_loop___40_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4289,11 +4309,11 @@ __device__ static void Kuiper_For_for_loop___41_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4310,14 +4330,15 @@ __device__ static void Kuiper_For_for_loop___42_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4333,22 +4354,22 @@ __device__ static void Kuiper_For_for_loop___e3d8b6_device(uint32_t tmp,
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        uint32_t dst = (tmp5 + (__anf0 * 4));
-        uint32_t start = ((tmp4 * 8) + (__anf0 * 4));
+        uint32_t i_val = i;
+        uint32_t dst = (tmp5 + (i_val * 4));
+        uint32_t start = ((tmp4 * 8) + (i_val * 4));
         uint32_t address = ((0 + (tmp * tmp2)) + dst);
-        float combined[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        float combined[4] = {0};
         vec_memcpy((combined + 0), (tmp1 + address));
         uint32_t lane = 0;
         while (lane < 4) {
-            uint32_t __anf4 = lane;
-            double __anf1 = tmp3[(start + lane)];
-            combined[__anf4] = (kpr_cast_f64_to_f32(__anf1));
+            uint32_t lane_val = lane;
+            double tmp3_val = tmp3[(start + lane)];
+            combined[lane_val] = (kpr_cast_f64_to_f32(tmp3_val));
             lane = (lane + 1);
         }
         vec_memcpy((tmp1 + address), (combined + 0));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4363,14 +4384,14 @@ __device__ static void Kuiper_For_for_loop___3e8ad4_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 4) * 8));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 4) * 8));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__7da964_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4405,7 +4426,7 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    double out[8] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    double out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__40_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__41_device(gA, tid, sh._2._1, ri_);
@@ -4421,10 +4442,10 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
                         custard_bf16 lchunk[8] = {CUSTARD_BF16_LIT(0U),
                             CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                             CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -4435,18 +4456,19 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 8)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 8))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            double __anf3 = out[((__anf1 * 8) + ix)];
-                            custard_bf16 __anf11 = lchunk[ix];
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + ((kpr_cast_f16_to_f64(kx)) *
-                                              (kpr_cast_bf16_to_f64(__anf11))));
+                            uint32_t ix_val = ix;
+                            double out_val = out[((k1_val * 8) + ix)];
+                            custard_bf16 lchunk_ix = lchunk[ix];
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_f16_to_f64(kx)) *
+                                        (kpr_cast_bf16_to_f64(lchunk_ix))));
                             ix = (ix + 1);
                         }
                     }
@@ -4456,8 +4478,8 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -4472,10 +4494,10 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
                             custard_bf16 lchunk_1[8] = {CUSTARD_BF16_LIT(0U),
                                 CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                                 CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -4485,20 +4507,21 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 8)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 8))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 8))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                double __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                custard_bf16 __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 +
-                                        ((kpr_cast_f16_to_f64(kx_1)) *
-                                            (kpr_cast_bf16_to_f64(__anf11_1))));
+                                uint32_t ix_val_1 = ix_1;
+                                double out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                custard_bf16 lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_f16_to_f64(kx_1)) *
+                                                     (kpr_cast_bf16_to_f64(
+                                                         lchunk_ix_1))));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -4507,10 +4530,10 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -4527,10 +4550,10 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
                     custard_bf16 lchunk_2[8] = {CUSTARD_BF16_LIT(0U),
                         CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                         CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -4541,18 +4564,19 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_kernel_8(uint32_t *row_indices,
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 8)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 8))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        double __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        custard_bf16 __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 + ((kpr_cast_f16_to_f64(kx_2)) *
-                                            (kpr_cast_bf16_to_f64(__anf11_2))));
+                        uint32_t ix_val_2 = ix_2;
+                        double out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        custard_bf16 lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_f16_to_f64(kx_2)) *
+                                    (kpr_cast_bf16_to_f64(lchunk_ix_2))));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -4570,11 +4594,11 @@ __device__ static void Kuiper_For_for_loop___46_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4591,11 +4615,11 @@ __device__ static void Kuiper_For_for_loop___47_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4612,14 +4636,15 @@ __device__ static void Kuiper_For_for_loop___48_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4655,7 +4680,7 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    double out[8] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    double out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__46_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__47_device(gA, tid, sh._2._1, ri_);
@@ -4671,10 +4696,10 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
                         custard_bf16 lchunk[8] = {CUSTARD_BF16_LIT(0U),
                             CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                             CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -4685,18 +4710,19 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 8)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 8))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            double __anf3 = out[((__anf1 * 8) + ix)];
-                            custard_bf16 __anf11 = lchunk[ix];
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + ((kpr_cast_f16_to_f64(kx)) *
-                                              (kpr_cast_bf16_to_f64(__anf11))));
+                            uint32_t ix_val = ix;
+                            double out_val = out[((k1_val * 8) + ix)];
+                            custard_bf16 lchunk_ix = lchunk[ix];
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_f16_to_f64(kx)) *
+                                        (kpr_cast_bf16_to_f64(lchunk_ix))));
                             ix = (ix + 1);
                         }
                     }
@@ -4706,8 +4732,8 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -4722,10 +4748,10 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
                             custard_bf16 lchunk_1[8] = {CUSTARD_BF16_LIT(0U),
                                 CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                                 CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -4735,20 +4761,21 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 8)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 8))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 8))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                double __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                custard_bf16 __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 +
-                                        ((kpr_cast_f16_to_f64(kx_1)) *
-                                            (kpr_cast_bf16_to_f64(__anf11_1))));
+                                uint32_t ix_val_1 = ix_1;
+                                double out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                custard_bf16 lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_f16_to_f64(kx_1)) *
+                                                     (kpr_cast_bf16_to_f64(
+                                                         lchunk_ix_1))));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -4757,10 +4784,10 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -4777,10 +4804,10 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
                     custard_bf16 lchunk_2[8] = {CUSTARD_BF16_LIT(0U),
                         CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
                         CUSTARD_BF16_LIT(0U), CUSTARD_BF16_LIT(0U),
@@ -4791,18 +4818,19 @@ Klas_SPMM_g_spmm_f16_bf16_f32_f64_32x32x4_on_kernel_9(uint32_t *row_indices,
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 8)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 8))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        double __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        custard_bf16 __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 + ((kpr_cast_f16_to_f64(kx_2)) *
-                                            (kpr_cast_bf16_to_f64(__anf11_2))));
+                        uint32_t ix_val_2 = ix_2;
+                        double out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        custard_bf16 lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_f16_to_f64(kx_2)) *
+                                    (kpr_cast_bf16_to_f64(lchunk_ix_2))));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -4820,11 +4848,11 @@ __device__ static void Kuiper_For_for_loop___49_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4841,11 +4869,11 @@ __device__ static void Kuiper_For_for_loop___50_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4862,14 +4890,15 @@ __device__ static void Kuiper_For_for_loop___51_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4885,22 +4914,22 @@ __device__ static void Kuiper_For_for_loop___505bfa_device(uint32_t tmp,
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t dst = (tmp5 + (__anf0 * 4));
-        uint32_t start = ((tmp4 * 4) + (__anf0 * 4));
+        uint32_t i_val = i;
+        uint32_t dst = (tmp5 + (i_val * 4));
+        uint32_t start = ((tmp4 * 4) + (i_val * 4));
         uint32_t address = ((0 + (tmp * tmp2)) + dst);
-        float combined[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        float combined[4] = {0};
         vec_memcpy((combined + 0), (tmp1 + address));
         uint32_t lane = 0;
         while (lane < 4) {
-            uint32_t __anf4 = lane;
-            double __anf1 = tmp3[(start + lane)];
-            combined[__anf4] = (kpr_cast_f64_to_f32(__anf1));
+            uint32_t lane_val = lane;
+            double tmp3_val = tmp3[(start + lane)];
+            combined[lane_val] = (kpr_cast_f64_to_f32(tmp3_val));
             lane = (lane + 1);
         }
         vec_memcpy((tmp1 + address), (combined + 0));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4915,14 +4944,14 @@ __device__ static void Kuiper_For_for_loop___f2b9d3_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 4) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 4) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__840f09_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -4957,7 +4986,7 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    double out[8] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    double out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__49_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__50_device(gA, tid, sh._2._1, ri_);
@@ -4973,28 +5002,29 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 4) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 4) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 4))) +
+                                           (n_idx + ((k1_val1 * 4) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            double __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + ((kpr_cast_f16_to_f64(kx)) *
-                                              (kpr_cast_f32_to_f64(__anf11))));
+                            uint32_t ix_val = ix;
+                            double out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_f16_to_f64(kx)) *
+                                        (kpr_cast_f32_to_f64(lchunk_ix))));
                             ix = (ix + 1);
                         }
                     }
@@ -5004,8 +5034,8 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -5020,29 +5050,30 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 4) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 4) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                double __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 +
-                                        ((kpr_cast_f16_to_f64(kx_1)) *
-                                            (kpr_cast_f32_to_f64(__anf11_1))));
+                                uint32_t ix_val_1 = ix_1;
+                                double out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_f16_to_f64(kx_1)) *
+                                                     (kpr_cast_f32_to_f64(
+                                                         lchunk_ix_1))));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -5051,10 +5082,10 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -5071,28 +5102,29 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_kernel_10(uint32_t *row_indices,
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 4) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        double __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + ((kpr_cast_f16_to_f64(kx_2)) *
-                                            (kpr_cast_f32_to_f64(__anf11_2))));
+                        uint32_t ix_val_2 = ix_2;
+                        double out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_f16_to_f64(kx_2)) *
+                                    (kpr_cast_f32_to_f64(lchunk_ix_2))));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -5110,11 +5142,11 @@ __device__ static void Kuiper_For_for_loop___55_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5131,11 +5163,11 @@ __device__ static void Kuiper_For_for_loop___56_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5152,14 +5184,15 @@ __device__ static void Kuiper_For_for_loop___57_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5195,7 +5228,7 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_on_kernel_11(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    double out[8] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    double out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__55_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__56_device(gA, tid, sh._2._1, ri_);
@@ -5211,28 +5244,29 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_on_kernel_11(uint32_t *row_indices,
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 4) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 4) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 4))) +
+                                           (n_idx + ((k1_val1 * 4) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            double __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + ((kpr_cast_f16_to_f64(kx)) *
-                                              (kpr_cast_f32_to_f64(__anf11))));
+                            uint32_t ix_val = ix;
+                            double out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val +
+                                    ((kpr_cast_f16_to_f64(kx)) *
+                                        (kpr_cast_f32_to_f64(lchunk_ix))));
                             ix = (ix + 1);
                         }
                     }
@@ -5242,8 +5276,8 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_on_kernel_11(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -5258,29 +5292,30 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_on_kernel_11(uint32_t *row_indices,
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 4) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 4) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                double __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 +
-                                        ((kpr_cast_f16_to_f64(kx_1)) *
-                                            (kpr_cast_f32_to_f64(__anf11_1))));
+                                uint32_t ix_val_1 = ix_1;
+                                double out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + ((kpr_cast_f16_to_f64(kx_1)) *
+                                                     (kpr_cast_f32_to_f64(
+                                                         lchunk_ix_1))));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -5289,10 +5324,10 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_on_kernel_11(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -5309,28 +5344,29 @@ Klas_SPMM_g_spmm_f16_f32_f32_f64_32x32x4_on_kernel_11(uint32_t *row_indices,
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 4) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        double __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + ((kpr_cast_f16_to_f64(kx_2)) *
-                                            (kpr_cast_f32_to_f64(__anf11_2))));
+                        uint32_t ix_val_2 = ix_2;
+                        double out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 +
+                                ((kpr_cast_f16_to_f64(kx_2)) *
+                                    (kpr_cast_f32_to_f64(lchunk_ix_2))));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -5348,11 +5384,11 @@ __device__ static void Kuiper_For_for_loop___58_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5369,11 +5405,11 @@ __device__ static void Kuiper_For_for_loop___59_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5390,14 +5426,15 @@ __device__ static void Kuiper_For_for_loop___60_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5414,9 +5451,9 @@ __device__ static void Kuiper_For_for_loop___62_device(float tmp, float tmp1,
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t dst = (tmp7 + (__anf0 * 8));
-        uint32_t start = ((tmp6 * 8) + (__anf0 * 8));
+        uint32_t i_val = i;
+        uint32_t dst = (tmp7 + (i_val * 8));
+        uint32_t start = ((tmp6 * 8) + (i_val * 8));
         uint32_t address = ((0 + (tmp2 * tmp4)) + dst);
         custard_f16 combined[8] = {CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
             CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
@@ -5424,16 +5461,17 @@ __device__ static void Kuiper_For_for_loop___62_device(float tmp, float tmp1,
         vec_memcpy((combined + 0), (tmp3 + address));
         uint32_t lane = 0;
         while (lane < 8) {
-            uint32_t __anf4 = lane;
-            custard_f16 __anf3 = combined[lane];
-            float __anf1 = tmp5[(start + lane)];
-            combined[__anf4] = (kpr_cast_f32_to_f16(
-                ((tmp1 * (kpr_cast_f16_to_f32(__anf3))) + (tmp * __anf1))));
+            uint32_t lane_val = lane;
+            custard_f16 combined_lane = combined[lane];
+            float tmp5_val = tmp5[(start + lane)];
+            combined[lane_val] = (kpr_cast_f32_to_f16(
+                ((tmp1 * (kpr_cast_f16_to_f32(combined_lane))) +
+                    (tmp * tmp5_val))));
             lane = (lane + 1);
         }
         vec_memcpy((tmp3 + address), (combined + 0));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5450,14 +5488,14 @@ __device__ static void Kuiper_For_for_loop___63_device(float tmp, float tmp1,
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp5 + ((__anf0 * 4) * 8));
+        uint32_t i_val = i;
+        uint32_t off = (tmp5 + ((i_val * 4) * 8));
         if (off < tmp2) {
             Kuiper_Sparse_Common_foreach__63_device(
-                tmp, tmp1, tmp2, tmp3, tmp4, tmp6, __anf0, off);
+                tmp, tmp1, tmp2, tmp3, tmp4, tmp6, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5493,7 +5531,7 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_kernel_12(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__58_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__59_device(gA, tid, sh._2._1, ri_);
@@ -5509,31 +5547,30 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_kernel_12(uint32_t *row_indices,
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
-                        float lchunk[8] = {
-                            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
+                        float lchunk[8] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 2) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 8) + ix)];
-                            float __anf11 = lchunk[ix];
-                            float _ct3;
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 8) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            float _ct4;
                             float y = (kpr_cast_f16_to_f32(kx));
-                            _ct3 = (y + y);
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + (_ct3 * (__anf11 + 1.0f)));
+                            _ct4 = (y + y);
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val + (_ct4 * (lchunk_ix + 1.0f)));
                             ix = (ix + 1);
                         }
                     }
@@ -5543,8 +5580,8 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_kernel_12(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -5559,31 +5596,31 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_kernel_12(uint32_t *row_indices,
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
-                            float lchunk_1[8] = {
-                                0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
+                            float lchunk_1[8] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 2) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                float _ct5;
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                float _ct6;
                                 float y_1 = (kpr_cast_f16_to_f32(kx_1));
-                                _ct5 = (y_1 + y_1);
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 + (_ct5 * (__anf11_1 + 1.0f)));
+                                _ct6 = (y_1 + y_1);
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + (_ct6 * (lchunk_ix_1 + 1.0f)));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -5592,10 +5629,10 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_kernel_12(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -5612,31 +5649,30 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_kernel_12(uint32_t *row_indices,
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
-                    float lchunk_2[8] = {
-                        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
+                    float lchunk_2[8] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 2) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        float _ct7;
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        float _ct8;
                         float y_2 = (kpr_cast_f16_to_f32(kx_2));
-                        _ct7 = (y_2 + y_2);
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 + (_ct7 * (__anf11_2 + 1.0f)));
+                        _ct8 = (y_2 + y_2);
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 + (_ct8 * (lchunk_ix_2 + 1.0f)));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -5655,11 +5691,11 @@ __device__ static void Kuiper_For_for_loop___64_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 8)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 8))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 8)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 8))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5676,11 +5712,11 @@ __device__ static void Kuiper_For_for_loop___65_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5697,14 +5733,15 @@ __device__ static void Kuiper_For_for_loop___66_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        custard_f16 __anf01 =
-            tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        custard_f16 tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5721,9 +5758,9 @@ __device__ static void Kuiper_For_for_loop___68_device(float tmp, float tmp1,
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t dst = (tmp7 + (__anf0 * 8));
-        uint32_t start = ((tmp6 * 8) + (__anf0 * 8));
+        uint32_t i_val = i;
+        uint32_t dst = (tmp7 + (i_val * 8));
+        uint32_t start = ((tmp6 * 8) + (i_val * 8));
         uint32_t address = ((0 + (tmp2 * tmp4)) + dst);
         custard_f16 combined[8] = {CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
             CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U), CUSTARD_F16_LIT(0U),
@@ -5731,16 +5768,17 @@ __device__ static void Kuiper_For_for_loop___68_device(float tmp, float tmp1,
         vec_memcpy((combined + 0), (tmp3 + address));
         uint32_t lane = 0;
         while (lane < 8) {
-            uint32_t __anf4 = lane;
-            custard_f16 __anf3 = combined[lane];
-            float __anf1 = tmp5[(start + lane)];
-            combined[__anf4] = (kpr_cast_f32_to_f16(
-                ((tmp1 * (kpr_cast_f16_to_f32(__anf3))) + (tmp * __anf1))));
+            uint32_t lane_val = lane;
+            custard_f16 combined_lane = combined[lane];
+            float tmp5_val = tmp5[(start + lane)];
+            combined[lane_val] = (kpr_cast_f32_to_f16(
+                ((tmp1 * (kpr_cast_f16_to_f32(combined_lane))) +
+                    (tmp * tmp5_val))));
             lane = (lane + 1);
         }
         vec_memcpy((tmp3 + address), (combined + 0));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5757,14 +5795,14 @@ __device__ static void Kuiper_For_for_loop___69_device(float tmp, float tmp1,
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp5 + ((__anf0 * 4) * 8));
+        uint32_t i_val = i;
+        uint32_t off = (tmp5 + ((i_val * 4) * 8));
         if (off < tmp2) {
             Kuiper_Sparse_Common_foreach__69_device(
-                tmp, tmp1, tmp2, tmp3, tmp4, tmp6, __anf0, off);
+                tmp, tmp1, tmp2, tmp3, tmp4, tmp6, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5801,7 +5839,7 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_kernel_13(
     uint32_t ri_ = ((ri / 8) * 8);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__64_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__65_device(gA, tid, sh._2._1, ri_);
@@ -5817,31 +5855,30 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_kernel_13(
                 custard_f16 kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                        ((n_idx + ((__anf0 * 4) * 8)) < cols)) {
-                        float lchunk[8] = {
-                            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 4) * 8)) < cols)) {
+                        float lchunk[8] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 2) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 8))) +
+                                           (n_idx + ((k1_val1 * 4) * 8))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 8) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 8) + ix)];
-                            float __anf11 = lchunk[ix];
-                            float _ct3;
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 8) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            float _ct4;
                             float y = (kpr_cast_f16_to_f32(kx));
-                            _ct3 = (y + y);
-                            out[((__anf1 * 8) + __anf4)] =
-                                (__anf3 + (_ct3 * (__anf11 + 1.0f)));
+                            _ct4 = (y + y);
+                            out[((k1_val * 8) + ix_val)] =
+                                (out_val + (_ct4 * (lchunk_ix + 1.0f)));
                             ix = (ix + 1);
                         }
                     }
@@ -5851,8 +5888,8 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_kernel_13(
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -5867,31 +5904,31 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_kernel_13(
                     custard_f16 kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                            ((n_idx + ((__anf01 * 4) * 8)) < cols)) {
-                            float lchunk_1[8] = {
-                                0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 4) * 8)) < cols)) {
+                            float lchunk_1[8] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 2) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 8))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 8))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 8) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 8) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                float _ct5;
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 8) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                float _ct6;
                                 float y_1 = (kpr_cast_f16_to_f32(kx_1));
-                                _ct5 = (y_1 + y_1);
-                                out[((__anf1_1 * 8) + __anf4_1)] =
-                                    (__anf3_1 + (_ct5 * (__anf11_1 + 1.0f)));
+                                _ct6 = (y_1 + y_1);
+                                out[((k1_val_1 * 8) + ix_val_1)] =
+                                    (out_val_1 + (_ct6 * (lchunk_ix_1 + 1.0f)));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -5900,10 +5937,10 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_kernel_13(
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -5920,31 +5957,30 @@ Klas_SPMM_g_spmm_mapped_f16_f32_f16_f32_32x32x4_on_kernel_13(
             custard_f16 kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 8U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 8)) < cols)) {
-                    float lchunk_2[8] = {
-                        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 4) * 8)) < cols)) {
+                    float lchunk_2[8] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 2) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 8))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 8))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 8) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 8) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        float _ct7;
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 8) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        float _ct8;
                         float y_2 = (kpr_cast_f16_to_f32(kx_2));
-                        _ct7 = (y_2 + y_2);
-                        out[((__anf1_2 * 8) + __anf4_2)] =
-                            (__anf3_2 + (_ct7 * (__anf11_2 + 1.0f)));
+                        _ct8 = (y_2 + y_2);
+                        out[((k1_val_2 * 8) + ix_val_2)] =
+                            (out_val_2 + (_ct8 * (lchunk_ix_2 + 1.0f)));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -5963,11 +5999,11 @@ __device__ static void Kuiper_For_for_loop___70_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 1) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 1) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 1) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 1) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -5984,11 +6020,11 @@ __device__ static void Kuiper_For_for_loop___71_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 1) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 1) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 1) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 1) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6004,10 +6040,10 @@ __device__ static void Kuiper_For_for_loop___fb1b16_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 4) * 4)) + 0) - tmp) / 1)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 1) + tmp)] = 0.0f;
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 1) + tmp)] = 0.0f;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6024,13 +6060,14 @@ __device__ static void Kuiper_For_for_loop___73_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 0) - tmp1) / 1)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 1)) + tmp1)];
-        tmp2[((__anf0 * 1) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 1)) + tmp1)];
-        tmp3[((__anf0 * 1) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 1)) + tmp1)];
+        tmp2[((i_val * 1) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 1)) + tmp1)];
+        tmp3[((i_val * 1) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6046,14 +6083,14 @@ __device__ static void Kuiper_For_for_loop___0ec8ec_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 1) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 1) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6088,7 +6125,7 @@ Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__70_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__71_device(gA, tid, sh._2._1, ri_);
@@ -6104,27 +6141,27 @@ Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 1) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 1) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 1) * 4))) +
+                                           (n_idx + ((k1_val1 * 1) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -6134,8 +6171,8 @@ Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -6150,27 +6187,28 @@ Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 1) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 1) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 1) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 1) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -6179,10 +6217,10 @@ Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -6199,27 +6237,27 @@ Klas_SPMM_g_spmm_f32_32x4x1_kernel_14(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 1) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 1) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 1) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 1) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -6237,11 +6275,11 @@ __device__ static void Kuiper_For_for_loop___76_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 2) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 2) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 2) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 2) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6258,11 +6296,11 @@ __device__ static void Kuiper_For_for_loop___77_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 2) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 2) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 2) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 2) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6278,10 +6316,10 @@ __device__ static void Kuiper_For_for_loop___8f93e3_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 4) * 4)) + 1) - tmp) / 2)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 2) + tmp)] = 0.0f;
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 2) + tmp)] = 0.0f;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6298,13 +6336,14 @@ __device__ static void Kuiper_For_for_loop___79_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 1) - tmp1) / 2)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 2)) + tmp1)];
-        tmp2[((__anf0 * 2) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 2)) + tmp1)];
-        tmp3[((__anf0 * 2) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 2)) + tmp1)];
+        tmp2[((i_val * 2) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 2)) + tmp1)];
+        tmp3[((i_val * 2) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6320,14 +6359,14 @@ __device__ static void Kuiper_For_for_loop___1d9345_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 2) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 2) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6362,7 +6401,7 @@ Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__76_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__77_device(gA, tid, sh._2._1, ri_);
@@ -6378,27 +6417,27 @@ Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 2) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 2) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 2) * 4))) +
+                                           (n_idx + ((k1_val1 * 2) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -6408,8 +6447,8 @@ Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -6424,27 +6463,28 @@ Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 2) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 2) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 2) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 2) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -6453,10 +6493,10 @@ Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -6473,27 +6513,27 @@ Klas_SPMM_g_spmm_f32_32x8x2_kernel_15(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 2) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 2) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 2) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 2) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -6511,11 +6551,11 @@ __device__ static void Kuiper_For_for_loop___81_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6532,11 +6572,11 @@ __device__ static void Kuiper_For_for_loop___82_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6552,10 +6592,10 @@ __device__ static void Kuiper_For_for_loop___b8857c_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 4) * 4)) + 3) - tmp) / 4)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 4) + tmp)] = 0.0f;
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 4) + tmp)] = 0.0f;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6572,13 +6612,14 @@ __device__ static void Kuiper_For_for_loop___84_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6594,14 +6635,14 @@ __device__ static void Kuiper_For_for_loop___3b27f6_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 4) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 4) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6636,7 +6677,7 @@ Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__81_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__82_device(gA, tid, sh._2._1, ri_);
@@ -6652,27 +6693,27 @@ Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 4) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 4) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 4))) +
+                                           (n_idx + ((k1_val1 * 4) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -6682,8 +6723,8 @@ Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -6698,27 +6739,28 @@ Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 4) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 4) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -6727,10 +6769,10 @@ Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -6747,27 +6789,27 @@ Klas_SPMM_g_spmm_f32_32x16x4_kernel_16(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 4) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -6785,11 +6827,11 @@ __device__ static void Kuiper_For_for_loop___86_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 8) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 8) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 8) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 8) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6806,11 +6848,11 @@ __device__ static void Kuiper_For_for_loop___87_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 8) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 8) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 8) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 8) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6826,10 +6868,10 @@ __device__ static void Kuiper_For_for_loop___0a68af_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 4) * 4)) + 7) - tmp) / 8)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 8) + tmp)] = 0.0f;
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 8) + tmp)] = 0.0f;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6846,13 +6888,14 @@ __device__ static void Kuiper_For_for_loop___89_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 7) - tmp1) / 8)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 8)) + tmp1)];
-        tmp2[((__anf0 * 8) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 8)) + tmp1)];
-        tmp3[((__anf0 * 8) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 8)) + tmp1)];
+        tmp2[((i_val * 8) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 8)) + tmp1)];
+        tmp3[((i_val * 8) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6868,14 +6911,14 @@ __device__ static void Kuiper_For_for_loop___765158_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 8) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 8) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -6910,7 +6953,7 @@ Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__86_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__87_device(gA, tid, sh._2._1, ri_);
@@ -6926,27 +6969,27 @@ Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 8) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 8) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 8) * 4))) +
+                                           (n_idx + ((k1_val1 * 8) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -6956,8 +6999,8 @@ Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -6972,27 +7015,28 @@ Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 8) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 8) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 8) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 8) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -7001,10 +7045,10 @@ Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -7021,27 +7065,27 @@ Klas_SPMM_g_spmm_f32_32x32x8_kernel_17(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 8) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 8) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 8) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 8) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -7059,11 +7103,11 @@ __device__ static void Kuiper_For_for_loop___91_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 8) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 8) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 8) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 8) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7080,11 +7124,11 @@ __device__ static void Kuiper_For_for_loop___92_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 8) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 8) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 8) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 8) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7101,13 +7145,14 @@ __device__ static void Kuiper_For_for_loop___93_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 7) - tmp1) / 8)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 8)) + tmp1)];
-        tmp2[((__anf0 * 8) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 8)) + tmp1)];
-        tmp3[((__anf0 * 8) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 8)) + tmp1)];
+        tmp2[((i_val * 8) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 8)) + tmp1)];
+        tmp3[((i_val * 8) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7123,14 +7168,14 @@ __device__ static void Kuiper_For_for_loop___cb64dd_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 8) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 8) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7165,7 +7210,7 @@ Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__91_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__92_device(gA, tid, sh._2._1, ri_);
@@ -7181,27 +7226,27 @@ Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 8) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 8) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 8) * 4))) +
+                                           (n_idx + ((k1_val1 * 8) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -7211,8 +7256,8 @@ Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -7227,27 +7272,28 @@ Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 8) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 8) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 8) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 8) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -7256,10 +7302,10 @@ Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -7276,27 +7322,27 @@ Klas_SPMM_g_spmm_f32_32x64x8_kernel_18(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 8) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 8) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 8) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 8) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -7314,11 +7360,11 @@ __device__ static void Kuiper_For_for_loop___95_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 1) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 1) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 1) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 1) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7335,11 +7381,11 @@ __device__ static void Kuiper_For_for_loop___96_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 1) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 1) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 1) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 1) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7356,13 +7402,14 @@ __device__ static void Kuiper_For_for_loop___97_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 0) - tmp1) / 1)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 1)) + tmp1)];
-        tmp2[((__anf0 * 1) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 1)) + tmp1)];
-        tmp3[((__anf0 * 1) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 1)) + tmp1)];
+        tmp2[((i_val * 1) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 1)) + tmp1)];
+        tmp3[((i_val * 1) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7398,7 +7445,7 @@ Klas_SPMM_g_spmm_f32_32x4x1_on_kernel_19(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__95_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__96_device(gA, tid, sh._2._1, ri_);
@@ -7414,27 +7461,27 @@ Klas_SPMM_g_spmm_f32_32x4x1_on_kernel_19(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 1) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 1) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 1) * 4))) +
+                                           (n_idx + ((k1_val1 * 1) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -7444,8 +7491,8 @@ Klas_SPMM_g_spmm_f32_32x4x1_on_kernel_19(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -7460,27 +7507,28 @@ Klas_SPMM_g_spmm_f32_32x4x1_on_kernel_19(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 1) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 1) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 1) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 1) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -7489,10 +7537,10 @@ Klas_SPMM_g_spmm_f32_32x4x1_on_kernel_19(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -7509,27 +7557,27 @@ Klas_SPMM_g_spmm_f32_32x4x1_on_kernel_19(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 1) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 1) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 1) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 1) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -7547,11 +7595,11 @@ __device__ static void Kuiper_For_for_loop___98_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 2) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 2) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 2) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 2) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7568,11 +7616,11 @@ __device__ static void Kuiper_For_for_loop___99_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 2) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 2) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 2) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 2) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7589,13 +7637,14 @@ __device__ static void Kuiper_For_for_loop___100_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 1) - tmp1) / 2)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 2)) + tmp1)];
-        tmp2[((__anf0 * 2) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 2)) + tmp1)];
-        tmp3[((__anf0 * 2) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 2)) + tmp1)];
+        tmp2[((i_val * 2) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 2)) + tmp1)];
+        tmp3[((i_val * 2) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7631,7 +7680,7 @@ Klas_SPMM_g_spmm_f32_32x8x2_on_kernel_20(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__98_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__99_device(gA, tid, sh._2._1, ri_);
@@ -7647,27 +7696,27 @@ Klas_SPMM_g_spmm_f32_32x8x2_on_kernel_20(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 2) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 2) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 2) * 4))) +
+                                           (n_idx + ((k1_val1 * 2) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -7677,8 +7726,8 @@ Klas_SPMM_g_spmm_f32_32x8x2_on_kernel_20(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -7693,27 +7742,28 @@ Klas_SPMM_g_spmm_f32_32x8x2_on_kernel_20(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 2) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 2) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 2) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 2) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -7722,10 +7772,10 @@ Klas_SPMM_g_spmm_f32_32x8x2_on_kernel_20(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -7742,27 +7792,27 @@ Klas_SPMM_g_spmm_f32_32x8x2_on_kernel_20(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 2) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 2) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 2) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 2) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -7780,11 +7830,11 @@ __device__ static void Kuiper_For_for_loop___101_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7801,11 +7851,11 @@ __device__ static void Kuiper_For_for_loop___102_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 4) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 4) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 4) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 4) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7822,13 +7872,14 @@ __device__ static void Kuiper_For_for_loop___103_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 3) - tmp1) / 4)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp2[((__anf0 * 4) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 4)) + tmp1)];
-        tmp3[((__anf0 * 4) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp2[((i_val * 4) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 4)) + tmp1)];
+        tmp3[((i_val * 4) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -7864,7 +7915,7 @@ Klas_SPMM_g_spmm_f32_32x16x4_on_kernel_21(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__101_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__102_device(gA, tid, sh._2._1, ri_);
@@ -7880,27 +7931,27 @@ Klas_SPMM_g_spmm_f32_32x16x4_on_kernel_21(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 4) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 4) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 4) * 4))) +
+                                           (n_idx + ((k1_val1 * 4) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -7910,8 +7961,8 @@ Klas_SPMM_g_spmm_f32_32x16x4_on_kernel_21(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -7926,27 +7977,28 @@ Klas_SPMM_g_spmm_f32_32x16x4_on_kernel_21(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 4) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 4) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 4) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 4) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -7955,10 +8007,10 @@ Klas_SPMM_g_spmm_f32_32x16x4_on_kernel_21(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -7975,27 +8027,27 @@ Klas_SPMM_g_spmm_f32_32x16x4_on_kernel_21(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 4) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 4) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 4) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 4) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -8013,11 +8065,11 @@ __device__ static void Kuiper_For_for_loop___104_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 8) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 8) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 8) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 8) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8034,11 +8086,11 @@ __device__ static void Kuiper_For_for_loop___105_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 8) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 8) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 8) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 8) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8055,13 +8107,14 @@ __device__ static void Kuiper_For_for_loop___106_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 7) - tmp1) / 8)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 8)) + tmp1)];
-        tmp2[((__anf0 * 8) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 8)) + tmp1)];
-        tmp3[((__anf0 * 8) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 8)) + tmp1)];
+        tmp2[((i_val * 8) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 8)) + tmp1)];
+        tmp3[((i_val * 8) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8097,7 +8150,7 @@ Klas_SPMM_g_spmm_f32_32x32x8_on_kernel_22(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__104_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__105_device(gA, tid, sh._2._1, ri_);
@@ -8113,27 +8166,27 @@ Klas_SPMM_g_spmm_f32_32x32x8_on_kernel_22(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 8) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 8) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 8) * 4))) +
+                                           (n_idx + ((k1_val1 * 8) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -8143,8 +8196,8 @@ Klas_SPMM_g_spmm_f32_32x32x8_on_kernel_22(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -8159,27 +8212,28 @@ Klas_SPMM_g_spmm_f32_32x32x8_on_kernel_22(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 8) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 8) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 8) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 8) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -8188,10 +8242,10 @@ Klas_SPMM_g_spmm_f32_32x32x8_on_kernel_22(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -8208,27 +8262,27 @@ Klas_SPMM_g_spmm_f32_32x32x8_on_kernel_22(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 8) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 8) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 8) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 8) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -8246,11 +8300,11 @@ __device__ static void Kuiper_For_for_loop___107_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 8) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 8) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 8) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 8) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8267,11 +8321,11 @@ __device__ static void Kuiper_For_for_loop___108_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 8) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 8) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 8) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 8) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8288,13 +8342,14 @@ __device__ static void Kuiper_For_for_loop___109_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 7) - tmp1) / 8)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 8)) + tmp1)];
-        tmp2[((__anf0 * 8) + tmp1)] = __anf01;
-        uint32_t __anf02 = tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 8)) + tmp1)];
-        tmp3[((__anf0 * 8) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val = tmp.elems[(((tmp4 - tmp5) + (i_val * 8)) + tmp1)];
+        tmp2[((i_val * 8) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 8)) + tmp1)];
+        tmp3[((i_val * 8) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8330,7 +8385,7 @@ Klas_SPMM_g_spmm_f32_32x64x8_on_kernel_23(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 32) {
         Kuiper_Sparse_Common_foreach__107_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__108_device(gA, tid, sh._2._1, ri_);
@@ -8346,27 +8401,27 @@ Klas_SPMM_g_spmm_f32_32x64x8_on_kernel_23(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 8) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 8) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 8) * 4))) +
+                                           (n_idx + ((k1_val1 * 8) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -8376,8 +8431,8 @@ Klas_SPMM_g_spmm_f32_32x64x8_on_kernel_23(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 32);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 32);
         while (nnz >= 32) {
             uint32_t off = (ri_ + (idx * 32));
             __syncthreads();
@@ -8392,27 +8447,28 @@ Klas_SPMM_g_spmm_f32_32x64x8_on_kernel_23(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 8) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 8) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 8) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 8) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -8421,10 +8477,10 @@ Klas_SPMM_g_spmm_f32_32x64x8_on_kernel_23(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 32);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 32);
         }
     } else {
         idx = 0;
@@ -8441,27 +8497,27 @@ Klas_SPMM_g_spmm_f32_32x64x8_on_kernel_23(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 8) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 8) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 8) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 8) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -8479,11 +8535,11 @@ __device__ static void Kuiper_For_for_loop___110_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8500,11 +8556,11 @@ __device__ static void Kuiper_For_for_loop___111_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8520,10 +8576,10 @@ __device__ static void Kuiper_For_for_loop___40c411_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 4) * 4)) + 15) - tmp) / 16)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 16) + tmp)] = 0.0f;
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 16) + tmp)] = 0.0f;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8540,14 +8596,15 @@ __device__ static void Kuiper_For_for_loop___113_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8563,14 +8620,14 @@ __device__ static void Kuiper_For_for_loop___623537_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 16) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 16) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8605,7 +8662,7 @@ Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 64) {
         Kuiper_Sparse_Common_foreach__110_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__111_device(gA, tid, sh._2._1, ri_);
@@ -8621,27 +8678,27 @@ Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -8651,8 +8708,8 @@ Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 64);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 64);
         while (nnz >= 64) {
             uint32_t off = (ri_ + (idx * 64));
             __syncthreads();
@@ -8667,27 +8724,28 @@ Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -8696,10 +8754,10 @@ Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 64);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 64);
         }
     } else {
         idx = 0;
@@ -8716,27 +8774,27 @@ Klas_SPMM_g_spmm_f32_64x64x16_kernel_24(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -8754,11 +8812,11 @@ __device__ static void Kuiper_For_for_loop___115_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8775,11 +8833,11 @@ __device__ static void Kuiper_For_for_loop___116_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8796,14 +8854,15 @@ __device__ static void Kuiper_For_for_loop___117_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -8839,7 +8898,7 @@ Klas_SPMM_g_spmm_f32_64x64x16_on_kernel_25(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 64) {
         Kuiper_Sparse_Common_foreach__115_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__116_device(gA, tid, sh._2._1, ri_);
@@ -8855,27 +8914,27 @@ Klas_SPMM_g_spmm_f32_64x64x16_on_kernel_25(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -8885,8 +8944,8 @@ Klas_SPMM_g_spmm_f32_64x64x16_on_kernel_25(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 64);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 64);
         while (nnz >= 64) {
             uint32_t off = (ri_ + (idx * 64));
             __syncthreads();
@@ -8901,27 +8960,28 @@ Klas_SPMM_g_spmm_f32_64x64x16_on_kernel_25(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -8930,10 +8990,10 @@ Klas_SPMM_g_spmm_f32_64x64x16_on_kernel_25(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 64);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 64);
         }
     } else {
         idx = 0;
@@ -8950,27 +9010,27 @@ Klas_SPMM_g_spmm_f32_64x64x16_on_kernel_25(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -8988,11 +9048,11 @@ __device__ static void Kuiper_For_for_loop___118_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9009,11 +9069,11 @@ __device__ static void Kuiper_For_for_loop___119_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9030,14 +9090,15 @@ __device__ static void Kuiper_For_for_loop___120_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9053,14 +9114,14 @@ __device__ static void Kuiper_For_for_loop___1cdd6c_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 16) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 16) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9095,7 +9156,7 @@ Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 64) {
         Kuiper_Sparse_Common_foreach__118_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__119_device(gA, tid, sh._2._1, ri_);
@@ -9111,27 +9172,27 @@ Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -9141,8 +9202,8 @@ Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 64);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 64);
         while (nnz >= 64) {
             uint32_t off = (ri_ + (idx * 64));
             __syncthreads();
@@ -9157,27 +9218,28 @@ Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -9186,10 +9248,10 @@ Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 64);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 64);
         }
     } else {
         idx = 0;
@@ -9206,27 +9268,27 @@ Klas_SPMM_g_spmm_f32_64x128x16_kernel_26(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -9244,11 +9306,11 @@ __device__ static void Kuiper_For_for_loop___122_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9265,11 +9327,11 @@ __device__ static void Kuiper_For_for_loop___123_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9286,14 +9348,15 @@ __device__ static void Kuiper_For_for_loop___124_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9329,7 +9392,7 @@ Klas_SPMM_g_spmm_f32_64x128x16_on_kernel_27(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 64) {
         Kuiper_Sparse_Common_foreach__122_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__123_device(gA, tid, sh._2._1, ri_);
@@ -9345,27 +9408,27 @@ Klas_SPMM_g_spmm_f32_64x128x16_on_kernel_27(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -9375,8 +9438,8 @@ Klas_SPMM_g_spmm_f32_64x128x16_on_kernel_27(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 64);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 64);
         while (nnz >= 64) {
             uint32_t off = (ri_ + (idx * 64));
             __syncthreads();
@@ -9391,27 +9454,28 @@ Klas_SPMM_g_spmm_f32_64x128x16_on_kernel_27(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -9420,10 +9484,10 @@ Klas_SPMM_g_spmm_f32_64x128x16_on_kernel_27(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 64);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 64);
         }
     } else {
         idx = 0;
@@ -9440,27 +9504,27 @@ Klas_SPMM_g_spmm_f32_64x128x16_on_kernel_27(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -9478,11 +9542,11 @@ __device__ static void Kuiper_For_for_loop___125_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9499,11 +9563,11 @@ __device__ static void Kuiper_For_for_loop___126_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9520,14 +9584,15 @@ __device__ static void Kuiper_For_for_loop___127_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9543,14 +9608,14 @@ __device__ static void Kuiper_For_for_loop___922dd5_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 16) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 16) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9585,8 +9650,7 @@ Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 64) {
         Kuiper_Sparse_Common_foreach__125_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__126_device(gA, tid, sh._2._1, ri_);
@@ -9602,27 +9666,27 @@ Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -9632,8 +9696,8 @@ Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 64);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 64);
         while (nnz >= 64) {
             uint32_t off = (ri_ + (idx * 64));
             __syncthreads();
@@ -9648,27 +9712,28 @@ Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -9677,10 +9742,10 @@ Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 64);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 64);
         }
     } else {
         idx = 0;
@@ -9697,27 +9762,27 @@ Klas_SPMM_g_spmm_f32_64x256x16_kernel_28(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -9735,11 +9800,11 @@ __device__ static void Kuiper_For_for_loop___130_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9756,11 +9821,11 @@ __device__ static void Kuiper_For_for_loop___131_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9777,14 +9842,15 @@ __device__ static void Kuiper_For_for_loop___132_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9820,8 +9886,7 @@ Klas_SPMM_g_spmm_f32_64x256x16_on_kernel_29(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 64) {
         Kuiper_Sparse_Common_foreach__130_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__131_device(gA, tid, sh._2._1, ri_);
@@ -9837,27 +9902,27 @@ Klas_SPMM_g_spmm_f32_64x256x16_on_kernel_29(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -9867,8 +9932,8 @@ Klas_SPMM_g_spmm_f32_64x256x16_on_kernel_29(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 64);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 64);
         while (nnz >= 64) {
             uint32_t off = (ri_ + (idx * 64));
             __syncthreads();
@@ -9883,27 +9948,28 @@ Klas_SPMM_g_spmm_f32_64x256x16_on_kernel_29(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -9912,10 +9978,10 @@ Klas_SPMM_g_spmm_f32_64x256x16_on_kernel_29(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 64);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 64);
         }
     } else {
         idx = 0;
@@ -9932,27 +9998,27 @@ Klas_SPMM_g_spmm_f32_64x256x16_on_kernel_29(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -9970,11 +10036,11 @@ __device__ static void Kuiper_For_for_loop___133_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -9991,11 +10057,11 @@ __device__ static void Kuiper_For_for_loop___134_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10012,14 +10078,15 @@ __device__ static void Kuiper_For_for_loop___135_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10035,14 +10102,14 @@ __device__ static void Kuiper_For_for_loop___7ccea7_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 16) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 16) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10077,9 +10144,7 @@ Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[32] = {0};
     if (nnz >= 64) {
         Kuiper_Sparse_Common_foreach__133_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__134_device(gA, tid, sh._2._1, ri_);
@@ -10095,27 +10160,27 @@ Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 8) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -10125,8 +10190,8 @@ Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 64);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 64);
         while (nnz >= 64) {
             uint32_t off = (ri_ + (idx * 64));
             __syncthreads();
@@ -10141,27 +10206,28 @@ Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 8) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -10170,10 +10236,10 @@ Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 64);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 64);
         }
     } else {
         idx = 0;
@@ -10190,27 +10256,27 @@ Klas_SPMM_g_spmm_f32_64x512x16_kernel_30(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 8) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -10228,11 +10294,11 @@ __device__ static void Kuiper_For_for_loop___138_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10249,11 +10315,11 @@ __device__ static void Kuiper_For_for_loop___139_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10270,14 +10336,15 @@ __device__ static void Kuiper_For_for_loop___140_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10313,9 +10380,7 @@ Klas_SPMM_g_spmm_f32_64x512x16_on_kernel_31(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[32] = {0};
     if (nnz >= 64) {
         Kuiper_Sparse_Common_foreach__138_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__139_device(gA, tid, sh._2._1, ri_);
@@ -10331,27 +10396,27 @@ Klas_SPMM_g_spmm_f32_64x512x16_on_kernel_31(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 8) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -10361,8 +10426,8 @@ Klas_SPMM_g_spmm_f32_64x512x16_on_kernel_31(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 64);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 64);
         while (nnz >= 64) {
             uint32_t off = (ri_ + (idx * 64));
             __syncthreads();
@@ -10377,27 +10442,28 @@ Klas_SPMM_g_spmm_f32_64x512x16_on_kernel_31(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 8) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -10406,10 +10472,10 @@ Klas_SPMM_g_spmm_f32_64x512x16_on_kernel_31(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 64);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 64);
         }
     } else {
         idx = 0;
@@ -10426,27 +10492,27 @@ Klas_SPMM_g_spmm_f32_64x512x16_on_kernel_31(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 8) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -10464,11 +10530,11 @@ __device__ static void Kuiper_For_for_loop___141_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10485,11 +10551,11 @@ __device__ static void Kuiper_For_for_loop___142_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10506,14 +10572,15 @@ __device__ static void Kuiper_For_for_loop___143_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10550,7 +10617,7 @@ Klas_SPMM_g_spmm_f32_128x64x16_kernel_32(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__141_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__142_device(gA, tid, sh._2._1, ri_);
@@ -10566,27 +10633,27 @@ Klas_SPMM_g_spmm_f32_128x64x16_kernel_32(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -10596,8 +10663,8 @@ Klas_SPMM_g_spmm_f32_128x64x16_kernel_32(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -10612,27 +10679,28 @@ Klas_SPMM_g_spmm_f32_128x64x16_kernel_32(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -10641,10 +10709,10 @@ Klas_SPMM_g_spmm_f32_128x64x16_kernel_32(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -10661,27 +10729,27 @@ Klas_SPMM_g_spmm_f32_128x64x16_kernel_32(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -10699,11 +10767,11 @@ __device__ static void Kuiper_For_for_loop___144_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10720,11 +10788,11 @@ __device__ static void Kuiper_For_for_loop___145_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10741,14 +10809,15 @@ __device__ static void Kuiper_For_for_loop___146_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10785,7 +10854,7 @@ Klas_SPMM_g_spmm_f32_128x64x16_on_kernel_33(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__144_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__145_device(gA, tid, sh._2._1, ri_);
@@ -10801,27 +10870,27 @@ Klas_SPMM_g_spmm_f32_128x64x16_on_kernel_33(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -10831,8 +10900,8 @@ Klas_SPMM_g_spmm_f32_128x64x16_on_kernel_33(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -10847,27 +10916,28 @@ Klas_SPMM_g_spmm_f32_128x64x16_on_kernel_33(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -10876,10 +10946,10 @@ Klas_SPMM_g_spmm_f32_128x64x16_on_kernel_33(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -10896,27 +10966,27 @@ Klas_SPMM_g_spmm_f32_128x64x16_on_kernel_33(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -10934,11 +11004,11 @@ __device__ static void Kuiper_For_for_loop___147_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10955,11 +11025,11 @@ __device__ static void Kuiper_For_for_loop___148_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -10976,14 +11046,15 @@ __device__ static void Kuiper_For_for_loop___149_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11020,7 +11091,7 @@ Klas_SPMM_g_spmm_f32_128x128x16_kernel_34(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__147_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__148_device(gA, tid, sh._2._1, ri_);
@@ -11036,27 +11107,27 @@ Klas_SPMM_g_spmm_f32_128x128x16_kernel_34(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -11066,8 +11137,8 @@ Klas_SPMM_g_spmm_f32_128x128x16_kernel_34(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -11082,27 +11153,28 @@ Klas_SPMM_g_spmm_f32_128x128x16_kernel_34(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -11111,10 +11183,10 @@ Klas_SPMM_g_spmm_f32_128x128x16_kernel_34(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -11131,27 +11203,27 @@ Klas_SPMM_g_spmm_f32_128x128x16_kernel_34(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -11169,11 +11241,11 @@ __device__ static void Kuiper_For_for_loop___150_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11190,11 +11262,11 @@ __device__ static void Kuiper_For_for_loop___151_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11211,14 +11283,15 @@ __device__ static void Kuiper_For_for_loop___152_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11255,7 +11328,7 @@ Klas_SPMM_g_spmm_f32_128x128x16_on_kernel_35(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__150_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__151_device(gA, tid, sh._2._1, ri_);
@@ -11271,27 +11344,27 @@ Klas_SPMM_g_spmm_f32_128x128x16_on_kernel_35(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -11301,8 +11374,8 @@ Klas_SPMM_g_spmm_f32_128x128x16_on_kernel_35(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -11317,27 +11390,28 @@ Klas_SPMM_g_spmm_f32_128x128x16_on_kernel_35(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -11346,10 +11420,10 @@ Klas_SPMM_g_spmm_f32_128x128x16_on_kernel_35(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -11366,27 +11440,27 @@ Klas_SPMM_g_spmm_f32_128x128x16_on_kernel_35(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -11404,11 +11478,11 @@ __device__ static void Kuiper_For_for_loop___153_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11425,11 +11499,11 @@ __device__ static void Kuiper_For_for_loop___154_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11445,10 +11519,10 @@ __device__ static void Kuiper_For_for_loop___3bc001_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 4) * 4)) + 31) - tmp) / 32)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 32) + tmp)] = 0.0f;
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 32) + tmp)] = 0.0f;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11465,14 +11539,15 @@ __device__ static void Kuiper_For_for_loop___156_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11488,14 +11563,14 @@ __device__ static void Kuiper_For_for_loop___b5d270_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 32) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 32) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11531,7 +11606,7 @@ Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__153_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__154_device(gA, tid, sh._2._1, ri_);
@@ -11547,27 +11622,27 @@ Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -11577,8 +11652,8 @@ Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -11593,27 +11668,28 @@ Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -11622,10 +11698,10 @@ Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -11642,27 +11718,27 @@ Klas_SPMM_g_spmm_f32_128x128x32_kernel_36(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -11680,11 +11756,11 @@ __device__ static void Kuiper_For_for_loop___158_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11701,11 +11777,11 @@ __device__ static void Kuiper_For_for_loop___159_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11722,14 +11798,15 @@ __device__ static void Kuiper_For_for_loop___160_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11766,7 +11843,7 @@ Klas_SPMM_g_spmm_f32_128x128x32_on_kernel_37(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__158_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__159_device(gA, tid, sh._2._1, ri_);
@@ -11782,27 +11859,27 @@ Klas_SPMM_g_spmm_f32_128x128x32_on_kernel_37(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -11812,8 +11889,8 @@ Klas_SPMM_g_spmm_f32_128x128x32_on_kernel_37(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -11828,27 +11905,28 @@ Klas_SPMM_g_spmm_f32_128x128x32_on_kernel_37(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -11857,10 +11935,10 @@ Klas_SPMM_g_spmm_f32_128x128x32_on_kernel_37(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -11877,27 +11955,27 @@ Klas_SPMM_g_spmm_f32_128x128x32_on_kernel_37(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -11915,11 +11993,11 @@ __device__ static void Kuiper_For_for_loop___161_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11936,11 +12014,11 @@ __device__ static void Kuiper_For_for_loop___162_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -11957,14 +12035,15 @@ __device__ static void Kuiper_For_for_loop___163_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12001,8 +12080,7 @@ Klas_SPMM_g_spmm_f32_128x256x16_kernel_38(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__161_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__162_device(gA, tid, sh._2._1, ri_);
@@ -12018,27 +12096,27 @@ Klas_SPMM_g_spmm_f32_128x256x16_kernel_38(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -12048,8 +12126,8 @@ Klas_SPMM_g_spmm_f32_128x256x16_kernel_38(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -12064,27 +12142,28 @@ Klas_SPMM_g_spmm_f32_128x256x16_kernel_38(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -12093,10 +12172,10 @@ Klas_SPMM_g_spmm_f32_128x256x16_kernel_38(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -12113,27 +12192,27 @@ Klas_SPMM_g_spmm_f32_128x256x16_kernel_38(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -12151,11 +12230,11 @@ __device__ static void Kuiper_For_for_loop___164_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12172,11 +12251,11 @@ __device__ static void Kuiper_For_for_loop___165_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12193,14 +12272,15 @@ __device__ static void Kuiper_For_for_loop___166_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12237,8 +12317,7 @@ Klas_SPMM_g_spmm_f32_128x256x16_on_kernel_39(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__164_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__165_device(gA, tid, sh._2._1, ri_);
@@ -12254,27 +12333,27 @@ Klas_SPMM_g_spmm_f32_128x256x16_on_kernel_39(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -12284,8 +12363,8 @@ Klas_SPMM_g_spmm_f32_128x256x16_on_kernel_39(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -12300,27 +12379,28 @@ Klas_SPMM_g_spmm_f32_128x256x16_on_kernel_39(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -12329,10 +12409,10 @@ Klas_SPMM_g_spmm_f32_128x256x16_on_kernel_39(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -12349,27 +12429,27 @@ Klas_SPMM_g_spmm_f32_128x256x16_on_kernel_39(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -12387,11 +12467,11 @@ __device__ static void Kuiper_For_for_loop___167_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12408,11 +12488,11 @@ __device__ static void Kuiper_For_for_loop___168_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12429,14 +12509,15 @@ __device__ static void Kuiper_For_for_loop___169_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12452,14 +12533,14 @@ __device__ static void Kuiper_For_for_loop___707aa5_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 32) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 32) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12495,7 +12576,7 @@ Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__167_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__168_device(gA, tid, sh._2._1, ri_);
@@ -12511,27 +12592,27 @@ Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -12541,8 +12622,8 @@ Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -12557,27 +12638,28 @@ Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -12586,10 +12668,10 @@ Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -12606,27 +12688,27 @@ Klas_SPMM_g_spmm_f32_128x256x32_kernel_40(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -12644,11 +12726,11 @@ __device__ static void Kuiper_For_for_loop___171_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12665,11 +12747,11 @@ __device__ static void Kuiper_For_for_loop___172_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12686,14 +12768,15 @@ __device__ static void Kuiper_For_for_loop___173_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12730,7 +12813,7 @@ Klas_SPMM_g_spmm_f32_128x256x32_on_kernel_41(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__171_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__172_device(gA, tid, sh._2._1, ri_);
@@ -12746,27 +12829,27 @@ Klas_SPMM_g_spmm_f32_128x256x32_on_kernel_41(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -12776,8 +12859,8 @@ Klas_SPMM_g_spmm_f32_128x256x32_on_kernel_41(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -12792,27 +12875,28 @@ Klas_SPMM_g_spmm_f32_128x256x32_on_kernel_41(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -12821,10 +12905,10 @@ Klas_SPMM_g_spmm_f32_128x256x32_on_kernel_41(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -12841,27 +12925,27 @@ Klas_SPMM_g_spmm_f32_128x256x32_on_kernel_41(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -12879,11 +12963,11 @@ __device__ static void Kuiper_For_for_loop___174_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12900,11 +12984,11 @@ __device__ static void Kuiper_For_for_loop___175_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12921,14 +13005,15 @@ __device__ static void Kuiper_For_for_loop___176_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -12965,9 +13050,7 @@ Klas_SPMM_g_spmm_f32_128x512x16_kernel_42(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[32] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__174_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__175_device(gA, tid, sh._2._1, ri_);
@@ -12983,27 +13066,27 @@ Klas_SPMM_g_spmm_f32_128x512x16_kernel_42(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 8) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -13013,8 +13096,8 @@ Klas_SPMM_g_spmm_f32_128x512x16_kernel_42(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -13029,27 +13112,28 @@ Klas_SPMM_g_spmm_f32_128x512x16_kernel_42(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 8) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -13058,10 +13142,10 @@ Klas_SPMM_g_spmm_f32_128x512x16_kernel_42(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -13078,27 +13162,27 @@ Klas_SPMM_g_spmm_f32_128x512x16_kernel_42(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 8) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -13116,11 +13200,11 @@ __device__ static void Kuiper_For_for_loop___177_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13137,11 +13221,11 @@ __device__ static void Kuiper_For_for_loop___178_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13158,14 +13242,15 @@ __device__ static void Kuiper_For_for_loop___179_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13202,9 +13287,7 @@ Klas_SPMM_g_spmm_f32_128x512x16_on_kernel_43(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[32] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__177_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__178_device(gA, tid, sh._2._1, ri_);
@@ -13220,27 +13303,27 @@ Klas_SPMM_g_spmm_f32_128x512x16_on_kernel_43(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 8) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -13250,8 +13333,8 @@ Klas_SPMM_g_spmm_f32_128x512x16_on_kernel_43(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -13266,27 +13349,28 @@ Klas_SPMM_g_spmm_f32_128x512x16_on_kernel_43(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 8) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -13295,10 +13379,10 @@ Klas_SPMM_g_spmm_f32_128x512x16_on_kernel_43(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -13315,27 +13399,27 @@ Klas_SPMM_g_spmm_f32_128x512x16_on_kernel_43(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 8) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -13353,11 +13437,11 @@ __device__ static void Kuiper_For_for_loop___180_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13374,11 +13458,11 @@ __device__ static void Kuiper_For_for_loop___181_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13395,14 +13479,15 @@ __device__ static void Kuiper_For_for_loop___182_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13418,14 +13503,14 @@ __device__ static void Kuiper_For_for_loop___e5cb0e_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 32) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 32) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13461,8 +13546,7 @@ Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__180_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__181_device(gA, tid, sh._2._1, ri_);
@@ -13478,27 +13562,27 @@ Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -13508,8 +13592,8 @@ Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -13524,27 +13608,28 @@ Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -13553,10 +13638,10 @@ Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -13573,27 +13658,27 @@ Klas_SPMM_g_spmm_f32_128x512x32_kernel_44(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -13611,11 +13696,11 @@ __device__ static void Kuiper_For_for_loop___184_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13632,11 +13717,11 @@ __device__ static void Kuiper_For_for_loop___185_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13653,14 +13738,15 @@ __device__ static void Kuiper_For_for_loop___186_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13697,8 +13783,7 @@ Klas_SPMM_g_spmm_f32_128x512x32_on_kernel_45(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 128) {
         Kuiper_Sparse_Common_foreach__184_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__185_device(gA, tid, sh._2._1, ri_);
@@ -13714,27 +13799,27 @@ Klas_SPMM_g_spmm_f32_128x512x32_on_kernel_45(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -13744,8 +13829,8 @@ Klas_SPMM_g_spmm_f32_128x512x32_on_kernel_45(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 128);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 128);
         while (nnz >= 128) {
             uint32_t off = (ri_ + (idx * 128));
             __syncthreads();
@@ -13760,27 +13845,28 @@ Klas_SPMM_g_spmm_f32_128x512x32_on_kernel_45(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -13789,10 +13875,10 @@ Klas_SPMM_g_spmm_f32_128x512x32_on_kernel_45(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 128);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 128);
         }
     } else {
         idx = 0;
@@ -13809,27 +13895,27 @@ Klas_SPMM_g_spmm_f32_128x512x32_on_kernel_45(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -13847,11 +13933,11 @@ __device__ static void Kuiper_For_for_loop___187_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13868,11 +13954,11 @@ __device__ static void Kuiper_For_for_loop___188_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13889,14 +13975,15 @@ __device__ static void Kuiper_For_for_loop___189_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -13933,7 +14020,7 @@ Klas_SPMM_g_spmm_f32_256x64x16_kernel_46(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__187_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__188_device(gA, tid, sh._2._1, ri_);
@@ -13949,27 +14036,27 @@ Klas_SPMM_g_spmm_f32_256x64x16_kernel_46(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -13979,8 +14066,8 @@ Klas_SPMM_g_spmm_f32_256x64x16_kernel_46(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -13995,27 +14082,28 @@ Klas_SPMM_g_spmm_f32_256x64x16_kernel_46(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -14024,10 +14112,10 @@ Klas_SPMM_g_spmm_f32_256x64x16_kernel_46(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -14044,27 +14132,27 @@ Klas_SPMM_g_spmm_f32_256x64x16_kernel_46(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -14082,11 +14170,11 @@ __device__ static void Kuiper_For_for_loop___190_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14103,11 +14191,11 @@ __device__ static void Kuiper_For_for_loop___191_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14124,14 +14212,15 @@ __device__ static void Kuiper_For_for_loop___192_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14168,7 +14257,7 @@ Klas_SPMM_g_spmm_f32_256x64x16_on_kernel_47(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__190_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__191_device(gA, tid, sh._2._1, ri_);
@@ -14184,27 +14273,27 @@ Klas_SPMM_g_spmm_f32_256x64x16_on_kernel_47(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -14214,8 +14303,8 @@ Klas_SPMM_g_spmm_f32_256x64x16_on_kernel_47(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -14230,27 +14319,28 @@ Klas_SPMM_g_spmm_f32_256x64x16_on_kernel_47(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -14259,10 +14349,10 @@ Klas_SPMM_g_spmm_f32_256x64x16_on_kernel_47(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -14279,27 +14369,27 @@ Klas_SPMM_g_spmm_f32_256x64x16_on_kernel_47(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -14317,11 +14407,11 @@ __device__ static void Kuiper_For_for_loop___193_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14338,11 +14428,11 @@ __device__ static void Kuiper_For_for_loop___194_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14359,14 +14449,15 @@ __device__ static void Kuiper_For_for_loop___195_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14403,7 +14494,7 @@ Klas_SPMM_g_spmm_f32_256x128x16_kernel_48(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__193_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__194_device(gA, tid, sh._2._1, ri_);
@@ -14419,27 +14510,27 @@ Klas_SPMM_g_spmm_f32_256x128x16_kernel_48(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -14449,8 +14540,8 @@ Klas_SPMM_g_spmm_f32_256x128x16_kernel_48(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -14465,27 +14556,28 @@ Klas_SPMM_g_spmm_f32_256x128x16_kernel_48(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -14494,10 +14586,10 @@ Klas_SPMM_g_spmm_f32_256x128x16_kernel_48(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -14514,27 +14606,27 @@ Klas_SPMM_g_spmm_f32_256x128x16_kernel_48(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -14552,11 +14644,11 @@ __device__ static void Kuiper_For_for_loop___196_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14573,11 +14665,11 @@ __device__ static void Kuiper_For_for_loop___197_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14594,14 +14686,15 @@ __device__ static void Kuiper_For_for_loop___198_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14638,7 +14731,7 @@ Klas_SPMM_g_spmm_f32_256x128x16_on_kernel_49(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__196_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__197_device(gA, tid, sh._2._1, ri_);
@@ -14654,27 +14747,27 @@ Klas_SPMM_g_spmm_f32_256x128x16_on_kernel_49(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -14684,8 +14777,8 @@ Klas_SPMM_g_spmm_f32_256x128x16_on_kernel_49(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -14700,27 +14793,28 @@ Klas_SPMM_g_spmm_f32_256x128x16_on_kernel_49(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -14729,10 +14823,10 @@ Klas_SPMM_g_spmm_f32_256x128x16_on_kernel_49(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -14749,27 +14843,27 @@ Klas_SPMM_g_spmm_f32_256x128x16_on_kernel_49(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -14787,11 +14881,11 @@ __device__ static void Kuiper_For_for_loop___199_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14808,11 +14902,11 @@ __device__ static void Kuiper_For_for_loop___200_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14829,14 +14923,15 @@ __device__ static void Kuiper_For_for_loop___201_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -14873,7 +14968,7 @@ Klas_SPMM_g_spmm_f32_256x128x32_kernel_50(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__199_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__200_device(gA, tid, sh._2._1, ri_);
@@ -14889,27 +14984,27 @@ Klas_SPMM_g_spmm_f32_256x128x32_kernel_50(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -14919,8 +15014,8 @@ Klas_SPMM_g_spmm_f32_256x128x32_kernel_50(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -14935,27 +15030,28 @@ Klas_SPMM_g_spmm_f32_256x128x32_kernel_50(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -14964,10 +15060,10 @@ Klas_SPMM_g_spmm_f32_256x128x32_kernel_50(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -14984,27 +15080,27 @@ Klas_SPMM_g_spmm_f32_256x128x32_kernel_50(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -15022,11 +15118,11 @@ __device__ static void Kuiper_For_for_loop___202_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15043,11 +15139,11 @@ __device__ static void Kuiper_For_for_loop___203_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15064,14 +15160,15 @@ __device__ static void Kuiper_For_for_loop___204_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15108,7 +15205,7 @@ Klas_SPMM_g_spmm_f32_256x128x32_on_kernel_51(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__202_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__203_device(gA, tid, sh._2._1, ri_);
@@ -15124,27 +15221,27 @@ Klas_SPMM_g_spmm_f32_256x128x32_on_kernel_51(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -15154,8 +15251,8 @@ Klas_SPMM_g_spmm_f32_256x128x32_on_kernel_51(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -15170,27 +15267,28 @@ Klas_SPMM_g_spmm_f32_256x128x32_on_kernel_51(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -15199,10 +15297,10 @@ Klas_SPMM_g_spmm_f32_256x128x32_on_kernel_51(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -15219,27 +15317,27 @@ Klas_SPMM_g_spmm_f32_256x128x32_on_kernel_51(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -15257,11 +15355,11 @@ __device__ static void Kuiper_For_for_loop___205_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15278,11 +15376,11 @@ __device__ static void Kuiper_For_for_loop___206_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15299,14 +15397,15 @@ __device__ static void Kuiper_For_for_loop___207_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15343,8 +15442,7 @@ Klas_SPMM_g_spmm_f32_256x256x16_kernel_52(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__205_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__206_device(gA, tid, sh._2._1, ri_);
@@ -15360,27 +15458,27 @@ Klas_SPMM_g_spmm_f32_256x256x16_kernel_52(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -15390,8 +15488,8 @@ Klas_SPMM_g_spmm_f32_256x256x16_kernel_52(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -15406,27 +15504,28 @@ Klas_SPMM_g_spmm_f32_256x256x16_kernel_52(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -15435,10 +15534,10 @@ Klas_SPMM_g_spmm_f32_256x256x16_kernel_52(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -15455,27 +15554,27 @@ Klas_SPMM_g_spmm_f32_256x256x16_kernel_52(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -15493,11 +15592,11 @@ __device__ static void Kuiper_For_for_loop___208_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15514,11 +15613,11 @@ __device__ static void Kuiper_For_for_loop___209_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15535,14 +15634,15 @@ __device__ static void Kuiper_For_for_loop___210_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15579,8 +15679,7 @@ Klas_SPMM_g_spmm_f32_256x256x16_on_kernel_53(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__208_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__209_device(gA, tid, sh._2._1, ri_);
@@ -15596,27 +15695,27 @@ Klas_SPMM_g_spmm_f32_256x256x16_on_kernel_53(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -15626,8 +15725,8 @@ Klas_SPMM_g_spmm_f32_256x256x16_on_kernel_53(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -15642,27 +15741,28 @@ Klas_SPMM_g_spmm_f32_256x256x16_on_kernel_53(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -15671,10 +15771,10 @@ Klas_SPMM_g_spmm_f32_256x256x16_on_kernel_53(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -15691,27 +15791,27 @@ Klas_SPMM_g_spmm_f32_256x256x16_on_kernel_53(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -15729,11 +15829,11 @@ __device__ static void Kuiper_For_for_loop___211_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15750,11 +15850,11 @@ __device__ static void Kuiper_For_for_loop___212_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15771,14 +15871,15 @@ __device__ static void Kuiper_For_for_loop___213_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15815,7 +15916,7 @@ Klas_SPMM_g_spmm_f32_256x256x32_kernel_54(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__211_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__212_device(gA, tid, sh._2._1, ri_);
@@ -15831,27 +15932,27 @@ Klas_SPMM_g_spmm_f32_256x256x32_kernel_54(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -15861,8 +15962,8 @@ Klas_SPMM_g_spmm_f32_256x256x32_kernel_54(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -15877,27 +15978,28 @@ Klas_SPMM_g_spmm_f32_256x256x32_kernel_54(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -15906,10 +16008,10 @@ Klas_SPMM_g_spmm_f32_256x256x32_kernel_54(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -15926,27 +16028,27 @@ Klas_SPMM_g_spmm_f32_256x256x32_kernel_54(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -15964,11 +16066,11 @@ __device__ static void Kuiper_For_for_loop___214_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -15985,11 +16087,11 @@ __device__ static void Kuiper_For_for_loop___215_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16006,14 +16108,15 @@ __device__ static void Kuiper_For_for_loop___216_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16050,7 +16153,7 @@ Klas_SPMM_g_spmm_f32_256x256x32_on_kernel_55(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__214_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__215_device(gA, tid, sh._2._1, ri_);
@@ -16066,27 +16169,27 @@ Klas_SPMM_g_spmm_f32_256x256x32_on_kernel_55(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -16096,8 +16199,8 @@ Klas_SPMM_g_spmm_f32_256x256x32_on_kernel_55(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -16112,27 +16215,28 @@ Klas_SPMM_g_spmm_f32_256x256x32_on_kernel_55(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -16141,10 +16245,10 @@ Klas_SPMM_g_spmm_f32_256x256x32_on_kernel_55(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -16161,27 +16265,27 @@ Klas_SPMM_g_spmm_f32_256x256x32_on_kernel_55(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -16199,11 +16303,11 @@ __device__ static void Kuiper_For_for_loop___217_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16220,11 +16324,11 @@ __device__ static void Kuiper_For_for_loop___218_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16241,14 +16345,15 @@ __device__ static void Kuiper_For_for_loop___219_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 63) - tmp1) / 64)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp2[((__anf0 * 64) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp3[((__anf0 * 64) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp2[((i_val * 64) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp3[((i_val * 64) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16264,14 +16369,14 @@ __device__ static void Kuiper_For_for_loop___a9910b_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 64) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 64) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16307,7 +16412,7 @@ Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__217_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__218_device(gA, tid, sh._2._1, ri_);
@@ -16323,27 +16428,27 @@ Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 64) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 64) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 64) * 4))) +
+                                           (n_idx + ((k1_val1 * 64) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -16353,8 +16458,8 @@ Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -16369,27 +16474,28 @@ Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 64) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 64) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 64) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 64) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -16398,10 +16504,10 @@ Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -16418,27 +16524,27 @@ Klas_SPMM_g_spmm_f32_256x256x64_kernel_56(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 64) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 64) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 64) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 64) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -16456,11 +16562,11 @@ __device__ static void Kuiper_For_for_loop___221_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16477,11 +16583,11 @@ __device__ static void Kuiper_For_for_loop___222_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16498,14 +16604,15 @@ __device__ static void Kuiper_For_for_loop___223_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 63) - tmp1) / 64)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp2[((__anf0 * 64) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp3[((__anf0 * 64) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp2[((i_val * 64) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp3[((i_val * 64) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16542,7 +16649,7 @@ Klas_SPMM_g_spmm_f32_256x256x64_on_kernel_57(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__221_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__222_device(gA, tid, sh._2._1, ri_);
@@ -16558,27 +16665,27 @@ Klas_SPMM_g_spmm_f32_256x256x64_on_kernel_57(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 64) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 64) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 64) * 4))) +
+                                           (n_idx + ((k1_val1 * 64) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -16588,8 +16695,8 @@ Klas_SPMM_g_spmm_f32_256x256x64_on_kernel_57(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -16604,27 +16711,28 @@ Klas_SPMM_g_spmm_f32_256x256x64_on_kernel_57(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 64) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 64) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 64) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 64) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -16633,10 +16741,10 @@ Klas_SPMM_g_spmm_f32_256x256x64_on_kernel_57(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -16653,27 +16761,27 @@ Klas_SPMM_g_spmm_f32_256x256x64_on_kernel_57(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 64) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 64) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 64) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 64) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -16691,11 +16799,11 @@ __device__ static void Kuiper_For_for_loop___224_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16712,11 +16820,11 @@ __device__ static void Kuiper_For_for_loop___225_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16733,14 +16841,15 @@ __device__ static void Kuiper_For_for_loop___226_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16777,9 +16886,7 @@ Klas_SPMM_g_spmm_f32_256x512x16_kernel_58(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[32] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__224_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__225_device(gA, tid, sh._2._1, ri_);
@@ -16795,27 +16902,27 @@ Klas_SPMM_g_spmm_f32_256x512x16_kernel_58(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 8) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -16825,8 +16932,8 @@ Klas_SPMM_g_spmm_f32_256x512x16_kernel_58(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -16841,27 +16948,28 @@ Klas_SPMM_g_spmm_f32_256x512x16_kernel_58(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 8) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -16870,10 +16978,10 @@ Klas_SPMM_g_spmm_f32_256x512x16_kernel_58(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -16890,27 +16998,27 @@ Klas_SPMM_g_spmm_f32_256x512x16_kernel_58(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 8) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -16928,11 +17036,11 @@ __device__ static void Kuiper_For_for_loop___227_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16949,11 +17057,11 @@ __device__ static void Kuiper_For_for_loop___228_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -16970,14 +17078,15 @@ __device__ static void Kuiper_For_for_loop___229_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17014,9 +17123,7 @@ Klas_SPMM_g_spmm_f32_256x512x16_on_kernel_59(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[32] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__227_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__228_device(gA, tid, sh._2._1, ri_);
@@ -17032,27 +17139,27 @@ Klas_SPMM_g_spmm_f32_256x512x16_on_kernel_59(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 8) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -17062,8 +17169,8 @@ Klas_SPMM_g_spmm_f32_256x512x16_on_kernel_59(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -17078,27 +17185,28 @@ Klas_SPMM_g_spmm_f32_256x512x16_on_kernel_59(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 8) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -17107,10 +17215,10 @@ Klas_SPMM_g_spmm_f32_256x512x16_on_kernel_59(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -17127,27 +17235,27 @@ Klas_SPMM_g_spmm_f32_256x512x16_on_kernel_59(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 8) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -17165,11 +17273,11 @@ __device__ static void Kuiper_For_for_loop___230_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17186,11 +17294,11 @@ __device__ static void Kuiper_For_for_loop___231_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17207,14 +17315,15 @@ __device__ static void Kuiper_For_for_loop___232_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17251,8 +17360,7 @@ Klas_SPMM_g_spmm_f32_256x512x32_kernel_60(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__230_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__231_device(gA, tid, sh._2._1, ri_);
@@ -17268,27 +17376,27 @@ Klas_SPMM_g_spmm_f32_256x512x32_kernel_60(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -17298,8 +17406,8 @@ Klas_SPMM_g_spmm_f32_256x512x32_kernel_60(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -17314,27 +17422,28 @@ Klas_SPMM_g_spmm_f32_256x512x32_kernel_60(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -17343,10 +17452,10 @@ Klas_SPMM_g_spmm_f32_256x512x32_kernel_60(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -17363,27 +17472,27 @@ Klas_SPMM_g_spmm_f32_256x512x32_kernel_60(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -17401,11 +17510,11 @@ __device__ static void Kuiper_For_for_loop___233_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17422,11 +17531,11 @@ __device__ static void Kuiper_For_for_loop___234_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17443,14 +17552,15 @@ __device__ static void Kuiper_For_for_loop___235_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17487,8 +17597,7 @@ Klas_SPMM_g_spmm_f32_256x512x32_on_kernel_61(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__233_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__234_device(gA, tid, sh._2._1, ri_);
@@ -17504,27 +17613,27 @@ Klas_SPMM_g_spmm_f32_256x512x32_on_kernel_61(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -17534,8 +17643,8 @@ Klas_SPMM_g_spmm_f32_256x512x32_on_kernel_61(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -17550,27 +17659,28 @@ Klas_SPMM_g_spmm_f32_256x512x32_on_kernel_61(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -17579,10 +17689,10 @@ Klas_SPMM_g_spmm_f32_256x512x32_on_kernel_61(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -17599,27 +17709,27 @@ Klas_SPMM_g_spmm_f32_256x512x32_on_kernel_61(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -17637,11 +17747,11 @@ __device__ static void Kuiper_For_for_loop___236_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17658,11 +17768,11 @@ __device__ static void Kuiper_For_for_loop___237_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17679,14 +17789,15 @@ __device__ static void Kuiper_For_for_loop___238_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 63) - tmp1) / 64)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp2[((__anf0 * 64) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp3[((__anf0 * 64) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp2[((i_val * 64) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp3[((i_val * 64) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17723,7 +17834,7 @@ Klas_SPMM_g_spmm_f32_256x512x64_kernel_62(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__236_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__237_device(gA, tid, sh._2._1, ri_);
@@ -17739,27 +17850,27 @@ Klas_SPMM_g_spmm_f32_256x512x64_kernel_62(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 64) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 64) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 64) * 4))) +
+                                           (n_idx + ((k1_val1 * 64) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -17769,8 +17880,8 @@ Klas_SPMM_g_spmm_f32_256x512x64_kernel_62(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -17785,27 +17896,28 @@ Klas_SPMM_g_spmm_f32_256x512x64_kernel_62(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 64) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 64) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 64) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 64) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -17814,10 +17926,10 @@ Klas_SPMM_g_spmm_f32_256x512x64_kernel_62(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -17834,27 +17946,27 @@ Klas_SPMM_g_spmm_f32_256x512x64_kernel_62(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 64) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 64) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 64) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 64) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -17872,11 +17984,11 @@ __device__ static void Kuiper_For_for_loop___239_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17893,11 +18005,11 @@ __device__ static void Kuiper_For_for_loop___240_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17914,14 +18026,15 @@ __device__ static void Kuiper_For_for_loop___241_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 63) - tmp1) / 64)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp2[((__anf0 * 64) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp3[((__anf0 * 64) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp2[((i_val * 64) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp3[((i_val * 64) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -17958,7 +18071,7 @@ Klas_SPMM_g_spmm_f32_256x512x64_on_kernel_63(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 256) {
         Kuiper_Sparse_Common_foreach__239_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__240_device(gA, tid, sh._2._1, ri_);
@@ -17974,27 +18087,27 @@ Klas_SPMM_g_spmm_f32_256x512x64_on_kernel_63(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 64) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 64) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 64) * 4))) +
+                                           (n_idx + ((k1_val1 * 64) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -18004,8 +18117,8 @@ Klas_SPMM_g_spmm_f32_256x512x64_on_kernel_63(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 256);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 256);
         while (nnz >= 256) {
             uint32_t off = (ri_ + (idx * 256));
             __syncthreads();
@@ -18020,27 +18133,28 @@ Klas_SPMM_g_spmm_f32_256x512x64_on_kernel_63(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 64) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 64) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 64) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 64) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -18049,10 +18163,10 @@ Klas_SPMM_g_spmm_f32_256x512x64_on_kernel_63(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 256);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 256);
         }
     } else {
         idx = 0;
@@ -18069,27 +18183,27 @@ Klas_SPMM_g_spmm_f32_256x512x64_on_kernel_63(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 64) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 64) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 64) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 64) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -18107,11 +18221,11 @@ __device__ static void Kuiper_For_for_loop___242_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18128,11 +18242,11 @@ __device__ static void Kuiper_For_for_loop___243_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18149,14 +18263,15 @@ __device__ static void Kuiper_For_for_loop___244_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18193,7 +18308,7 @@ Klas_SPMM_g_spmm_f32_512x64x16_kernel_64(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__242_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__243_device(gA, tid, sh._2._1, ri_);
@@ -18209,27 +18324,27 @@ Klas_SPMM_g_spmm_f32_512x64x16_kernel_64(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -18239,8 +18354,8 @@ Klas_SPMM_g_spmm_f32_512x64x16_kernel_64(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -18255,27 +18370,28 @@ Klas_SPMM_g_spmm_f32_512x64x16_kernel_64(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -18284,10 +18400,10 @@ Klas_SPMM_g_spmm_f32_512x64x16_kernel_64(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -18304,27 +18420,27 @@ Klas_SPMM_g_spmm_f32_512x64x16_kernel_64(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -18342,11 +18458,11 @@ __device__ static void Kuiper_For_for_loop___245_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18363,11 +18479,11 @@ __device__ static void Kuiper_For_for_loop___246_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18384,14 +18500,15 @@ __device__ static void Kuiper_For_for_loop___247_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18428,7 +18545,7 @@ Klas_SPMM_g_spmm_f32_512x64x16_on_kernel_65(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__245_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__246_device(gA, tid, sh._2._1, ri_);
@@ -18444,27 +18561,27 @@ Klas_SPMM_g_spmm_f32_512x64x16_on_kernel_65(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -18474,8 +18591,8 @@ Klas_SPMM_g_spmm_f32_512x64x16_on_kernel_65(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -18490,27 +18607,28 @@ Klas_SPMM_g_spmm_f32_512x64x16_on_kernel_65(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -18519,10 +18637,10 @@ Klas_SPMM_g_spmm_f32_512x64x16_on_kernel_65(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -18539,27 +18657,27 @@ Klas_SPMM_g_spmm_f32_512x64x16_on_kernel_65(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -18577,11 +18695,11 @@ __device__ static void Kuiper_For_for_loop___248_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18598,11 +18716,11 @@ __device__ static void Kuiper_For_for_loop___249_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18619,14 +18737,15 @@ __device__ static void Kuiper_For_for_loop___250_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18663,7 +18782,7 @@ Klas_SPMM_g_spmm_f32_512x128x16_kernel_66(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__248_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__249_device(gA, tid, sh._2._1, ri_);
@@ -18679,27 +18798,27 @@ Klas_SPMM_g_spmm_f32_512x128x16_kernel_66(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -18709,8 +18828,8 @@ Klas_SPMM_g_spmm_f32_512x128x16_kernel_66(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -18725,27 +18844,28 @@ Klas_SPMM_g_spmm_f32_512x128x16_kernel_66(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -18754,10 +18874,10 @@ Klas_SPMM_g_spmm_f32_512x128x16_kernel_66(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -18774,27 +18894,27 @@ Klas_SPMM_g_spmm_f32_512x128x16_kernel_66(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -18812,11 +18932,11 @@ __device__ static void Kuiper_For_for_loop___251_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18833,11 +18953,11 @@ __device__ static void Kuiper_For_for_loop___252_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18854,14 +18974,15 @@ __device__ static void Kuiper_For_for_loop___253_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -18898,7 +19019,7 @@ Klas_SPMM_g_spmm_f32_512x128x16_on_kernel_67(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__251_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__252_device(gA, tid, sh._2._1, ri_);
@@ -18914,27 +19035,27 @@ Klas_SPMM_g_spmm_f32_512x128x16_on_kernel_67(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -18944,8 +19065,8 @@ Klas_SPMM_g_spmm_f32_512x128x16_on_kernel_67(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -18960,27 +19081,28 @@ Klas_SPMM_g_spmm_f32_512x128x16_on_kernel_67(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -18989,10 +19111,10 @@ Klas_SPMM_g_spmm_f32_512x128x16_on_kernel_67(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -19009,27 +19131,27 @@ Klas_SPMM_g_spmm_f32_512x128x16_on_kernel_67(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -19047,11 +19169,11 @@ __device__ static void Kuiper_For_for_loop___254_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19068,11 +19190,11 @@ __device__ static void Kuiper_For_for_loop___255_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19089,14 +19211,15 @@ __device__ static void Kuiper_For_for_loop___256_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19133,7 +19256,7 @@ Klas_SPMM_g_spmm_f32_512x128x32_kernel_68(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__254_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__255_device(gA, tid, sh._2._1, ri_);
@@ -19149,27 +19272,27 @@ Klas_SPMM_g_spmm_f32_512x128x32_kernel_68(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -19179,8 +19302,8 @@ Klas_SPMM_g_spmm_f32_512x128x32_kernel_68(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -19195,27 +19318,28 @@ Klas_SPMM_g_spmm_f32_512x128x32_kernel_68(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -19224,10 +19348,10 @@ Klas_SPMM_g_spmm_f32_512x128x32_kernel_68(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -19244,27 +19368,27 @@ Klas_SPMM_g_spmm_f32_512x128x32_kernel_68(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -19282,11 +19406,11 @@ __device__ static void Kuiper_For_for_loop___257_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19303,11 +19427,11 @@ __device__ static void Kuiper_For_for_loop___258_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19324,14 +19448,15 @@ __device__ static void Kuiper_For_for_loop___259_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19368,7 +19493,7 @@ Klas_SPMM_g_spmm_f32_512x128x32_on_kernel_69(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__257_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__258_device(gA, tid, sh._2._1, ri_);
@@ -19384,27 +19509,27 @@ Klas_SPMM_g_spmm_f32_512x128x32_on_kernel_69(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -19414,8 +19539,8 @@ Klas_SPMM_g_spmm_f32_512x128x32_on_kernel_69(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -19430,27 +19555,28 @@ Klas_SPMM_g_spmm_f32_512x128x32_on_kernel_69(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -19459,10 +19585,10 @@ Klas_SPMM_g_spmm_f32_512x128x32_on_kernel_69(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -19479,27 +19605,27 @@ Klas_SPMM_g_spmm_f32_512x128x32_on_kernel_69(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -19517,11 +19643,11 @@ __device__ static void Kuiper_For_for_loop___260_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19538,11 +19664,11 @@ __device__ static void Kuiper_For_for_loop___261_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19559,14 +19685,15 @@ __device__ static void Kuiper_For_for_loop___262_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19603,8 +19730,7 @@ Klas_SPMM_g_spmm_f32_512x256x16_kernel_70(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__260_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__261_device(gA, tid, sh._2._1, ri_);
@@ -19620,27 +19746,27 @@ Klas_SPMM_g_spmm_f32_512x256x16_kernel_70(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -19650,8 +19776,8 @@ Klas_SPMM_g_spmm_f32_512x256x16_kernel_70(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -19666,27 +19792,28 @@ Klas_SPMM_g_spmm_f32_512x256x16_kernel_70(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -19695,10 +19822,10 @@ Klas_SPMM_g_spmm_f32_512x256x16_kernel_70(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -19715,27 +19842,27 @@ Klas_SPMM_g_spmm_f32_512x256x16_kernel_70(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -19753,11 +19880,11 @@ __device__ static void Kuiper_For_for_loop___263_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19774,11 +19901,11 @@ __device__ static void Kuiper_For_for_loop___264_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19795,14 +19922,15 @@ __device__ static void Kuiper_For_for_loop___265_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -19839,8 +19967,7 @@ Klas_SPMM_g_spmm_f32_512x256x16_on_kernel_71(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__263_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__264_device(gA, tid, sh._2._1, ri_);
@@ -19856,27 +19983,27 @@ Klas_SPMM_g_spmm_f32_512x256x16_on_kernel_71(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -19886,8 +20013,8 @@ Klas_SPMM_g_spmm_f32_512x256x16_on_kernel_71(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -19902,27 +20029,28 @@ Klas_SPMM_g_spmm_f32_512x256x16_on_kernel_71(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -19931,10 +20059,10 @@ Klas_SPMM_g_spmm_f32_512x256x16_on_kernel_71(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -19951,27 +20079,27 @@ Klas_SPMM_g_spmm_f32_512x256x16_on_kernel_71(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -19989,11 +20117,11 @@ __device__ static void Kuiper_For_for_loop___266_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20010,11 +20138,11 @@ __device__ static void Kuiper_For_for_loop___267_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20031,14 +20159,15 @@ __device__ static void Kuiper_For_for_loop___268_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20075,7 +20204,7 @@ Klas_SPMM_g_spmm_f32_512x256x32_kernel_72(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__266_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__267_device(gA, tid, sh._2._1, ri_);
@@ -20091,27 +20220,27 @@ Klas_SPMM_g_spmm_f32_512x256x32_kernel_72(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -20121,8 +20250,8 @@ Klas_SPMM_g_spmm_f32_512x256x32_kernel_72(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -20137,27 +20266,28 @@ Klas_SPMM_g_spmm_f32_512x256x32_kernel_72(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -20166,10 +20296,10 @@ Klas_SPMM_g_spmm_f32_512x256x32_kernel_72(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -20186,27 +20316,27 @@ Klas_SPMM_g_spmm_f32_512x256x32_kernel_72(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -20224,11 +20354,11 @@ __device__ static void Kuiper_For_for_loop___269_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20245,11 +20375,11 @@ __device__ static void Kuiper_For_for_loop___270_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20266,14 +20396,15 @@ __device__ static void Kuiper_For_for_loop___271_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20310,7 +20441,7 @@ Klas_SPMM_g_spmm_f32_512x256x32_on_kernel_73(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__269_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__270_device(gA, tid, sh._2._1, ri_);
@@ -20326,27 +20457,27 @@ Klas_SPMM_g_spmm_f32_512x256x32_on_kernel_73(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -20356,8 +20487,8 @@ Klas_SPMM_g_spmm_f32_512x256x32_on_kernel_73(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -20372,27 +20503,28 @@ Klas_SPMM_g_spmm_f32_512x256x32_on_kernel_73(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -20401,10 +20533,10 @@ Klas_SPMM_g_spmm_f32_512x256x32_on_kernel_73(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -20421,27 +20553,27 @@ Klas_SPMM_g_spmm_f32_512x256x32_on_kernel_73(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -20459,11 +20591,11 @@ __device__ static void Kuiper_For_for_loop___272_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20480,11 +20612,11 @@ __device__ static void Kuiper_For_for_loop___273_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20501,14 +20633,15 @@ __device__ static void Kuiper_For_for_loop___274_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 63) - tmp1) / 64)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp2[((__anf0 * 64) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp3[((__anf0 * 64) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp2[((i_val * 64) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp3[((i_val * 64) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20545,7 +20678,7 @@ Klas_SPMM_g_spmm_f32_512x256x64_kernel_74(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__272_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__273_device(gA, tid, sh._2._1, ri_);
@@ -20561,27 +20694,27 @@ Klas_SPMM_g_spmm_f32_512x256x64_kernel_74(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 64) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 64) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 64) * 4))) +
+                                           (n_idx + ((k1_val1 * 64) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -20591,8 +20724,8 @@ Klas_SPMM_g_spmm_f32_512x256x64_kernel_74(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -20607,27 +20740,28 @@ Klas_SPMM_g_spmm_f32_512x256x64_kernel_74(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 64) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 64) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 64) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 64) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -20636,10 +20770,10 @@ Klas_SPMM_g_spmm_f32_512x256x64_kernel_74(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -20656,27 +20790,27 @@ Klas_SPMM_g_spmm_f32_512x256x64_kernel_74(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 64) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 64) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 64) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 64) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -20694,11 +20828,11 @@ __device__ static void Kuiper_For_for_loop___275_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20715,11 +20849,11 @@ __device__ static void Kuiper_For_for_loop___276_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20736,14 +20870,15 @@ __device__ static void Kuiper_For_for_loop___277_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 63) - tmp1) / 64)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp2[((__anf0 * 64) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp3[((__anf0 * 64) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp2[((i_val * 64) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp3[((i_val * 64) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20780,7 +20915,7 @@ Klas_SPMM_g_spmm_f32_512x256x64_on_kernel_75(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__275_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__276_device(gA, tid, sh._2._1, ri_);
@@ -20796,27 +20931,27 @@ Klas_SPMM_g_spmm_f32_512x256x64_on_kernel_75(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 64) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 64) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 64) * 4))) +
+                                           (n_idx + ((k1_val1 * 64) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -20826,8 +20961,8 @@ Klas_SPMM_g_spmm_f32_512x256x64_on_kernel_75(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -20842,27 +20977,28 @@ Klas_SPMM_g_spmm_f32_512x256x64_on_kernel_75(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 64) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 64) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 64) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 64) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -20871,10 +21007,10 @@ Klas_SPMM_g_spmm_f32_512x256x64_on_kernel_75(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -20891,27 +21027,27 @@ Klas_SPMM_g_spmm_f32_512x256x64_on_kernel_75(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 64) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 64) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 64) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 64) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -20929,11 +21065,11 @@ __device__ static void Kuiper_For_for_loop___278_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20950,11 +21086,11 @@ __device__ static void Kuiper_For_for_loop___279_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -20971,14 +21107,15 @@ __device__ static void Kuiper_For_for_loop___280_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21015,9 +21152,7 @@ Klas_SPMM_g_spmm_f32_512x512x16_kernel_76(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[32] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__278_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__279_device(gA, tid, sh._2._1, ri_);
@@ -21033,27 +21168,27 @@ Klas_SPMM_g_spmm_f32_512x512x16_kernel_76(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 8) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -21063,8 +21198,8 @@ Klas_SPMM_g_spmm_f32_512x512x16_kernel_76(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -21079,27 +21214,28 @@ Klas_SPMM_g_spmm_f32_512x512x16_kernel_76(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 8) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -21108,10 +21244,10 @@ Klas_SPMM_g_spmm_f32_512x512x16_kernel_76(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -21128,27 +21264,27 @@ Klas_SPMM_g_spmm_f32_512x512x16_kernel_76(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 8) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -21166,11 +21302,11 @@ __device__ static void Kuiper_For_for_loop___281_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21187,11 +21323,11 @@ __device__ static void Kuiper_For_for_loop___282_device(
 {
     uint32_t i = 0;
     while (i < 8) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 16) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 16) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 16) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 16) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21208,14 +21344,15 @@ __device__ static void Kuiper_For_for_loop___283_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 15) - tmp1) / 16)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp2[((__anf0 * 16) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 16)) + tmp1)];
-        tmp3[((__anf0 * 16) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp2[((i_val * 16) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 16)) + tmp1)];
+        tmp3[((i_val * 16) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21252,9 +21389,7 @@ Klas_SPMM_g_spmm_f32_512x512x16_on_kernel_77(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[32] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__281_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__282_device(gA, tid, sh._2._1, ri_);
@@ -21270,27 +21405,27 @@ Klas_SPMM_g_spmm_f32_512x512x16_on_kernel_77(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 8) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 16) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 16) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 16) * 4))) +
+                                           (n_idx + ((k1_val1 * 16) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -21300,8 +21435,8 @@ Klas_SPMM_g_spmm_f32_512x512x16_on_kernel_77(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -21316,27 +21451,28 @@ Klas_SPMM_g_spmm_f32_512x512x16_on_kernel_77(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 8) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 16) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 16) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 16) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 16) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -21345,10 +21481,10 @@ Klas_SPMM_g_spmm_f32_512x512x16_on_kernel_77(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -21365,27 +21501,27 @@ Klas_SPMM_g_spmm_f32_512x512x16_on_kernel_77(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 8) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 32U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 16) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 16) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 16) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 16) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -21403,11 +21539,11 @@ __device__ static void Kuiper_For_for_loop___284_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21424,11 +21560,11 @@ __device__ static void Kuiper_For_for_loop___285_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21445,14 +21581,15 @@ __device__ static void Kuiper_For_for_loop___286_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21489,8 +21626,7 @@ Klas_SPMM_g_spmm_f32_512x512x32_kernel_78(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__284_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__285_device(gA, tid, sh._2._1, ri_);
@@ -21506,27 +21642,27 @@ Klas_SPMM_g_spmm_f32_512x512x32_kernel_78(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -21536,8 +21672,8 @@ Klas_SPMM_g_spmm_f32_512x512x32_kernel_78(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -21552,27 +21688,28 @@ Klas_SPMM_g_spmm_f32_512x512x32_kernel_78(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -21581,10 +21718,10 @@ Klas_SPMM_g_spmm_f32_512x512x32_kernel_78(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -21601,27 +21738,27 @@ Klas_SPMM_g_spmm_f32_512x512x32_kernel_78(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -21639,11 +21776,11 @@ __device__ static void Kuiper_For_for_loop___287_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21660,11 +21797,11 @@ __device__ static void Kuiper_For_for_loop___288_device(
 {
     uint32_t i = 0;
     while (i < 4) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 32) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 32) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 32) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 32) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21681,14 +21818,15 @@ __device__ static void Kuiper_For_for_loop___289_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 31) - tmp1) / 32)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp2[((__anf0 * 32) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 32)) + tmp1)];
-        tmp3[((__anf0 * 32) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp2[((i_val * 32) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 32)) + tmp1)];
+        tmp3[((i_val * 32) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21725,8 +21863,7 @@ Klas_SPMM_g_spmm_f32_512x512x32_on_kernel_79(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[16] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__287_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__288_device(gA, tid, sh._2._1, ri_);
@@ -21742,27 +21879,27 @@ Klas_SPMM_g_spmm_f32_512x512x32_on_kernel_79(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 4) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 32) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 32) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 32) * 4))) +
+                                           (n_idx + ((k1_val1 * 32) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -21772,8 +21909,8 @@ Klas_SPMM_g_spmm_f32_512x512x32_on_kernel_79(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -21788,27 +21925,28 @@ Klas_SPMM_g_spmm_f32_512x512x32_on_kernel_79(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 4) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 32) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 32) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 32) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 32) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -21817,10 +21955,10 @@ Klas_SPMM_g_spmm_f32_512x512x32_on_kernel_79(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -21837,27 +21975,27 @@ Klas_SPMM_g_spmm_f32_512x512x32_on_kernel_79(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 4) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 16U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 32) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 32) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 32) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 32) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -21875,11 +22013,11 @@ __device__ static void Kuiper_For_for_loop___290_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21896,11 +22034,11 @@ __device__ static void Kuiper_For_for_loop___291_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21917,14 +22055,15 @@ __device__ static void Kuiper_For_for_loop___292_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 63) - tmp1) / 64)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp2[((__anf0 * 64) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp3[((__anf0 * 64) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp2[((i_val * 64) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp3[((i_val * 64) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -21961,7 +22100,7 @@ Klas_SPMM_g_spmm_f32_512x512x64_kernel_80(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__290_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__291_device(gA, tid, sh._2._1, ri_);
@@ -21977,27 +22116,27 @@ Klas_SPMM_g_spmm_f32_512x512x64_kernel_80(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 64) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 64) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 64) * 4))) +
+                                           (n_idx + ((k1_val1 * 64) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -22007,8 +22146,8 @@ Klas_SPMM_g_spmm_f32_512x512x64_kernel_80(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -22023,27 +22162,28 @@ Klas_SPMM_g_spmm_f32_512x512x64_kernel_80(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 64) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 64) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 64) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 64) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -22052,10 +22192,10 @@ Klas_SPMM_g_spmm_f32_512x512x64_kernel_80(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -22072,27 +22212,27 @@ Klas_SPMM_g_spmm_f32_512x512x64_kernel_80(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 64) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 64) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 64) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 64) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -22110,11 +22250,11 @@ __device__ static void Kuiper_For_for_loop___293_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22131,11 +22271,11 @@ __device__ static void Kuiper_For_for_loop___294_device(
 {
     uint32_t i = 0;
     while (i < 2) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 64) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 64) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 64) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 64) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22152,14 +22292,15 @@ __device__ static void Kuiper_For_for_loop___295_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 63) - tmp1) / 64)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp2[((__anf0 * 64) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 64)) + tmp1)];
-        tmp3[((__anf0 * 64) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp2[((i_val * 64) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 64)) + tmp1)];
+        tmp3[((i_val * 64) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22196,7 +22337,7 @@ Klas_SPMM_g_spmm_f32_512x512x64_on_kernel_81(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[8] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float out[8] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__293_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__294_device(gA, tid, sh._2._1, ri_);
@@ -22212,27 +22353,27 @@ Klas_SPMM_g_spmm_f32_512x512x64_on_kernel_81(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 2) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 64) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 64) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 64) * 4))) +
+                                           (n_idx + ((k1_val1 * 64) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -22242,8 +22383,8 @@ Klas_SPMM_g_spmm_f32_512x512x64_on_kernel_81(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -22258,27 +22399,28 @@ Klas_SPMM_g_spmm_f32_512x512x64_on_kernel_81(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 2) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 64) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 64) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB + (((0 + (cols * kr_1)) +
-                                               (n_idx + ((__anf01 * 64) * 4))) +
-                                              (kv1_1 * 4))));
+                                    (gB +
+                                        (((0 + (cols * kr_1)) +
+                                             (n_idx + ((k1_val1_1 * 64) * 4))) +
+                                            (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -22287,10 +22429,10 @@ Klas_SPMM_g_spmm_f32_512x512x64_on_kernel_81(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -22307,27 +22449,27 @@ Klas_SPMM_g_spmm_f32_512x512x64_on_kernel_81(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 2) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 8U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 64) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 64) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 64) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 64) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -22345,11 +22487,11 @@ __device__ static void Kuiper_For_for_loop___296_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 128) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 128) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 128) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 128) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22366,11 +22508,11 @@ __device__ static void Kuiper_For_for_loop___297_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 128) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 128) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 128) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 128) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22386,10 +22528,10 @@ __device__ static void Kuiper_For_for_loop___caff47_device(
 {
     uint32_t i = 0;
     while (i < ((((tmp2 - ((tmp2 / 4) * 4)) + 127) - tmp) / 128)) {
-        uint32_t __anf0 = i;
-        tmp1[((__anf0 * 128) + tmp)] = 0.0f;
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        tmp1[((i_val * 128) + tmp)] = 0.0f;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22406,14 +22548,15 @@ __device__ static void Kuiper_For_for_loop___299_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 127) - tmp1) / 128)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 128)) + tmp1)];
-        tmp2[((__anf0 * 128) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 128)) + tmp1)];
-        tmp3[((__anf0 * 128) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 128)) + tmp1)];
+        tmp2[((i_val * 128) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 128)) + tmp1)];
+        tmp3[((i_val * 128) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22429,14 +22572,14 @@ __device__ static void Kuiper_For_for_loop___c680f4_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        uint32_t off = (tmp3 + ((__anf0 * 128) * 4));
+        uint32_t i_val = i;
+        uint32_t off = (tmp3 + ((i_val * 128) * 4));
         if (off < tmp) {
             Kuiper_Sparse_Common_foreach__451e80_device(
-                tmp, tmp1, tmp2, tmp4, __anf0, off);
+                tmp, tmp1, tmp2, tmp4, i_val, off);
         }
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22472,7 +22615,7 @@ Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__296_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__297_device(gA, tid, sh._2._1, ri_);
@@ -22488,27 +22631,27 @@ Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 128) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 128) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 128) * 4))) +
+                                           (n_idx + ((k1_val1 * 128) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -22518,8 +22661,8 @@ Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -22534,28 +22677,28 @@ Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 128) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 128) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB +
-                                        (((0 + (cols * kr_1)) +
-                                             (n_idx + ((__anf01 * 128) * 4))) +
-                                            (kv1_1 * 4))));
+                                    (gB + (((0 + (cols * kr_1)) +
+                                               (n_idx +
+                                                   ((k1_val1_1 * 128) * 4))) +
+                                              (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -22564,10 +22707,10 @@ Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -22584,27 +22727,27 @@ Klas_SPMM_g_spmm_f32_512x512x128_kernel_82(uint32_t *row_indices, uint32_t rows,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 128) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 128) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 128) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 128) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
@@ -22622,11 +22765,11 @@ __device__ static void Kuiper_For_for_loop___301_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 128) + tmp1) * 4)),
-            (tmp.elems + (tmp3 + (((__anf0 * 128) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 128) + tmp1) * 4)),
+            (tmp.elems + (tmp3 + (((i_val * 128) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22643,11 +22786,11 @@ __device__ static void Kuiper_For_for_loop___302_device(
 {
     uint32_t i = 0;
     while (i < 1) {
-        uint32_t __anf0 = i;
-        vec_memcpy((tmp2 + (((__anf0 * 128) + tmp1) * 4)),
-            (tmp.col_ind + (tmp3 + (((__anf0 * 128) + tmp1) * 4))));
-        uint32_t __anf01 = i;
-        i = (__anf01 + 1);
+        uint32_t i_val = i;
+        vec_memcpy((tmp2 + (((i_val * 128) + tmp1) * 4)),
+            (tmp.col_ind + (tmp3 + (((i_val * 128) + tmp1) * 4))));
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22664,14 +22807,15 @@ __device__ static void Kuiper_For_for_loop___303_device(
 {
     uint32_t i = 0;
     while (i < (((tmp5 + 127) - tmp1) / 128)) {
-        uint32_t __anf0 = i;
-        float __anf01 = tmp.elems[(((tmp4 - tmp5) + (__anf0 * 128)) + tmp1)];
-        tmp2[((__anf0 * 128) + tmp1)] = __anf01;
-        uint32_t __anf02 =
-            tmp.col_ind[(((tmp4 - tmp5) + (__anf0 * 128)) + tmp1)];
-        tmp3[((__anf0 * 128) + tmp1)] = __anf02;
-        uint32_t __anf03 = i;
-        i = (__anf03 + 1);
+        uint32_t i_val = i;
+        float tmp_elems_val =
+            tmp.elems[(((tmp4 - tmp5) + (i_val * 128)) + tmp1)];
+        tmp2[((i_val * 128) + tmp1)] = tmp_elems_val;
+        uint32_t tmp_col_ind_val =
+            tmp.col_ind[(((tmp4 - tmp5) + (i_val * 128)) + tmp1)];
+        tmp3[((i_val * 128) + tmp1)] = tmp_col_ind_val;
+        uint32_t i_val1 = i;
+        i = (i_val1 + 1);
     }
 }
 
@@ -22708,7 +22852,7 @@ Klas_SPMM_g_spmm_f32_512x512x128_on_kernel_83(uint32_t *row_indices,
     uint32_t ri_ = ((ri / 4) * 4);
     uint32_t nnz = (re - ri_);
     uint32_t idx = 0;
-    float out[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    float out[4] = {0};
     if (nnz >= 512) {
         Kuiper_Sparse_Common_foreach__301_device(gA, tid, sh._1, ri_);
         Kuiper_Sparse_Common_foreach__302_device(gA, tid, sh._2._1, ri_);
@@ -22724,27 +22868,27 @@ Klas_SPMM_g_spmm_f32_512x512x128_on_kernel_83(uint32_t *row_indices,
                 float kx = sh._1[kv];
                 uint32_t k1 = 0;
                 while (k1 < 1) {
-                    uint32_t __anf1 = k1;
-                    uint32_t __anf0 = k1;
+                    uint32_t k1_val = k1;
+                    uint32_t k1_val1 = k1;
                     if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                        ((n_idx + ((__anf0 * 128) * 4)) < cols)) {
-                        float lchunk[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                        ((n_idx + ((k1_val1 * 128) * 4)) < cols)) {
+                        float lchunk[4] = {0};
                         uint32_t k2 = 0;
                         while (k2 < 1) {
                             uint32_t kv1 = k2;
                             vec_memcpy((lchunk + (kv1 * 4)),
                                 (gB + (((0 + (cols * kr)) +
-                                           (n_idx + ((__anf0 * 128) * 4))) +
+                                           (n_idx + ((k1_val1 * 128) * 4))) +
                                           (kv1 * 4))));
                             k2 = (kv1 + 1);
                         }
                         uint32_t ix = 0;
                         while (ix < 4) {
-                            uint32_t __anf4 = ix;
-                            float __anf3 = out[((__anf1 * 4) + ix)];
-                            float __anf11 = lchunk[ix];
-                            out[((__anf1 * 4) + __anf4)] =
-                                (__anf3 + (kx * __anf11));
+                            uint32_t ix_val = ix;
+                            float out_val = out[((k1_val * 4) + ix)];
+                            float lchunk_ix = lchunk[ix];
+                            out[((k1_val * 4) + ix_val)] =
+                                (out_val + (kx * lchunk_ix));
                             ix = (ix + 1);
                         }
                     }
@@ -22754,8 +22898,8 @@ Klas_SPMM_g_spmm_f32_512x512x128_on_kernel_83(uint32_t *row_indices,
             }
         }
         idx = 1;
-        uint32_t __anf0_1 = nnz;
-        nnz = (__anf0_1 - 512);
+        uint32_t nnz_val = nnz;
+        nnz = (nnz_val - 512);
         while (nnz >= 512) {
             uint32_t off = (ri_ + (idx * 512));
             __syncthreads();
@@ -22770,28 +22914,28 @@ Klas_SPMM_g_spmm_f32_512x512x128_on_kernel_83(uint32_t *row_indices,
                     float kx_1 = sh._1[kv_1];
                     uint32_t k1_1 = 0;
                     while (k1_1 < 1) {
-                        uint32_t __anf1_1 = k1_1;
-                        uint32_t __anf01 = k1_1;
+                        uint32_t k1_val_1 = k1_1;
+                        uint32_t k1_val1_1 = k1_1;
                         if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                            ((n_idx + ((__anf01 * 128) * 4)) < cols)) {
-                            float lchunk_1[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                            ((n_idx + ((k1_val1_1 * 128) * 4)) < cols)) {
+                            float lchunk_1[4] = {0};
                             uint32_t k2_1 = 0;
                             while (k2_1 < 1) {
                                 uint32_t kv1_1 = k2_1;
                                 vec_memcpy((lchunk_1 + (kv1_1 * 4)),
-                                    (gB +
-                                        (((0 + (cols * kr_1)) +
-                                             (n_idx + ((__anf01 * 128) * 4))) +
-                                            (kv1_1 * 4))));
+                                    (gB + (((0 + (cols * kr_1)) +
+                                               (n_idx +
+                                                   ((k1_val1_1 * 128) * 4))) +
+                                              (kv1_1 * 4))));
                                 k2_1 = (kv1_1 + 1);
                             }
                             uint32_t ix_1 = 0;
                             while (ix_1 < 4) {
-                                uint32_t __anf4_1 = ix_1;
-                                float __anf3_1 = out[((__anf1_1 * 4) + ix_1)];
-                                float __anf11_1 = lchunk_1[ix_1];
-                                out[((__anf1_1 * 4) + __anf4_1)] =
-                                    (__anf3_1 + (kx_1 * __anf11_1));
+                                uint32_t ix_val_1 = ix_1;
+                                float out_val_1 = out[((k1_val_1 * 4) + ix_1)];
+                                float lchunk_ix_1 = lchunk_1[ix_1];
+                                out[((k1_val_1 * 4) + ix_val_1)] =
+                                    (out_val_1 + (kx_1 * lchunk_ix_1));
                                 ix_1 = (ix_1 + 1);
                             }
                         }
@@ -22800,10 +22944,10 @@ Klas_SPMM_g_spmm_f32_512x512x128_on_kernel_83(uint32_t *row_indices,
                     k_1 = (k_1 + 1);
                 }
             }
-            uint32_t __anf01_1 = idx;
-            idx = (__anf01_1 + 1);
-            uint32_t __anf02 = nnz;
-            nnz = (__anf02 - 512);
+            uint32_t idx_val = idx;
+            idx = (idx_val + 1);
+            uint32_t nnz_val1 = nnz;
+            nnz = (nnz_val1 - 512);
         }
     } else {
         idx = 0;
@@ -22820,27 +22964,27 @@ Klas_SPMM_g_spmm_f32_512x512x128_on_kernel_83(uint32_t *row_indices,
             float kx_2 = sh._1[kv_2];
             uint32_t k1_2 = 0;
             while (k1_2 < 1) {
-                uint32_t __anf1_2 = k1_2;
-                uint32_t __anf01_2 = k1_2;
+                uint32_t k1_val_2 = k1_2;
+                uint32_t k1_val1_2 = k1_2;
                 if ((((uint32_t) 4U) == ((uint32_t) 4U)) ||
-                    ((n_idx + ((__anf01_2 * 128) * 4)) < cols)) {
-                    float lchunk_2[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+                    ((n_idx + ((k1_val1_2 * 128) * 4)) < cols)) {
+                    float lchunk_2[4] = {0};
                     uint32_t k2_2 = 0;
                     while (k2_2 < 1) {
                         uint32_t kv1_2 = k2_2;
                         vec_memcpy((lchunk_2 + (kv1_2 * 4)),
                             (gB + (((0 + (cols * kr_2)) +
-                                       (n_idx + ((__anf01_2 * 128) * 4))) +
+                                       (n_idx + ((k1_val1_2 * 128) * 4))) +
                                       (kv1_2 * 4))));
                         k2_2 = (kv1_2 + 1);
                     }
                     uint32_t ix_2 = 0;
                     while (ix_2 < 4) {
-                        uint32_t __anf4_2 = ix_2;
-                        float __anf3_2 = out[((__anf1_2 * 4) + ix_2)];
-                        float __anf11_2 = lchunk_2[ix_2];
-                        out[((__anf1_2 * 4) + __anf4_2)] =
-                            (__anf3_2 + (kx_2 * __anf11_2));
+                        uint32_t ix_val_2 = ix_2;
+                        float out_val_2 = out[((k1_val_2 * 4) + ix_2)];
+                        float lchunk_ix_2 = lchunk_2[ix_2];
+                        out[((k1_val_2 * 4) + ix_val_2)] =
+                            (out_val_2 + (kx_2 * lchunk_ix_2));
                         ix_2 = (ix_2 + 1);
                     }
                 }
