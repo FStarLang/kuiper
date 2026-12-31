@@ -91,6 +91,10 @@ let prod_divides (a b c : pos)
 =
   let k = c / (a * b) in
   intro_divides a (k * b) c;
+  FStar.Math.Lemmas.paren_mul_right b k a;
+  FStar.Math.Lemmas.paren_mul_right a k b;
+  FStar.Math.Lemmas.swap_mul a k;
+  FStar.Math.Lemmas.swap_mul (k * a) b;
   intro_divides b (k * a) c;
   ()
 

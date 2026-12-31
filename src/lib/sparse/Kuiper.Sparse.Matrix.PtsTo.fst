@@ -326,7 +326,7 @@ fn thread_pts_to_tile_vec_gather
         offset_chunk et (thread_offset et j (x % nthr)) (x / nthr) nthr ==
         j + x * chunk et
       ) = calc (==) {
-        offset_chunk et (thread_offset et j (x % nthr)) (x / nthr) nthr;
+        offset_chunk et (thread_offset et j (x % nthr)) (x / nthr) nthr <: int;
         == {}
         j + (x % nthr) * chunk et + x / nthr * nthr * chunk et;
         == { FStar.Math.Lemmas.distributivity_add_left (x % nthr) (x / nthr * nthr) (chunk et) }
