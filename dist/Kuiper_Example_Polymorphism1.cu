@@ -14,8 +14,8 @@ __device__ static void Kuiper_Example_Polymorphism1_kswap__t(
     uint64_t *r1, uint64_t *r2)
 {
     uint64_t v1 = r1[0];
-    uint64_t __anf0 = r2[0];
-    r1[0] = __anf0;
+    uint64_t r2_0 = r2[0];
+    r1[0] = r2_0;
     r2[0] = v1;
 }
 
@@ -30,8 +30,8 @@ __device__ static void Kuiper_Example_Polymorphism1_kswap__t_09b8d2(
     float *r1, float *r2)
 {
     float v1 = r1[0];
-    float __anf0 = r2[0];
-    r1[0] = __anf0;
+    float r2_0 = r2[0];
+    r1[0] = r2_0;
     r2[0] = v1;
 }
 
@@ -55,12 +55,12 @@ __device__ void Kuiper_Example_Polymorphism1_kswap_F32(float *r1, float *r2)
 
 void Kuiper_Example_Polymorphism1_swap_U64(uint64_t *r1, uint64_t *r2)
 {
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    uint64_t *gr1 = (uint64_t *) tmp;
-    uint8_t *tmp1 =
+    uint64_t *gr1 = (uint64_t *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    uint64_t *gr2 = (uint64_t *) tmp1;
+    uint64_t *gr2 = (uint64_t *) kpr_gpu_alloc_result1;
     KPR_MEMCPY_H2D(gr1, r1, (uint64_t) 8);
     KPR_MEMCPY_H2D(gr2, r2, (uint64_t) 8);
     cudaStream_t s = (KPR_FRESH_STREAM());
@@ -76,12 +76,12 @@ void Kuiper_Example_Polymorphism1_swap_U64(uint64_t *r1, uint64_t *r2)
 
 void Kuiper_Example_Polymorphism1_swap_F32(float *r1, float *r2)
 {
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *gr1 = (float *) tmp;
-    uint8_t *tmp1 =
+    float *gr1 = (float *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *gr2 = (float *) tmp1;
+    float *gr2 = (float *) kpr_gpu_alloc_result1;
     KPR_MEMCPY_H2D(gr1, r1, (uint64_t) 4);
     KPR_MEMCPY_H2D(gr2, r2, (uint64_t) 4);
     cudaStream_t s = (KPR_FRESH_STREAM());

@@ -18,9 +18,9 @@ uint64_t Kuiper_Example_OffsetMemcpy_main(void)
     src[5] = 60;
     src[6] = 70;
     src[7] = 80;
-    uint8_t *tmp1 =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 8U)));
-    uint64_t *ga = (uint64_t *) tmp1;
+    uint64_t *ga = (uint64_t *) kpr_gpu_alloc_result;
     uint64_t *zeros = (uint64_t *) malloc(8 * sizeof(uint64_t));
     if (zeros == NULL) {
         abort();

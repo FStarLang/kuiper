@@ -317,8 +317,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x2_kernel_0(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -332,13 +332,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x2_kernel_0(
     uint32_t fi = 0;
     while (fi < 4) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -350,7 +350,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x2_kernel_0(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -359,7 +359,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x2_kernel_0(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -375,16 +375,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x2_kernel_0(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -393,33 +394,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x2_kernel_0(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -441,8 +442,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x2_kernel_0(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -455,26 +456,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x2_kernel_0(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -517,8 +518,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x4_kernel_1(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -532,13 +533,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x4_kernel_1(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -550,7 +551,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x4_kernel_1(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -559,7 +560,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x4_kernel_1(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -575,16 +576,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x4_kernel_1(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -593,33 +595,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x4_kernel_1(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -641,8 +643,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x4_kernel_1(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -655,26 +657,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_2x4_kernel_1(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -717,8 +719,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x2_kernel_2(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -732,13 +734,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x2_kernel_2(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -750,7 +752,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x2_kernel_2(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -759,7 +761,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x2_kernel_2(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -775,16 +777,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x2_kernel_2(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -793,33 +796,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x2_kernel_2(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -841,8 +844,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x2_kernel_2(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -855,26 +858,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x2_kernel_2(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -917,8 +920,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x4_kernel_3(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -932,13 +935,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x4_kernel_3(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -950,7 +953,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x4_kernel_3(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -959,7 +962,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x4_kernel_3(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -975,16 +978,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x4_kernel_3(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -993,33 +997,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x4_kernel_3(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -1041,8 +1045,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x4_kernel_3(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -1055,26 +1059,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x16_16x16x16_4x4_kernel_3(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -1117,8 +1121,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x2_kernel_4(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -1132,13 +1136,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x2_kernel_4(
     uint32_t fi = 0;
     while (fi < 4) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -1150,7 +1154,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x2_kernel_4(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -1159,7 +1163,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x2_kernel_4(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -1175,16 +1179,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x2_kernel_4(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -1193,33 +1198,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x2_kernel_4(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -1241,8 +1246,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x2_kernel_4(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -1255,26 +1260,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x2_kernel_4(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -1317,8 +1322,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x4_kernel_5(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -1332,13 +1337,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x4_kernel_5(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -1350,7 +1355,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x4_kernel_5(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -1359,7 +1364,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x4_kernel_5(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -1375,16 +1380,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x4_kernel_5(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -1393,33 +1399,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x4_kernel_5(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -1441,8 +1447,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x4_kernel_5(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -1455,26 +1461,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_2x4_kernel_5(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -1517,8 +1523,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x2_kernel_6(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -1532,13 +1538,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x2_kernel_6(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -1550,7 +1556,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x2_kernel_6(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -1559,7 +1565,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x2_kernel_6(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -1575,16 +1581,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x2_kernel_6(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -1593,33 +1600,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x2_kernel_6(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -1641,8 +1648,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x2_kernel_6(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -1655,26 +1662,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x2_kernel_6(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -1717,8 +1724,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x4_kernel_7(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -1732,13 +1739,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x4_kernel_7(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -1750,7 +1757,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x4_kernel_7(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -1759,7 +1766,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x4_kernel_7(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -1775,16 +1782,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x4_kernel_7(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -1793,33 +1801,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x4_kernel_7(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -1841,8 +1849,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x4_kernel_7(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -1855,26 +1863,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x32_16x16x16_4x4_kernel_7(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -1917,8 +1925,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x2_kernel_8(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -1932,13 +1940,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x2_kernel_8(
     uint32_t fi = 0;
     while (fi < 4) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -1950,7 +1958,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x2_kernel_8(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -1959,7 +1967,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x2_kernel_8(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -1975,16 +1983,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x2_kernel_8(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -1993,33 +2002,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x2_kernel_8(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -2041,8 +2050,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x2_kernel_8(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -2055,26 +2064,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x2_kernel_8(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -2117,8 +2126,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x4_kernel_9(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -2132,13 +2141,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x4_kernel_9(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -2150,7 +2159,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x4_kernel_9(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -2159,7 +2168,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x4_kernel_9(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -2175,16 +2184,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x4_kernel_9(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -2193,33 +2203,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x4_kernel_9(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -2241,8 +2251,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x4_kernel_9(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -2255,26 +2265,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_2x4_kernel_9(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -2317,8 +2327,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x2_kernel_10(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -2332,13 +2342,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x2_kernel_10(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -2350,7 +2360,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x2_kernel_10(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -2359,7 +2369,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x2_kernel_10(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -2375,16 +2385,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x2_kernel_10(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -2393,33 +2404,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x2_kernel_10(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -2441,8 +2452,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x2_kernel_10(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -2455,26 +2466,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x2_kernel_10(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -2517,8 +2528,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x4_kernel_11(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -2532,13 +2543,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x4_kernel_11(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -2550,7 +2561,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x4_kernel_11(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -2559,7 +2570,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x4_kernel_11(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -2575,16 +2586,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x4_kernel_11(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -2593,33 +2605,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x4_kernel_11(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -2641,8 +2653,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x4_kernel_11(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -2655,26 +2667,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x64x64_16x16x16_4x4_kernel_11(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -2717,8 +2729,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x4_kernel_12(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -2732,13 +2744,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x4_kernel_12(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -2750,7 +2762,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x4_kernel_12(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -2759,7 +2771,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x4_kernel_12(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -2775,16 +2787,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x4_kernel_12(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -2793,33 +2806,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x4_kernel_12(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -2841,8 +2854,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x4_kernel_12(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -2855,26 +2868,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x4_kernel_12(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -2917,8 +2930,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x8_kernel_13(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -2932,13 +2945,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x8_kernel_13(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -2950,7 +2963,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x8_kernel_13(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -2959,7 +2972,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x8_kernel_13(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -2975,16 +2988,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x8_kernel_13(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -2993,33 +3007,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x8_kernel_13(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -3041,8 +3055,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x8_kernel_13(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -3055,26 +3069,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_2x8_kernel_13(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -3117,8 +3131,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x2_kernel_14(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -3132,13 +3146,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x2_kernel_14(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -3150,7 +3164,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x2_kernel_14(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -3159,7 +3173,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x2_kernel_14(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -3175,16 +3189,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x2_kernel_14(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -3193,33 +3208,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x2_kernel_14(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 4) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 4) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -3241,8 +3256,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x2_kernel_14(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -3255,26 +3270,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x2_kernel_14(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -3317,8 +3332,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x4_kernel_15(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -3332,13 +3347,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x4_kernel_15(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -3350,7 +3365,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x4_kernel_15(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -3359,7 +3374,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x4_kernel_15(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -3375,16 +3390,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x4_kernel_15(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -3393,33 +3409,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x4_kernel_15(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -3441,8 +3457,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x4_kernel_15(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -3455,26 +3471,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x4_kernel_15(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -3517,8 +3533,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x8_kernel_16(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -3532,13 +3548,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x8_kernel_16(
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -3550,7 +3566,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x8_kernel_16(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -3559,7 +3575,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x8_kernel_16(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -3575,16 +3591,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x8_kernel_16(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -3593,33 +3610,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x8_kernel_16(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -3641,8 +3658,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x8_kernel_16(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -3655,26 +3672,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x16_16x16x16_4x8_kernel_16(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -3717,8 +3734,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x2_kernel_17(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -3732,13 +3749,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x2_kernel_17(
     uint32_t fi = 0;
     while (fi < 4) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -3750,7 +3767,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x2_kernel_17(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -3759,7 +3776,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x2_kernel_17(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -3775,16 +3792,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x2_kernel_17(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -3793,33 +3811,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x2_kernel_17(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 4) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 4) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -3841,8 +3859,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x2_kernel_17(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -3855,26 +3873,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x2_kernel_17(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -3917,8 +3935,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x4_kernel_18(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -3932,13 +3950,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x4_kernel_18(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -3950,7 +3968,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x4_kernel_18(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -3959,7 +3977,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x4_kernel_18(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -3975,16 +3993,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x4_kernel_18(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -3993,33 +4012,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x4_kernel_18(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -4041,8 +4060,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x4_kernel_18(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -4055,26 +4074,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x4_kernel_18(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -4117,8 +4136,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x8_kernel_19(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -4132,13 +4151,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x8_kernel_19(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -4150,7 +4169,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x8_kernel_19(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -4159,7 +4178,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x8_kernel_19(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -4175,16 +4194,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x8_kernel_19(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -4193,33 +4213,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x8_kernel_19(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -4241,8 +4261,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x8_kernel_19(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -4255,26 +4275,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_2x8_kernel_19(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -4317,8 +4337,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x2_kernel_20(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -4332,13 +4352,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x2_kernel_20(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -4350,7 +4370,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x2_kernel_20(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -4359,7 +4379,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x2_kernel_20(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -4375,16 +4395,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x2_kernel_20(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -4393,33 +4414,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x2_kernel_20(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 4) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 4) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -4441,8 +4462,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x2_kernel_20(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -4455,26 +4476,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x2_kernel_20(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -4517,8 +4538,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x4_kernel_21(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -4532,13 +4553,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x4_kernel_21(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -4550,7 +4571,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x4_kernel_21(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -4559,7 +4580,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x4_kernel_21(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -4575,16 +4596,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x4_kernel_21(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -4593,33 +4615,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x4_kernel_21(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -4641,8 +4663,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x4_kernel_21(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -4655,26 +4677,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x4_kernel_21(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -4717,8 +4739,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x8_kernel_22(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -4732,13 +4754,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x8_kernel_22(
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -4750,7 +4772,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x8_kernel_22(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -4759,7 +4781,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x8_kernel_22(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -4775,16 +4797,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x8_kernel_22(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -4793,33 +4816,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x8_kernel_22(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -4841,8 +4864,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x8_kernel_22(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -4855,26 +4878,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x32_16x16x16_4x8_kernel_22(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -4917,8 +4940,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x2_kernel_23(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -4932,13 +4955,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x2_kernel_23(
     uint32_t fi = 0;
     while (fi < 4) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -4950,7 +4973,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x2_kernel_23(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -4959,7 +4982,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x2_kernel_23(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -4975,16 +4998,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x2_kernel_23(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -4993,33 +5017,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x2_kernel_23(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 4) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 4) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -5041,8 +5065,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x2_kernel_23(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -5055,26 +5079,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x2_kernel_23(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -5117,8 +5141,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x4_kernel_24(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -5132,13 +5156,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x4_kernel_24(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -5150,7 +5174,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x4_kernel_24(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -5159,7 +5183,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x4_kernel_24(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -5175,16 +5199,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x4_kernel_24(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -5193,33 +5218,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x4_kernel_24(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -5241,8 +5266,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x4_kernel_24(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -5255,26 +5280,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x4_kernel_24(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -5317,8 +5342,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x8_kernel_25(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -5332,13 +5357,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x8_kernel_25(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -5350,7 +5375,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x8_kernel_25(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -5359,7 +5384,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x8_kernel_25(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -5375,16 +5400,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x8_kernel_25(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -5393,33 +5419,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x8_kernel_25(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -5441,8 +5467,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x8_kernel_25(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -5455,26 +5481,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_2x8_kernel_25(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -5517,8 +5543,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x2_kernel_26(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -5532,13 +5558,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x2_kernel_26(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -5550,7 +5576,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x2_kernel_26(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -5559,7 +5585,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x2_kernel_26(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -5575,16 +5601,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x2_kernel_26(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -5593,33 +5620,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x2_kernel_26(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 4) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 4) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -5641,8 +5668,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x2_kernel_26(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -5655,26 +5682,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x2_kernel_26(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -5717,8 +5744,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x4_kernel_27(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -5732,13 +5759,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x4_kernel_27(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -5750,7 +5777,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x4_kernel_27(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -5759,7 +5786,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x4_kernel_27(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -5775,16 +5802,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x4_kernel_27(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -5793,33 +5821,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x4_kernel_27(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -5841,8 +5869,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x4_kernel_27(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -5855,26 +5883,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x4_kernel_27(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -5917,8 +5945,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x8_kernel_28(
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -5932,13 +5960,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x8_kernel_28(
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -5950,7 +5978,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x8_kernel_28(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 64))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 64))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -5959,7 +5987,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x8_kernel_28(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -5975,16 +6003,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x8_kernel_28(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -5993,33 +6022,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x8_kernel_28(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -6041,8 +6070,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x8_kernel_28(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -6055,26 +6084,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_64x128x64_16x16x16_4x8_kernel_28(
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 64) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -6117,8 +6146,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_2x4_kernel_29(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -6132,13 +6161,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_2x4_kernel_29(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -6150,7 +6179,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_2x4_kernel_29(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -6159,7 +6188,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_2x4_kernel_29(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -6175,16 +6204,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_2x4_kernel_29(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -6193,33 +6223,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_2x4_kernel_29(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -6241,8 +6271,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_2x4_kernel_29(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -6255,26 +6285,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_2x4_kernel_29(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -6317,8 +6347,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x2_kernel_30(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -6332,13 +6362,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x2_kernel_30(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -6350,7 +6380,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x2_kernel_30(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -6359,7 +6389,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x2_kernel_30(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -6375,16 +6405,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x2_kernel_30(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -6393,33 +6424,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x2_kernel_30(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -6441,8 +6472,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x2_kernel_30(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -6455,26 +6486,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x2_kernel_30(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -6517,8 +6548,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x4_kernel_31(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -6532,13 +6563,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x4_kernel_31(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -6550,7 +6581,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x4_kernel_31(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -6559,7 +6590,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x4_kernel_31(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -6575,16 +6606,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x4_kernel_31(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -6593,33 +6625,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x4_kernel_31(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -6641,8 +6673,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x4_kernel_31(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -6655,26 +6687,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_4x4_kernel_31(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -6717,8 +6749,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x2_kernel_32(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -6732,13 +6764,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x2_kernel_32(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -6750,7 +6782,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x2_kernel_32(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -6759,7 +6791,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x2_kernel_32(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -6775,16 +6807,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x2_kernel_32(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -6793,33 +6826,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x2_kernel_32(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 2) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 2) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -6841,8 +6874,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x2_kernel_32(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -6855,26 +6888,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x2_kernel_32(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -6917,8 +6950,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x4_kernel_33(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -6932,13 +6965,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x4_kernel_33(
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -6950,7 +6983,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x4_kernel_33(
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -6959,7 +6992,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x4_kernel_33(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -6975,16 +7008,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x4_kernel_33(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -6993,33 +7027,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x4_kernel_33(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -7041,8 +7075,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x4_kernel_33(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -7055,26 +7089,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x16_16x16x16_8x4_kernel_33(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -7117,8 +7151,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x2_kernel_34(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -7132,13 +7166,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x2_kernel_34(
     uint32_t fi = 0;
     while (fi < 4) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -7150,7 +7184,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x2_kernel_34(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -7159,7 +7193,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x2_kernel_34(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -7175,16 +7209,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x2_kernel_34(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -7193,33 +7228,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x2_kernel_34(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -7241,8 +7276,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x2_kernel_34(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -7255,26 +7290,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x2_kernel_34(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -7317,8 +7352,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x4_kernel_35(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -7332,13 +7367,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x4_kernel_35(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -7350,7 +7385,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x4_kernel_35(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -7359,7 +7394,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x4_kernel_35(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -7375,16 +7410,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x4_kernel_35(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -7393,33 +7429,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x4_kernel_35(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -7441,8 +7477,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x4_kernel_35(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -7455,26 +7491,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_2x4_kernel_35(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -7517,8 +7553,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x2_kernel_36(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -7532,13 +7568,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x2_kernel_36(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -7550,7 +7586,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x2_kernel_36(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -7559,7 +7595,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x2_kernel_36(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -7575,16 +7611,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x2_kernel_36(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -7593,33 +7630,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x2_kernel_36(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -7641,8 +7678,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x2_kernel_36(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -7655,26 +7692,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x2_kernel_36(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -7717,8 +7754,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x4_kernel_37(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -7732,13 +7769,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x4_kernel_37(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -7750,7 +7787,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x4_kernel_37(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -7759,7 +7796,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x4_kernel_37(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -7775,16 +7812,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x4_kernel_37(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -7793,33 +7831,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x4_kernel_37(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -7841,8 +7879,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x4_kernel_37(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -7855,26 +7893,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_4x4_kernel_37(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -7917,8 +7955,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x2_kernel_38(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -7932,13 +7970,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x2_kernel_38(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -7950,7 +7988,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x2_kernel_38(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -7959,7 +7997,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x2_kernel_38(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -7975,16 +8013,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x2_kernel_38(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -7993,33 +8032,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x2_kernel_38(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -8041,8 +8080,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x2_kernel_38(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -8055,26 +8094,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x2_kernel_38(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -8117,8 +8156,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x4_kernel_39(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -8132,13 +8171,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x4_kernel_39(
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -8150,7 +8189,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x4_kernel_39(
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -8159,7 +8198,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x4_kernel_39(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -8175,16 +8214,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x4_kernel_39(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -8193,33 +8233,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x4_kernel_39(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -8241,8 +8281,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x4_kernel_39(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -8255,26 +8295,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x32_16x16x16_8x4_kernel_39(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -8317,8 +8357,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x2_kernel_40(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -8332,13 +8372,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x2_kernel_40(
     uint32_t fi = 0;
     while (fi < 4) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -8350,7 +8390,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x2_kernel_40(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -8359,7 +8399,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x2_kernel_40(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -8375,16 +8415,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x2_kernel_40(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -8393,33 +8434,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x2_kernel_40(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -8441,8 +8482,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x2_kernel_40(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -8455,26 +8496,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x2_kernel_40(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -8517,8 +8558,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x4_kernel_41(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -8532,13 +8573,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x4_kernel_41(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -8550,7 +8591,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x4_kernel_41(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -8559,7 +8600,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x4_kernel_41(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -8575,16 +8616,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x4_kernel_41(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -8593,33 +8635,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x4_kernel_41(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -8641,8 +8683,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x4_kernel_41(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -8655,26 +8697,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_2x4_kernel_41(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -8717,8 +8759,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x2_kernel_42(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -8732,13 +8774,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x2_kernel_42(
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -8750,7 +8792,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x2_kernel_42(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -8759,7 +8801,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x2_kernel_42(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -8775,16 +8817,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x2_kernel_42(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -8793,33 +8836,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x2_kernel_42(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -8841,8 +8884,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x2_kernel_42(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -8855,26 +8898,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x2_kernel_42(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -8917,8 +8960,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x4_kernel_43(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -8932,13 +8975,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x4_kernel_43(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -8950,7 +8993,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x4_kernel_43(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -8959,7 +9002,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x4_kernel_43(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -8975,16 +9018,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x4_kernel_43(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -8993,33 +9037,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x4_kernel_43(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -9041,8 +9085,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x4_kernel_43(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -9055,26 +9099,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_4x4_kernel_43(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -9117,8 +9161,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x2_kernel_44(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -9132,13 +9176,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x2_kernel_44(
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -9150,7 +9194,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x2_kernel_44(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -9159,7 +9203,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x2_kernel_44(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -9175,16 +9219,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x2_kernel_44(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -9193,33 +9238,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x2_kernel_44(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -9241,8 +9286,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x2_kernel_44(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -9255,26 +9300,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x2_kernel_44(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -9317,8 +9362,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x4_kernel_45(
     uint32_t num_n_tiles = (cols / 64);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -9332,13 +9377,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x4_kernel_45(
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -9350,7 +9395,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x4_kernel_45(
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -9359,7 +9404,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x4_kernel_45(
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -9375,16 +9420,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x4_kernel_45(
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 64);
             uint32_t col_1 = ((i1 + offset1_1) % 64);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 64)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 64)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 64) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -9393,33 +9439,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x4_kernel_45(
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (64 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (64 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 64U));
                 i11 = (i11 + 1);
             }
@@ -9441,8 +9487,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x4_kernel_45(
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -9455,26 +9501,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x64x64_16x16x16_8x4_kernel_45(
         uint32_t warpRow = (wid / (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (64 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 64) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -9517,8 +9563,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x4_kernel_46
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -9532,13 +9578,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x4_kernel_46
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -9550,7 +9596,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x4_kernel_46
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -9559,7 +9605,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x4_kernel_46
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -9575,16 +9621,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x4_kernel_46
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -9593,33 +9640,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x4_kernel_46
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -9641,8 +9688,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x4_kernel_46
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -9655,26 +9702,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x4_kernel_46
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -9717,8 +9764,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x8_kernel_47
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -9732,13 +9779,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x8_kernel_47
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -9750,7 +9797,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x8_kernel_47
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -9759,7 +9806,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x8_kernel_47
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -9775,16 +9822,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x8_kernel_47
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -9793,33 +9841,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x8_kernel_47
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -9841,8 +9889,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x8_kernel_47
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -9855,26 +9903,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_2x8_kernel_47
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -9917,8 +9965,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x2_kernel_48
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -9932,13 +9980,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x2_kernel_48
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -9950,7 +9998,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x2_kernel_48
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -9959,7 +10007,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x2_kernel_48
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -9975,16 +10023,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x2_kernel_48
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -9993,33 +10042,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x2_kernel_48
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 4) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 4) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -10041,8 +10090,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x2_kernel_48
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -10055,26 +10104,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x2_kernel_48
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -10117,8 +10166,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x4_kernel_49
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -10132,13 +10181,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x4_kernel_49
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -10150,7 +10199,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x4_kernel_49
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -10159,7 +10208,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x4_kernel_49
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -10175,16 +10224,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x4_kernel_49
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -10193,33 +10243,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x4_kernel_49
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -10241,8 +10291,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x4_kernel_49
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -10255,26 +10305,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x4_kernel_49
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -10317,8 +10367,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x8_kernel_50
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -10332,13 +10382,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x8_kernel_50
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -10350,7 +10400,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x8_kernel_50
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -10359,7 +10409,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x8_kernel_50
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -10375,16 +10425,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x8_kernel_50
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -10393,33 +10444,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x8_kernel_50
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -10441,8 +10492,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x8_kernel_50
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -10455,26 +10506,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_4x8_kernel_50
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -10517,8 +10568,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x2_kernel_51
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -10532,13 +10583,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x2_kernel_51
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -10550,7 +10601,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x2_kernel_51
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -10559,7 +10610,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x2_kernel_51
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -10575,16 +10626,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x2_kernel_51
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -10593,33 +10645,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x2_kernel_51
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 4) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 4) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -10641,8 +10693,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x2_kernel_51
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -10655,26 +10707,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x2_kernel_51
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -10717,8 +10769,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x4_kernel_52
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -10732,13 +10784,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x4_kernel_52
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -10750,7 +10802,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x4_kernel_52
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -10759,7 +10811,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x4_kernel_52
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -10775,16 +10827,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x4_kernel_52
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -10793,33 +10846,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x4_kernel_52
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 2) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 2) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -10841,8 +10894,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x4_kernel_52
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -10855,26 +10908,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x4_kernel_52
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -10917,8 +10970,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x8_kernel_53
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 16);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -10932,13 +10985,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x8_kernel_53
     uint32_t fi = 0;
     while (fi < 64) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -10950,7 +11003,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x8_kernel_53
             uint32_t row = ((i + offset) / 16);
             uint32_t col = ((i + offset) % 16);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 16)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 16)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -10959,7 +11012,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x8_kernel_53
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 16) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -10975,16 +11028,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x8_kernel_53
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 16))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 16))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -10993,33 +11047,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x8_kernel_53
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 1) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (16 * (((tid / 32) / 1) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (16 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (16 * (((tid / 32) / 1) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (16 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 16U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -11041,8 +11095,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x8_kernel_53
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -11055,26 +11109,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x16_16x16x16_8x8_kernel_53
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -11117,8 +11171,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x2_kernel_54
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -11132,13 +11186,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x2_kernel_54
     uint32_t fi = 0;
     while (fi < 4) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -11150,7 +11204,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x2_kernel_54
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -11159,7 +11213,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x2_kernel_54
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -11175,16 +11229,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x2_kernel_54
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -11193,33 +11248,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x2_kernel_54
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 4) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 4) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -11241,8 +11296,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x2_kernel_54
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -11255,26 +11310,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x2_kernel_54
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -11317,8 +11372,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x4_kernel_55
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -11332,13 +11387,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x4_kernel_55
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -11350,7 +11405,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x4_kernel_55
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -11359,7 +11414,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x4_kernel_55
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -11375,16 +11430,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x4_kernel_55
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -11393,33 +11449,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x4_kernel_55
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -11441,8 +11497,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x4_kernel_55
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -11455,26 +11511,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x4_kernel_55
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -11517,8 +11573,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x8_kernel_56
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -11532,13 +11588,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x8_kernel_56
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -11550,7 +11606,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x8_kernel_56
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -11559,7 +11615,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x8_kernel_56
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -11575,16 +11631,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x8_kernel_56
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -11593,33 +11650,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x8_kernel_56
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -11641,8 +11698,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x8_kernel_56
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -11655,26 +11712,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_2x8_kernel_56
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -11717,8 +11774,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x2_kernel_57
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -11732,13 +11789,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x2_kernel_57
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -11750,7 +11807,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x2_kernel_57
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -11759,7 +11816,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x2_kernel_57
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -11775,16 +11832,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x2_kernel_57
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -11793,33 +11851,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x2_kernel_57
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 4) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 4) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -11841,8 +11899,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x2_kernel_57
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -11855,26 +11913,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x2_kernel_57
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -11917,8 +11975,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x4_kernel_58
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -11932,13 +11990,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x4_kernel_58
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -11950,7 +12008,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x4_kernel_58
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -11959,7 +12017,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x4_kernel_58
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -11975,16 +12033,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x4_kernel_58
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -11993,33 +12052,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x4_kernel_58
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -12041,8 +12100,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x4_kernel_58
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -12055,26 +12114,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x4_kernel_58
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -12117,8 +12176,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x8_kernel_59
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -12132,13 +12191,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x8_kernel_59
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -12150,7 +12209,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x8_kernel_59
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -12159,7 +12218,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x8_kernel_59
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -12175,16 +12234,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x8_kernel_59
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -12193,33 +12253,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x8_kernel_59
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -12241,8 +12301,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x8_kernel_59
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -12255,26 +12315,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_4x8_kernel_59
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -12317,8 +12377,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x2_kernel_60
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -12332,13 +12392,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x2_kernel_60
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -12350,7 +12410,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x2_kernel_60
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -12359,7 +12419,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x2_kernel_60
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -12375,16 +12435,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x2_kernel_60
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -12393,33 +12454,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x2_kernel_60
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 4) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 4) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -12441,8 +12502,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x2_kernel_60
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -12455,26 +12516,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x2_kernel_60
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -12517,8 +12578,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x4_kernel_61
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -12532,13 +12593,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x4_kernel_61
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -12550,7 +12611,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x4_kernel_61
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -12559,7 +12620,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x4_kernel_61
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -12575,16 +12636,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x4_kernel_61
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -12593,33 +12655,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x4_kernel_61
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 2) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 2) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -12641,8 +12703,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x4_kernel_61
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -12655,26 +12717,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x4_kernel_61
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -12717,8 +12779,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x8_kernel_62
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 32);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -12732,13 +12794,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x8_kernel_62
     uint32_t fi = 0;
     while (fi < 64) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -12750,7 +12812,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x8_kernel_62
             uint32_t row = ((i + offset) / 32);
             uint32_t col = ((i + offset) % 32);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 32)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 32)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -12759,7 +12821,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x8_kernel_62
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 32) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -12775,16 +12837,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x8_kernel_62
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 32))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 32))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -12793,33 +12856,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x8_kernel_62
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 2) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (32 * (((tid / 32) / 1) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (32 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (32 * (((tid / 32) / 1) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (32 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 32U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -12841,8 +12904,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x8_kernel_62
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -12855,26 +12918,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x32_16x16x16_8x8_kernel_62
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -12917,8 +12980,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x2_kernel_63
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -12932,13 +12995,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x2_kernel_63
     uint32_t fi = 0;
     while (fi < 4) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -12950,7 +13013,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x2_kernel_63
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -12959,7 +13022,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x2_kernel_63
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -12975,16 +13038,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x2_kernel_63
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -12993,33 +13057,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x2_kernel_63
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 4) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 4) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -13041,8 +13105,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x2_kernel_63
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -13055,26 +13119,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x2_kernel_63
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -13117,8 +13181,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x4_kernel_64
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -13132,13 +13196,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x4_kernel_64
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -13150,7 +13214,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x4_kernel_64
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -13159,7 +13223,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x4_kernel_64
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -13175,16 +13239,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x4_kernel_64
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -13193,33 +13258,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x4_kernel_64
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -13241,8 +13306,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x4_kernel_64
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -13255,26 +13320,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x4_kernel_64
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -13317,8 +13382,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x8_kernel_65
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -13332,13 +13397,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x8_kernel_65
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -13350,7 +13415,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x8_kernel_65
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -13359,7 +13424,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x8_kernel_65
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -13375,16 +13440,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x8_kernel_65
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -13393,33 +13459,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x8_kernel_65
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 2) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 32))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 32))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -13441,8 +13507,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x8_kernel_65
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -13455,26 +13521,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_2x8_kernel_65
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -13517,8 +13583,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x2_kernel_66
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -13532,13 +13598,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x2_kernel_66
     uint32_t fi = 0;
     while (fi < 8) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -13550,7 +13616,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x2_kernel_66
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -13559,7 +13625,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x2_kernel_66
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -13575,16 +13641,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x2_kernel_66
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -13593,33 +13660,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x2_kernel_66
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 4) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 4) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -13641,8 +13708,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x2_kernel_66
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -13655,26 +13722,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x2_kernel_66
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -13717,8 +13784,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x4_kernel_67
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -13732,13 +13799,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x4_kernel_67
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -13750,7 +13817,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x4_kernel_67
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -13759,7 +13826,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x4_kernel_67
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -13775,16 +13842,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x4_kernel_67
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -13793,33 +13861,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x4_kernel_67
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -13841,8 +13909,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x4_kernel_67
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -13855,26 +13923,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x4_kernel_67
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -13917,8 +13985,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x8_kernel_68
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -13932,13 +14000,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x8_kernel_68
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -13950,7 +14018,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x8_kernel_68
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -13959,7 +14027,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x8_kernel_68
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -13975,16 +14043,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x8_kernel_68
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -13993,33 +14062,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x8_kernel_68
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 4) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 64))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 64))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -14041,8 +14110,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x8_kernel_68
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -14055,26 +14124,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_4x8_kernel_68
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -14117,8 +14186,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x2_kernel_69
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -14132,13 +14201,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x2_kernel_69
     uint32_t fi = 0;
     while (fi < 16) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -14150,7 +14219,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x2_kernel_69
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -14159,7 +14228,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x2_kernel_69
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -14175,16 +14244,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x2_kernel_69
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -14193,33 +14263,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x2_kernel_69
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 4) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 4) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 2) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 4) * 32)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 4) * 32)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -14241,8 +14311,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x2_kernel_69
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -14255,26 +14325,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x2_kernel_69
         uint32_t warpRow = (wid / (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 2U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 2) * 16)) +
+                     ((idx_val / 2) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 2U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 2) * 16)) +
+                     ((idx_val % 2) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -14317,8 +14387,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x4_kernel_70
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -14332,13 +14402,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x4_kernel_70
     uint32_t fi = 0;
     while (fi < 32) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -14350,7 +14420,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x4_kernel_70
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -14359,7 +14429,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x4_kernel_70
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -14375,16 +14445,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x4_kernel_70
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -14393,33 +14464,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x4_kernel_70
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 2) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 2) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 4) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 2) * 64)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 2) * 64)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -14441,8 +14512,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x4_kernel_70
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -14455,26 +14526,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x4_kernel_70
         uint32_t warpRow = (wid / (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 4U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 4) * 16)) +
+                     ((idx_val / 4) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 4U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 4) * 16)) +
+                     ((idx_val % 4) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +
@@ -14517,8 +14588,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x8_kernel_71
     uint32_t num_n_tiles = (cols / 128);
     uint32_t mrow = (bid / num_n_tiles);
     uint32_t mcol = (bid % num_n_tiles);
-    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr _letpattern;
-    _letpattern = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
+    FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr tmp;
+    tmp = (FStar_Pervasives_Native_tuple2__bfloat16_ptr_bfloat16_ptr) {
         ._1 = sh._1, ._2 = sh._2._1};
     uint32_t num_k_tiles = (shared / 64);
     nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16, custard_bf16,
@@ -14532,13 +14603,13 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x8_kernel_71
     uint32_t fi = 0;
     while (fi < 64) {
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1 = accFrags[fi];
-        wmma::fill_fragment(__anf1, 0.0f);
+            void> &accFrags_fi = accFrags[fi];
+        wmma::fill_fragment(accFrags_fi, 0.0f);
         fi = (fi + 1);
     }
     uint32_t bkIdx = 0;
     while (bkIdx < num_k_tiles) {
-        uint32_t __anf0 = bkIdx;
+        uint32_t bkIdx_val = bkIdx;
         __syncthreads();
         uint32_t offset = (tid * 8);
         uint32_t i = 0;
@@ -14550,7 +14621,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x8_kernel_71
             uint32_t row = ((i + offset) / 64);
             uint32_t col = ((i + offset) % 64);
             uint32_t offset1 =
-                ((((0 + (shared * (mrow * 128))) + (__anf0 * 64)) +
+                ((((0 + (shared * (mrow * 128))) + (bkIdx_val * 64)) +
                      (shared * row)) +
                     col);
             vec_memcpy((local + 0), (gA + offset1));
@@ -14559,7 +14630,7 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x8_kernel_71
                 custard_bf16 v = local[k];
                 uint32_t cidx = (col + k);
                 uint32_t ni = ((row * 64) + cidx);
-                _letpattern._1[ni] = v;
+                tmp._1[ni] = v;
                 k = (k + 1);
             }
             uint32_t vi = i;
@@ -14575,16 +14646,17 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x8_kernel_71
                 CUSTARD_BF16_LIT(0U)};
             uint32_t row_1 = ((i1 + offset1_1) / 128);
             uint32_t col_1 = ((i1 + offset1_1) % 128);
-            uint32_t offset2 = ((((0 + (cols * (__anf0 * 64))) + (mcol * 128)) +
-                                    (cols * row_1)) +
-                                col_1);
+            uint32_t offset2 =
+                ((((0 + (cols * (bkIdx_val * 64))) + (mcol * 128)) +
+                     (cols * row_1)) +
+                    col_1);
             vec_memcpy((local_1 + 0), (gB + offset2));
             uint32_t k_1 = 0;
             while (k_1 < 8) {
                 custard_bf16 v_1 = local_1[k_1];
                 uint32_t cidx_1 = (col_1 + k_1);
                 uint32_t ni_1 = ((row_1 * 128) + cidx_1);
-                _letpattern._2[ni_1] = v_1;
+                tmp._2[ni_1] = v_1;
                 k_1 = (k_1 + 1);
             }
             uint32_t vi_1 = i1;
@@ -14593,33 +14665,33 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x8_kernel_71
         __syncthreads();
         uint32_t dotIdx = 0;
         while (dotIdx < 4) {
-            uint32_t __anf01 = dotIdx;
+            uint32_t dotIdx_val = dotIdx;
             uint32_t i0 = 0;
             while (i0 < 8) {
-                uint32_t __anf02 = i0;
+                uint32_t i0_val = i0;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_a, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_1 =
+                    custard_bf16, nvcuda::wmma::row_major> &aFrags_i0 =
                     aFrags[i0];
-                wmma::load_matrix_sync(__anf1_1,
-                    (_letpattern._1 + ((((0 + (64 * (((tid / 32) / 1) * 128))) +
-                                            (__anf01 * 16)) +
-                                           (64 * (__anf02 * 16))) +
-                                          0)),
+                wmma::load_matrix_sync(aFrags_i0,
+                    (tmp._1 + ((((0 + (64 * (((tid / 32) / 1) * 128))) +
+                                    (dotIdx_val * 16)) +
+                                   (64 * (i0_val * 16))) +
+                                  0)),
                     ((uint32_t) 64U));
                 i0 = (i0 + 1);
             }
-            uint32_t __anf02_1 = dotIdx;
+            uint32_t dotIdx_val1 = dotIdx;
             uint32_t i11 = 0;
             while (i11 < 8) {
-                uint32_t __anf03 = i11;
+                uint32_t i11_val = i11;
                 nvcuda::wmma::fragment<nvcuda::wmma::matrix_b, 16, 16, 16,
-                    custard_bf16, nvcuda::wmma::row_major> &__anf1_2 =
+                    custard_bf16, nvcuda::wmma::row_major> &bFrags_i11 =
                     bFrags[i11];
-                wmma::load_matrix_sync(__anf1_2,
-                    (_letpattern._2 + ((((0 + (128 * (__anf02_1 * 16))) +
-                                            (((tid / 32) % 1) * 128)) +
-                                           0) +
-                                          (__anf03 * 16))),
+                wmma::load_matrix_sync(bFrags_i11,
+                    (tmp._2 + ((((0 + (128 * (dotIdx_val1 * 16))) +
+                                    (((tid / 32) % 1) * 128)) +
+                                   0) +
+                                  (i11_val * 16))),
                     ((uint32_t) 128U));
                 i11 = (i11 + 1);
             }
@@ -14641,8 +14713,8 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x8_kernel_71
                 }
                 resIdxM = (resIdxM + 1);
             }
-            uint32_t __anf03_1 = dotIdx;
-            dotIdx = (__anf03_1 + 1);
+            uint32_t dotIdx_val2 = dotIdx;
+            dotIdx = (dotIdx_val2 + 1);
         }
         bkIdx = (bkIdx + 1);
     }
@@ -14655,26 +14727,26 @@ Klas_GEMM_TensorCore2D_To_g_gemm_bf16_f32_bf16_128x128x64_16x16x16_8x8_kernel_71
         uint32_t warpRow = (wid / (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         uint32_t warpCol = (wid % (128 / (((uint32_t) 8U) * ((uint32_t) 16U))));
         nvcuda::wmma::fragment<nvcuda::wmma::accumulator, 16, 16, 16, float,
-            void> &__anf1_3 = accFrags[idx];
+            void> &accFrags_idx = accFrags[idx];
         KPR_STORE((sh._2._2._1 + ((0 + (16 * (wid * 16))) +
                                      (((uint32_t) 0U) * ((uint32_t) 16U)))),
-            __anf1_3, ((uint32_t) 16U));
-        uint32_t __anf0_1 = idx;
+            accFrags_idx, ((uint32_t) 16U));
+        uint32_t idx_val = idx;
         uint32_t area = (((uint32_t) 16U) * ((uint32_t) 16U));
         uint32_t flat = lane;
         while (flat < area) {
-            uint32_t __anf01_1 = flat;
-            uint32_t row_2 = (__anf01_1 / 16);
-            uint32_t col_2 = (__anf01_1 % 16);
+            uint32_t flat_val = flat;
+            uint32_t row_2 = (flat_val / 16);
+            uint32_t col_2 = (flat_val % 16);
             uint32_t globalRow =
                 ((((mrow1 * 128) +
                       (warpRow * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 / 8) * 16)) +
+                     ((idx_val / 8) * 16)) +
                     row_2);
             uint32_t globalCol =
                 ((((mcol1 * 128) +
                       (warpCol * (((uint32_t) 8U) * ((uint32_t) 16U)))) +
-                     ((__anf0_1 % 8) * 16)) +
+                     ((idx_val % 8) * 16)) +
                     col_2);
             uint32_t ni_2 = ((globalRow * cols) + globalCol);
             uint32_t ni1 = ((((16 * wid) + row_2) * 16) +

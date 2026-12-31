@@ -82,22 +82,20 @@ Klas_GEMM_BlockTiling1D_g_matmul_f32_tile32_rrr_kernel_0(uint32_t nn,
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
-    float sums[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float sums[32] = {0};
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 32) {
             uint32_t ci = i;
-            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * __anf0) + tid));
+            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * bk_val) + tid));
             float v1 = gA[ni];
             uint32_t ni1 = ((ci * 32) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((32 * __anf0) + ci1) * n) + ((32 * mcol) + tid));
+            uint32_t ni2 = ((((32 * bk_val) + ci1) * n) + ((32 * mcol) + tid));
             float v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
@@ -113,9 +111,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_f32_tile32_rrr_kernel_0(uint32_t nn,
             while (i1 < 32) {
                 uint32_t ni1_1 = ((i1 * 32) + sk);
                 float v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                float __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                float sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -150,22 +148,20 @@ Klas_GEMM_BlockTiling1D_g_matmul_f64_tile32_rrr_kernel_1(uint32_t nn,
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
-    double sums[32] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    double sums[32] = {0};
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 32) {
             uint32_t ci = i;
-            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * __anf0) + tid));
+            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * bk_val) + tid));
             double v1 = gA[ni];
             uint32_t ni1 = ((ci * 32) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((32 * __anf0) + ci1) * n) + ((32 * mcol) + tid));
+            uint32_t ni2 = ((((32 * bk_val) + ci1) * n) + ((32 * mcol) + tid));
             double v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
@@ -181,9 +177,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_f64_tile32_rrr_kernel_1(uint32_t nn,
             while (i1 < 32) {
                 uint32_t ni1_1 = ((i1 * 32) + sk);
                 double v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                double __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                double sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -222,16 +218,16 @@ Klas_GEMM_BlockTiling1D_g_matmul_u32_tile32_rrr_kernel_2(uint32_t nn,
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 32) {
             uint32_t ci = i;
-            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * __anf0) + tid));
+            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * bk_val) + tid));
             uint32_t v1 = gA[ni];
             uint32_t ni1 = ((ci * 32) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((32 * __anf0) + ci1) * n) + ((32 * mcol) + tid));
+            uint32_t ni2 = ((((32 * bk_val) + ci1) * n) + ((32 * mcol) + tid));
             uint32_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
@@ -247,9 +243,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_u32_tile32_rrr_kernel_2(uint32_t nn,
             while (i1 < 32) {
                 uint32_t ni1_1 = ((i1 * 32) + sk);
                 uint32_t v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                uint32_t __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                uint32_t sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -288,16 +284,16 @@ Klas_GEMM_BlockTiling1D_g_matmul_u64_tile32_rrr_kernel_3(uint32_t nn,
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 32) {
             uint32_t ci = i;
-            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * __anf0) + tid));
+            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * bk_val) + tid));
             uint64_t v1 = gA[ni];
             uint32_t ni1 = ((ci * 32) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((32 * __anf0) + ci1) * n) + ((32 * mcol) + tid));
+            uint32_t ni2 = ((((32 * bk_val) + ci1) * n) + ((32 * mcol) + tid));
             uint64_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
@@ -313,9 +309,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_u64_tile32_rrr_kernel_3(uint32_t nn,
             while (i1 < 32) {
                 uint32_t ni1_1 = ((i1 * 32) + sk);
                 uint64_t v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                uint64_t __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                uint64_t sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -350,21 +346,20 @@ Klas_GEMM_BlockTiling1D_g_matmul_f32_tile16_rrr_kernel_4(uint32_t nn,
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
-    float sums[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float sums[16] = {0};
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 16) {
             uint32_t ci = i;
-            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * __anf0) + tid));
+            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * bk_val) + tid));
             float v1 = gA[ni];
             uint32_t ni1 = ((ci * 16) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((16 * __anf0) + ci1) * n) + ((16 * mcol) + tid));
+            uint32_t ni2 = ((((16 * bk_val) + ci1) * n) + ((16 * mcol) + tid));
             float v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
@@ -380,9 +375,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_f32_tile16_rrr_kernel_4(uint32_t nn,
             while (i1 < 16) {
                 uint32_t ni1_1 = ((i1 * 16) + sk);
                 float v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                float __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                float sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -417,21 +412,20 @@ Klas_GEMM_BlockTiling1D_g_matmul_f64_tile16_rrr_kernel_5(uint32_t nn,
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
-    double sums[16] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-        0.0, 0.0, 0.0, 0.0, 0.0};
+    double sums[16] = {0};
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 16) {
             uint32_t ci = i;
-            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * __anf0) + tid));
+            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * bk_val) + tid));
             double v1 = gA[ni];
             uint32_t ni1 = ((ci * 16) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((16 * __anf0) + ci1) * n) + ((16 * mcol) + tid));
+            uint32_t ni2 = ((((16 * bk_val) + ci1) * n) + ((16 * mcol) + tid));
             double v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
@@ -447,9 +441,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_f64_tile16_rrr_kernel_5(uint32_t nn,
             while (i1 < 16) {
                 uint32_t ni1_1 = ((i1 * 16) + sk);
                 double v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                double __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                double sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -488,16 +482,16 @@ Klas_GEMM_BlockTiling1D_g_matmul_u32_tile16_rrr_kernel_6(uint32_t nn,
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 16) {
             uint32_t ci = i;
-            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * __anf0) + tid));
+            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * bk_val) + tid));
             uint32_t v1 = gA[ni];
             uint32_t ni1 = ((ci * 16) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((16 * __anf0) + ci1) * n) + ((16 * mcol) + tid));
+            uint32_t ni2 = ((((16 * bk_val) + ci1) * n) + ((16 * mcol) + tid));
             uint32_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
@@ -513,9 +507,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_u32_tile16_rrr_kernel_6(uint32_t nn,
             while (i1 < 16) {
                 uint32_t ni1_1 = ((i1 * 16) + sk);
                 uint32_t v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                uint32_t __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                uint32_t sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -554,16 +548,16 @@ Klas_GEMM_BlockTiling1D_g_matmul_u64_tile16_rrr_kernel_7(uint32_t nn,
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 16) {
             uint32_t ci = i;
-            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * __anf0) + tid));
+            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * bk_val) + tid));
             uint64_t v1 = gA[ni];
             uint32_t ni1 = ((ci * 16) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((16 * __anf0) + ci1) * n) + ((16 * mcol) + tid));
+            uint32_t ni2 = ((((16 * bk_val) + ci1) * n) + ((16 * mcol) + tid));
             uint64_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
@@ -579,9 +573,9 @@ Klas_GEMM_BlockTiling1D_g_matmul_u64_tile16_rrr_kernel_7(uint32_t nn,
             while (i1 < 16) {
                 uint32_t ni1_1 = ((i1 * 16) + sk);
                 uint64_t v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                uint64_t __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                uint64_t sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -616,22 +610,20 @@ Klas_GEMM_BlockTiling1D_g_gemm_f32_tile32_rrr_kernel_8(uint32_t nn, uint32_t mm,
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
-    float sums[32] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float sums[32] = {0};
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 32) {
             uint32_t ci = i;
-            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * __anf0) + tid));
+            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * bk_val) + tid));
             float v1 = gA[ni];
             uint32_t ni1 = ((ci * 32) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((32 * __anf0) + ci1) * n) + ((32 * mcol) + tid));
+            uint32_t ni2 = ((((32 * bk_val) + ci1) * n) + ((32 * mcol) + tid));
             float v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
@@ -647,9 +639,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_f32_tile32_rrr_kernel_8(uint32_t nn, uint32_t mm,
             while (i1 < 32) {
                 uint32_t ni1_1 = ((i1 * 32) + sk);
                 float v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                float __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                float sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -685,22 +677,20 @@ Klas_GEMM_BlockTiling1D_g_gemm_f64_tile32_rrr_kernel_9(uint32_t nn, uint32_t mm,
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
-    double sums[32] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-        0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+    double sums[32] = {0};
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 32) {
             uint32_t ci = i;
-            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * __anf0) + tid));
+            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * bk_val) + tid));
             double v1 = gA[ni];
             uint32_t ni1 = ((ci * 32) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((32 * __anf0) + ci1) * n) + ((32 * mcol) + tid));
+            uint32_t ni2 = ((((32 * bk_val) + ci1) * n) + ((32 * mcol) + tid));
             double v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
@@ -716,9 +706,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_f64_tile32_rrr_kernel_9(uint32_t nn, uint32_t mm,
             while (i1 < 32) {
                 uint32_t ni1_1 = ((i1 * 32) + sk);
                 double v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                double __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                double sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -758,16 +748,16 @@ Klas_GEMM_BlockTiling1D_g_gemm_u32_tile32_rrr_kernel_10(uint32_t nn,
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 32) {
             uint32_t ci = i;
-            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * __anf0) + tid));
+            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * bk_val) + tid));
             uint32_t v1 = gA[ni];
             uint32_t ni1 = ((ci * 32) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((32 * __anf0) + ci1) * n) + ((32 * mcol) + tid));
+            uint32_t ni2 = ((((32 * bk_val) + ci1) * n) + ((32 * mcol) + tid));
             uint32_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
@@ -783,9 +773,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_u32_tile32_rrr_kernel_10(uint32_t nn,
             while (i1 < 32) {
                 uint32_t ni1_1 = ((i1 * 32) + sk);
                 uint32_t v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                uint32_t __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                uint32_t sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -825,16 +815,16 @@ Klas_GEMM_BlockTiling1D_g_gemm_u64_tile32_rrr_kernel_11(uint32_t nn,
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 32) {
             uint32_t ci = i;
-            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * __anf0) + tid));
+            uint32_t ni = ((((32 * mrow) + ci) * k) + ((32 * bk_val) + tid));
             uint64_t v1 = gA[ni];
             uint32_t ni1 = ((ci * 32) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((32 * __anf0) + ci1) * n) + ((32 * mcol) + tid));
+            uint32_t ni2 = ((((32 * bk_val) + ci1) * n) + ((32 * mcol) + tid));
             uint64_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 32) + tid);
             ar2[ni3] = v2;
@@ -850,9 +840,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_u64_tile32_rrr_kernel_11(uint32_t nn,
             while (i1 < 32) {
                 uint32_t ni1_1 = ((i1 * 32) + sk);
                 uint64_t v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                uint64_t __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                uint64_t sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -888,21 +878,20 @@ Klas_GEMM_BlockTiling1D_g_gemm_f32_tile16_rrr_kernel_12(uint32_t nn,
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
-    float sums[16] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float sums[16] = {0};
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 16) {
             uint32_t ci = i;
-            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * __anf0) + tid));
+            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * bk_val) + tid));
             float v1 = gA[ni];
             uint32_t ni1 = ((ci * 16) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((16 * __anf0) + ci1) * n) + ((16 * mcol) + tid));
+            uint32_t ni2 = ((((16 * bk_val) + ci1) * n) + ((16 * mcol) + tid));
             float v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
@@ -918,9 +907,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_f32_tile16_rrr_kernel_12(uint32_t nn,
             while (i1 < 16) {
                 uint32_t ni1_1 = ((i1 * 16) + sk);
                 float v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                float __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                float sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -956,21 +945,20 @@ Klas_GEMM_BlockTiling1D_g_gemm_f64_tile16_rrr_kernel_13(uint32_t nn,
     uint32_t rest = (bid / 1);
     uint32_t mrow = (rest / nn);
     uint32_t mcol = (rest % nn);
-    double sums[16] = {0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
-        0.0, 0.0, 0.0, 0.0, 0.0};
+    double sums[16] = {0};
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 16) {
             uint32_t ci = i;
-            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * __anf0) + tid));
+            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * bk_val) + tid));
             double v1 = gA[ni];
             uint32_t ni1 = ((ci * 16) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((16 * __anf0) + ci1) * n) + ((16 * mcol) + tid));
+            uint32_t ni2 = ((((16 * bk_val) + ci1) * n) + ((16 * mcol) + tid));
             double v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
@@ -986,9 +974,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_f64_tile16_rrr_kernel_13(uint32_t nn,
             while (i1 < 16) {
                 uint32_t ni1_1 = ((i1 * 16) + sk);
                 double v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                double __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                double sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -1028,16 +1016,16 @@ Klas_GEMM_BlockTiling1D_g_gemm_u32_tile16_rrr_kernel_14(uint32_t nn,
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 16) {
             uint32_t ci = i;
-            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * __anf0) + tid));
+            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * bk_val) + tid));
             uint32_t v1 = gA[ni];
             uint32_t ni1 = ((ci * 16) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((16 * __anf0) + ci1) * n) + ((16 * mcol) + tid));
+            uint32_t ni2 = ((((16 * bk_val) + ci1) * n) + ((16 * mcol) + tid));
             uint32_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
@@ -1053,9 +1041,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_u32_tile16_rrr_kernel_14(uint32_t nn,
             while (i1 < 16) {
                 uint32_t ni1_1 = ((i1 * 16) + sk);
                 uint32_t v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                uint32_t __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                uint32_t sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);
@@ -1095,16 +1083,16 @@ Klas_GEMM_BlockTiling1D_g_gemm_u64_tile16_rrr_kernel_15(uint32_t nn,
     uint32_t bk = 0;
     while (bk < kk) {
         __syncthreads();
-        uint32_t __anf0 = bk;
+        uint32_t bk_val = bk;
         uint32_t i = 0;
         while (i < 16) {
             uint32_t ci = i;
-            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * __anf0) + tid));
+            uint32_t ni = ((((16 * mrow) + ci) * k) + ((16 * bk_val) + tid));
             uint64_t v1 = gA[ni];
             uint32_t ni1 = ((ci * 16) + tid);
             ar1[ni1] = v1;
             uint32_t ci1 = i;
-            uint32_t ni2 = ((((16 * __anf0) + ci1) * n) + ((16 * mcol) + tid));
+            uint32_t ni2 = ((((16 * bk_val) + ci1) * n) + ((16 * mcol) + tid));
             uint64_t v2 = gB[ni2];
             uint32_t ni3 = ((ci1 * 16) + tid);
             ar2[ni3] = v2;
@@ -1120,9 +1108,9 @@ Klas_GEMM_BlockTiling1D_g_gemm_u64_tile16_rrr_kernel_15(uint32_t nn,
             while (i1 < 16) {
                 uint32_t ni1_1 = ((i1 * 16) + sk);
                 uint64_t v1_1 = ar1[ni1_1];
-                uint32_t __anf2 = i1;
-                uint64_t __anf1 = sums[i1];
-                sums[__anf2] = (__anf1 + (v1_1 * v2_1));
+                uint32_t i1_val = i1;
+                uint64_t sums_i1 = sums[i1];
+                sums[i1_val] = (sums_i1 + (v1_1 * v2_1));
                 i1 = (i1 + 1);
             }
             sk = (sk + 1);

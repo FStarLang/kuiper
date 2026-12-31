@@ -8,16 +8,16 @@ Kuiper_Example_BasicFloat_main_kernel_0(float *gr);
 __global__ __launch_bounds__(1) static void
 Kuiper_Example_BasicFloat_main_kernel_0(float *gr)
 {
-    float __anf0 = gr[0];
-    gr[0] = (__anf0 + 1.0f);
+    float gr_0 = gr[0];
+    gr[0] = (gr_0 + 1.0f);
 }
 
 float Kuiper_Example_BasicFloat_main(void)
 {
     float r = 0.0f;
-    uint8_t *tmp1 =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 4U), ((uint32_t) 1U)));
-    float *gr = (float *) tmp1;
+    float *gr = (float *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(gr, &r, (uint64_t) 4);
     cudaStream_t s = (KPR_FRESH_STREAM());
     KPR_KCALL(Kuiper_Example_BasicFloat_main_kernel_0, ((uint32_t) 1U),

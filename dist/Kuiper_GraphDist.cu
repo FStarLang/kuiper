@@ -39,13 +39,13 @@ Kuiper_GraphDist_matmul_dist_gpu_kernel_0(
         uint16_t sum = 0;
         while (k < size) {
             uint32_t vk = k;
-            uint16_t __anf2 = sum;
+            uint16_t sum_val = sum;
             uint32_t ni = ((trow * size) + vk);
-            uint16_t __anf1 = a[ni];
+            uint16_t a_ni = a[ni];
             uint32_t ni1 = ((vk * size) + tcol);
-            uint16_t __anf0 = a[ni1];
+            uint16_t a_ni1 = a[ni1];
             sum = Kuiper_GraphDist_add_(
-                __anf2, Kuiper_GraphDist_mult(__anf1, __anf0));
+                sum_val, Kuiper_GraphDist_mult(a_ni, a_ni1));
             k = (k + 1);
         }
         uint32_t ni_1 = ((trow * size) + tcol);

@@ -18,56 +18,56 @@ __global__ __launch_bounds__(1) static void Kuiper_Example_Async1_main_kernel_5(
 __global__ __launch_bounds__(1) static void Kuiper_Example_Async1_main_kernel_0(
     uint64_t *r1)
 {
-    uint64_t __anf0 = r1[0];
-    r1[0] = (__anf0 + 1);
+    uint64_t r1_0 = r1[0];
+    r1[0] = (r1_0 + 1);
 }
 
 /* hoisted by the Custard Kuiper rule */
 __global__ __launch_bounds__(1) static void Kuiper_Example_Async1_main_kernel_1(
     uint64_t *r2)
 {
-    uint64_t __anf0 = r2[0];
-    r2[0] = (__anf0 + 1);
+    uint64_t r2_0 = r2[0];
+    r2[0] = (r2_0 + 1);
 }
 
 /* hoisted by the Custard Kuiper rule */
 __global__ __launch_bounds__(1) static void Kuiper_Example_Async1_main_kernel_2(
     uint64_t *r3)
 {
-    uint64_t __anf0 = r3[0];
-    r3[0] = (__anf0 + 1);
+    uint64_t r3_0 = r3[0];
+    r3[0] = (r3_0 + 1);
 }
 
 /* hoisted by the Custard Kuiper rule */
 __global__ __launch_bounds__(1) static void Kuiper_Example_Async1_main_kernel_3(
     uint64_t *r4)
 {
-    uint64_t __anf0 = r4[0];
-    r4[0] = (__anf0 + 1);
+    uint64_t r4_0 = r4[0];
+    r4[0] = (r4_0 + 1);
 }
 
 /* hoisted by the Custard Kuiper rule */
 __global__ __launch_bounds__(1) static void Kuiper_Example_Async1_main_kernel_4(
     uint64_t *r5)
 {
-    uint64_t __anf0 = r5[0];
-    r5[0] = (__anf0 + 1);
+    uint64_t r5_0 = r5[0];
+    r5[0] = (r5_0 + 1);
 }
 
 /* hoisted by the Custard Kuiper rule */
 __global__ __launch_bounds__(1) static void Kuiper_Example_Async1_main_kernel_5(
     uint64_t *r6)
 {
-    uint64_t __anf0 = r6[0];
-    r6[0] = (__anf0 + 1);
+    uint64_t r6_0 = r6[0];
+    r6[0] = (r6_0 + 1);
 }
 
 uint64_t *Kuiper_Example_Async1_galloc(uint64_t x)
 {
     uint64_t r = x;
-    uint8_t *tmp =
+    uint8_t *kpr_gpu_alloc_result =
         (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
-    uint64_t *gr = (uint64_t *) tmp;
+    uint64_t *gr = (uint64_t *) kpr_gpu_alloc_result;
     KPR_MEMCPY_H2D(gr, &r, (uint64_t) 8);
     return gr;
 }

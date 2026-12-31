@@ -15,9 +15,9 @@ Kuiper_Example_TMap_incr_all_1d_kernel_0(uint32_t *a)
     uint32_t gid = ((1024 * bid) + tid);
     if (gid < 1024) {
         uint32_t ni = (gid / 1);
-        uint32_t __anf0 = (1 + a[ni]);
+        uint32_t add_result = (1 + a[ni]);
         uint32_t ni1 = (gid / 1);
-        a[ni1] = __anf0;
+        a[ni1] = add_result;
     }
 }
 
@@ -41,20 +41,20 @@ Kuiper_Example_TMap_incr_all_1d2_kernel_1(uint32_t *a)
         FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _cs2 =
             _ct1;
         ni = ((_cs2._1 * 1024) + _cs2._2._1);
-        uint32_t __anf0 = (1 + a[ni]);
+        uint32_t add_result = (1 + a[ni]);
         uint32_t ni1;
-        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _ct3;
+        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _ct4;
         uint32_t major_1 = (gid / 1024);
         uint32_t minor_1 = (gid % 1024);
         uint32_t major1_1 = (minor_1 / 1);
         FStar_Pervasives_Native_tuple2__uintsize_unit rest_1 =
             (FStar_Pervasives_Native_tuple2__uintsize_unit) {._1 = major1_1};
-        _ct3 = (FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit) {
+        _ct4 = (FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit) {
             ._1 = major_1, ._2 = rest_1};
-        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _cs4 =
-            _ct3;
-        ni1 = ((_cs4._1 * 1024) + _cs4._2._1);
-        a[ni1] = __anf0;
+        FStar_Pervasives_Native_tuple2__uintsize_tuple2_uintsize_unit _cs5 =
+            _ct4;
+        ni1 = ((_cs5._1 * 1024) + _cs5._2._1);
+        a[ni1] = add_result;
     }
 }
 

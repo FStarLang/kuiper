@@ -49,12 +49,12 @@ Klas_GEMM_Naive2_g_matmul_f32_rrr_kernel_0(
         float sum = 0.0f;
         while (k1 < k) {
             uint32_t vk = k1;
-            float __anf2 = sum;
+            float sum_val = sum;
             uint32_t ni = ((trow * k) + vk);
-            float __anf1 = gA[ni];
+            float gA_ni = gA[ni];
             uint32_t ni1 = ((vk * n) + tcol);
-            float __anf0 = gB[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            float gB_ni1 = gB[ni1];
+            sum = (sum_val + (gA_ni * gB_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((trow * n) + tcol);
@@ -78,12 +78,12 @@ Klas_GEMM_Naive2_g_matmul_f64_rrr_kernel_1(
         double sum = 0.0;
         while (k1 < k) {
             uint32_t vk = k1;
-            double __anf2 = sum;
+            double sum_val = sum;
             uint32_t ni = ((trow * k) + vk);
-            double __anf1 = gA[ni];
+            double gA_ni = gA[ni];
             uint32_t ni1 = ((vk * n) + tcol);
-            double __anf0 = gB[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            double gB_ni1 = gB[ni1];
+            sum = (sum_val + (gA_ni * gB_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((trow * n) + tcol);
@@ -107,12 +107,12 @@ Klas_GEMM_Naive2_g_matmul_u32_rrr_kernel_2(uint32_t m, uint32_t n, uint32_t k,
         uint32_t sum = 0;
         while (k1 < k) {
             uint32_t vk = k1;
-            uint32_t __anf2 = sum;
+            uint32_t sum_val = sum;
             uint32_t ni = ((trow * k) + vk);
-            uint32_t __anf1 = gA[ni];
+            uint32_t gA_ni = gA[ni];
             uint32_t ni1 = ((vk * n) + tcol);
-            uint32_t __anf0 = gB[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            uint32_t gB_ni1 = gB[ni1];
+            sum = (sum_val + (gA_ni * gB_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((trow * n) + tcol);
@@ -136,12 +136,12 @@ Klas_GEMM_Naive2_g_matmul_u64_rrr_kernel_3(uint32_t m, uint32_t n, uint32_t k,
         uint64_t sum = 0;
         while (k1 < k) {
             uint32_t vk = k1;
-            uint64_t __anf2 = sum;
+            uint64_t sum_val = sum;
             uint32_t ni = ((trow * k) + vk);
-            uint64_t __anf1 = gA[ni];
+            uint64_t gA_ni = gA[ni];
             uint32_t ni1 = ((vk * n) + tcol);
-            uint64_t __anf0 = gB[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            uint64_t gB_ni1 = gB[ni1];
+            sum = (sum_val + (gA_ni * gB_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((trow * n) + tcol);
@@ -165,12 +165,12 @@ Klas_GEMM_Naive2_g_matmul_f32_ccc_kernel_4(
         float sum = 0.0f;
         while (k1 < k) {
             uint32_t vk = k1;
-            float __anf2 = sum;
+            float sum_val = sum;
             uint32_t ni = ((vk * m) + trow);
-            float __anf1 = gA[ni];
+            float gA_ni = gA[ni];
             uint32_t ni1 = ((tcol * k) + vk);
-            float __anf0 = gB[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            float gB_ni1 = gB[ni1];
+            sum = (sum_val + (gA_ni * gB_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((tcol * m) + trow);
@@ -194,12 +194,12 @@ Klas_GEMM_Naive2_g_matmul_f64_ccc_kernel_5(
         double sum = 0.0;
         while (k1 < k) {
             uint32_t vk = k1;
-            double __anf2 = sum;
+            double sum_val = sum;
             uint32_t ni = ((vk * m) + trow);
-            double __anf1 = gA[ni];
+            double gA_ni = gA[ni];
             uint32_t ni1 = ((tcol * k) + vk);
-            double __anf0 = gB[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            double gB_ni1 = gB[ni1];
+            sum = (sum_val + (gA_ni * gB_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((tcol * m) + trow);
@@ -223,12 +223,12 @@ Klas_GEMM_Naive2_g_matmul_u32_ccc_kernel_6(uint32_t m, uint32_t n, uint32_t k,
         uint32_t sum = 0;
         while (k1 < k) {
             uint32_t vk = k1;
-            uint32_t __anf2 = sum;
+            uint32_t sum_val = sum;
             uint32_t ni = ((vk * m) + trow);
-            uint32_t __anf1 = gA[ni];
+            uint32_t gA_ni = gA[ni];
             uint32_t ni1 = ((tcol * k) + vk);
-            uint32_t __anf0 = gB[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            uint32_t gB_ni1 = gB[ni1];
+            sum = (sum_val + (gA_ni * gB_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((tcol * m) + trow);
@@ -252,12 +252,12 @@ Klas_GEMM_Naive2_g_matmul_u64_ccc_kernel_7(uint32_t m, uint32_t n, uint32_t k,
         uint64_t sum = 0;
         while (k1 < k) {
             uint32_t vk = k1;
-            uint64_t __anf2 = sum;
+            uint64_t sum_val = sum;
             uint32_t ni = ((vk * m) + trow);
-            uint64_t __anf1 = gA[ni];
+            uint64_t gA_ni = gA[ni];
             uint32_t ni1 = ((tcol * k) + vk);
-            uint64_t __anf0 = gB[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            uint64_t gB_ni1 = gB[ni1];
+            sum = (sum_val + (gA_ni * gB_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((tcol * m) + trow);
@@ -282,12 +282,12 @@ Klas_GEMM_Naive2_batched_matmul_f32_kernel_8(uint32_t batch, uint32_t m,
         float sum = 0.0f;
         while (k1 < k) {
             uint32_t vk = k1;
-            float __anf2 = sum;
+            float sum_val = sum;
             uint32_t ni = ((page * (m * k)) + ((trow * k) + vk));
-            float __anf1 = a[ni];
+            float a_ni = a[ni];
             uint32_t ni1 = ((page * (k * n)) + ((vk * n) + tcol));
-            float __anf0 = b[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            float b_ni1 = b[ni1];
+            sum = (sum_val + (a_ni * b_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((page * (m * n)) + ((trow * n) + tcol));
@@ -313,12 +313,12 @@ Klas_GEMM_Naive2_batched_gemm_f32_kernel_9(uint32_t batch, uint32_t m,
         float sum = 0.0f;
         while (k1 < k) {
             uint32_t vk = k1;
-            float __anf2 = sum;
+            float sum_val = sum;
             uint32_t ni = ((page * (m * k)) + ((trow * k) + vk));
-            float __anf1 = a[ni];
+            float a_ni = a[ni];
             uint32_t ni1 = ((page * (k * n)) + ((vk * n) + tcol));
-            float __anf0 = b[ni1];
-            sum = (__anf2 + (__anf1 * __anf0));
+            float b_ni1 = b[ni1];
+            sum = (sum_val + (a_ni * b_ni1));
             k1 = (k1 + 1);
         }
         uint32_t ni_1 = ((page * (m * n)) + ((trow * n) + tcol));
