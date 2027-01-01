@@ -14,12 +14,6 @@
 #include "wgmma.h"
 using namespace nvcuda;
 
-// Some macros to work around not being able to emit fragment types
-// directly during karamel extraction.
-#define kpr_fragment(...)                         wmma::fragment<__VA_ARGS__>
-#define KPR_INIT(ty)                              (ty){0}
-#define KPR_INIT_ARR(ty, size)                    (ty[size]){0}
-
 // Element-wise access to a wmma::fragment's register array. [fr] is a
 // wmma::fragment (lvalue); [num_elements] and the register array [x] are
 // members of wmma::fragment. KPR_FRAG_GET is emitted by the extraction of

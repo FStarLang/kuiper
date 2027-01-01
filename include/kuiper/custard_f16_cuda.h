@@ -55,8 +55,20 @@ CUSTARD_FN __nv_bfloat16 kpr_bf16_from_bits(unsigned short b) {
 
    The operator overloads are used rather than __hmul/__hadd because the
    intrinsics do not compile on devices without native bf16 support, while
-   the overloads degrade to the f32 round-trip by themselves. */
-#ifdef __CUDA_ARCH__
+   the overloads degrade to the f32 round-trip by themselves.
+
+   Builds that define __CUDA_NO_HALF_OPERATORS__ or
+   __CUDA_NO_BFLOAT16_OPERATORS__ (every PyTorch extension does the former)
+   have no overloads, so they take the round-trip on the device too.  It is
+   exact: float carries more than twice the precision of either format, plus
+   two bits, so rounding the f32 result of +, -, * or / gives the correctly
+   rounded 16-bit result, the same value the native instruction computes. */
+#if defined(__CUDA_NO_HALF_OPERATORS__) || \
+    defined(__CUDA_NO_BFLOAT16_OPERATORS__)
+#define KPR_F16_NO_OPERATORS 1
+#endif
+
+#if defined(__CUDA_ARCH__) && !defined(KPR_F16_NO_OPERATORS)
 #define KPR_F16_BIN(nm, op)                                                    \
   CUSTARD_FN custard_f16 custard_f16_##nm(custard_f16 a, custard_f16 b) {      \
     return a op b;                                                             \
@@ -79,7 +91,7 @@ KPR_F16_BIN(sub, -)
 KPR_F16_BIN(mul, *)
 KPR_F16_BIN(div, /)
 
-#ifdef __CUDA_ARCH__
+#if defined(__CUDA_ARCH__) && !defined(KPR_F16_NO_OPERATORS)
 #define KPR_F16_CMP(nm, op)                                                    \
   CUSTARD_FN bool custard_f16_##nm(custard_f16 a, custard_f16 b) {             \
     return a op b;                                                             \
