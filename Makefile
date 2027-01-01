@@ -32,11 +32,12 @@ accept:
 extract-all:
 	+$(MAKE) -f verify.mk extract-all
 
+.PHONY: check-no-admits
+check-no-admits:
+	+$(MAKE) -f verify.mk check-no-admits
+
 .PHONY: echo-fstar
 echo-fstar:
-	+$(MAKE) -f verify.mk $@
-.PHONY: echo-krml
-echo-krml:
 	+$(MAKE) -f verify.mk $@
 
 .PHONY: ci
@@ -68,9 +69,10 @@ clean:
 
 clean-modules:
 	git submodule foreach git clean -dXf
+	[ ! -d FStar ] || git -C FStar clean -dXf
 
 clean-full: clean clean-modules
-	rm -f .*.touch
+	rm -f .*.touch .fstar.id
 
 dist: extract-all
 	@./scripts/update-dist.sh
@@ -85,6 +87,7 @@ lint-c: $(CLANG_FORMAT)
 
 .PHONY: lint-fstar
 lint-fstar:
+	+$(MAKE) -f verify.mk FStar/Makefile
 	./FStar/.scripts/remove_all_unused_opens.sh extraction
 	./FStar/.scripts/remove_all_unused_opens.sh src
 	( cd src && ../scripts/git-sed 's/[[:space:]]*$$//' )
@@ -136,14 +139,11 @@ kuiper-src.tar.gz:
 	# changes in the archive. And sadly one cannot run this
 	# rule from an extracted archive.
 	rm -f $@
+	# F* is not included: `make prepare` downloads the nightly for the
+	# commit in fstar-commit.
 	git archive HEAD -o kuiper-src.tar
-	# Archive submodules and concatenate them
-	git -C FStar   archive --prefix=FStar/   HEAD -o ../fstar.tar
-	git -C karamel archive --prefix=karamel/ HEAD -o ../karamel.tar
-	tar --concatenate --file=kuiper-src.tar fstar.tar
-	tar --concatenate --file=kuiper-src.tar karamel.tar
 	gzip kuiper-src.tar
-	rm -f fstar.tar karamel.tar kuiper-src.tar
+	rm -f kuiper-src.tar
 
 # "bench package" is also a "test package"
 .PHONY: bench-package

@@ -96,7 +96,7 @@ EOF
 }
 
 # Kuiper carves the block's shared memory out of one region whose base it
-# assumes is 16-byte aligned (Kuiper.SHMem.c_shmems_inv). KPR_SHMEM asks for
+# assumes is 16-byte aligned (Kuiper.SHMem.c_shmems_inv). KPR_SHMEM_BASE asks for
 # that with __align__(16); this checks the device actually delivers it, using
 # the real macro so the check cannot drift from the header. Needs a GPU;
 # skipped when there is none, fatal when it fails.
@@ -107,7 +107,7 @@ check_shmem_alignment () {
   #include "kuiper.h"
   #include <stdint.h>
   __global__ void probe(unsigned long long *out) {
-    *out = (unsigned long long)(uintptr_t)KPR_SHMEM();
+    *out = (unsigned long long)(uintptr_t)KPR_SHMEM_BASE;
   }
   int main(void) {
     unsigned long long *d, h;
@@ -150,7 +150,7 @@ EOF
     1)
       echo "#" >&2
       echo "# *** FATAL: the dynamic shared memory base is NOT 16-byte aligned on" >&2
-      echo "# *** this device, even though KPR_SHMEM declares it __align__(16)." >&2
+      echo "# *** this device, even though KPR_SHMEM_BASE declares it __align__(16)." >&2
       echo "# *** Every verified kernel assumes it is (Kuiper.SHMem.c_shmems_inv)," >&2
       echo "# *** so vectorized shared memory accesses would be silently wrong." >&2
       echo "# *** This is a toolchain or driver bug. Please report it." >&2

@@ -376,7 +376,7 @@ let seq_load_vmprod_row_cell_prop_equiv
   (requires seq_load_vmprod_row_cell_prop_ ch
     y0 x row j step k y (i / ch) (i % ch))
   (ensures  seq_load_vmprod_row_cell_prop ch  y0 x row j step k y i)
-= ()
+= FStar.Math.Lemmas.euclidean_division_definition i ch
 
 
 (* Step arithmetic for the recursive lemmas below, kept out of their VCs. *)

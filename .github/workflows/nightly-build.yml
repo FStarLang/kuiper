@@ -16,7 +16,7 @@ on:
         type: string
         default: 'main'
   schedule:
-    # Every day at 04:00 UTC (after the 'Advance submodules' job at 00:00).
+    # Every day at 04:00 UTC.
     - cron: '0 4 * * *'
 
 # Needed for the publish job to create tags and releases in this repo.
