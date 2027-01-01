@@ -580,11 +580,11 @@ let frag_cty (et:cty) (knd:expr) (m n k:expr) (layout:expr) : ML cty =
   TApp ({ ns = ["Kuiper"; "TensorCore"; "Base"]; id = "wmma_fragment"; spec = None },
         [tc_ty use_t; dim_const m; dim_const n; dim_const k; et; tc_ty lay_t])
 
-(* A default-constructed fragment.  Before section 69 the type was [auto], so
-   the declaration needed an initializer and the initializer needed the
-   template argument list spelled out by hand -- hence [KPR_INIT] and the
-   [kpr_fragment(...)] token macro.  With the type spelled, an uninitialized
-   local is the whole thing. *)
+(* A default-constructed fragment: an uninitialized local of the spelled
+   fragment type.  Custard declares a [let]-bound [EAny] without an
+   initializer; a [(T){0}] initializer would not compile for an F16 fragment
+   under [__CUDA_NO_HALF_CONVERSIONS__], which PyTorch extension builds
+   define. *)
 let alloc_fragment (tys : list cty) (args : list expr) : ML expr =
   match tys, args with
   | [et], [knd; m; n; k; layout] ->
@@ -700,8 +700,7 @@ let mma_probe (nm:string) (tys : list cty) (args : list expr) : ML expr =
 let wgmma_frag_cty : cty =
   TApp ({ ns = ["Kuiper"; "TensorCore"; "WGMMA"]; id = "fragment"; spec = None }, [])
 
-(* An uninitialized local of the fragment type.  The Krml plugin had to emit
-   [KPR_INIT(kpr_wgmma_fragment)] because it spelled the type [auto]. *)
+(* An uninitialized local of the fragment type. *)
 let wgmma_alloc_fragment (_tys : list cty) (args : list expr) : ML expr =
   match args with
   | [_unit] -> mk EAny wgmma_frag_cty E_Pure

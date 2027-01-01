@@ -11,6 +11,17 @@ NVCC_FLAGS += -DKUIPER_CFG_TENSORCORES=$(KUIPER_CFG_TENSORCORES)
 	$(call msg,"NVCC")
 	$(Q)nvcc $(NVCC_FLAGS) -o $@ -c $<
 
+# PyTorch compiles every C++/CUDA extension with these, which take away the
+# implicit conversions and operators of CUDA's 16-bit float types.  Extracted
+# kernels are meant to be usable there, so every one of them is also compiled
+# with the flags.
+TORCH_NVCC_FLAGS := -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ \
+                    -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__
+
+%.torch.o: %.cu %.h include/*.h include/*/*.h
+	$(call msg,"NVCC TORCH")
+	$(Q)nvcc $(NVCC_FLAGS) $(TORCH_NVCC_FLAGS) -o $@ -c $<
+
 remove__ = $(firstword $(subst __, ,$(patsubst Test_%,%,$1)))
 
 .SECONDEXPANSION:
@@ -103,6 +114,7 @@ BUILD_MINIMAL :=
 # *Build* every executable in test/, we can do this without a GPU
 BUILD += $(patsubst %,obj/%.exe,$(TESTS))
 BUILD += obj/Kuiper_Example2.o
+BUILD += $(patsubst %.cu,%.torch.o,$(EXTRACTED_CU))
 ifeq ($(KUIPER_CFG_TENSORCORES),0)
 TENSORCORE_BUILD := $(foreach f,$(BUILD),$(if $(findstring TensorCore,$(f)),$(f)))
 BUILD := $(filter-out $(TENSORCORE_BUILD),$(BUILD))
