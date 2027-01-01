@@ -4,13 +4,13 @@
 uint32_t Kuiper_Example_CellRef_cell_get(uint32_t *a, uint32_t i)
 {
     uint32_t *p = (a + i);
-    return *p;
+    return p[0];
 }
 
 void Kuiper_Example_CellRef_cell_set(uint32_t *a, uint32_t i, uint32_t w)
 {
     uint32_t *p = (a + i);
-    *p = w;
+    p[0] = w;
 }
 
 void Kuiper_Example_CellRef_array_set_via_ref(

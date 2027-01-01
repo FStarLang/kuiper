@@ -16,6 +16,7 @@ extern "C" {
 #endif
 
 uint64_t Kuiper_Example1_main(void);
+uint64_t Kuiper_Example1_test_device_to_device(void);
 
 #ifdef __cplusplus
 }

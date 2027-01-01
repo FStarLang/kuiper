@@ -28,3 +28,21 @@ uint64_t Kuiper_Example1_main(void)
     KPR_GPU_FREE(gr);
     return r;
 }
+
+uint64_t Kuiper_Example1_test_device_to_device(void)
+{
+    uint64_t r = 2;
+    uint8_t *kpr_gpu_alloc_result =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
+    uint64_t *src = (uint64_t *) kpr_gpu_alloc_result;
+    uint8_t *kpr_gpu_alloc_result1 =
+        (uint8_t *) (KPR_GPU_ALLOC(((uint32_t) 8U), ((uint32_t) 1U)));
+    uint64_t *dst = (uint64_t *) kpr_gpu_alloc_result1;
+    KPR_MEMCPY_H2D(src, &r, (uint64_t) 8);
+    KPR_MEMCPY_D2D(dst, src, (uint64_t) 8);
+    r = 0;
+    KPR_MEMCPY_D2H(&r, dst, (uint64_t) 8);
+    KPR_GPU_FREE(src);
+    KPR_GPU_FREE(dst);
+    return r;
+}

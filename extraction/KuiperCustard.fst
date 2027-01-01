@@ -441,9 +441,12 @@ let rec arrows (args:list cty) (res:cty) : cty =
    (ExtractKuiper.fst:964-1030) and this plugin did not, so they kept their
    [admit]/Pulse bodies.  Three different wrong things came out:
 
-     - [Kuiper.Ref.memcpy_*] and [Kuiper.Assert.dguard] are [admit]s, so
-       they became [abort()] -- loud, but every kernel driver dies at the
-       first host/device transfer.
+     - [Kuiper.Ref.memcpy_*] were [admit]s, as [Kuiper.Assert.dguard]
+       still is, so they became [abort()] -- loud, but every kernel driver
+       dies at the first host/device transfer.  The memcpys are verified
+       now, but their bodies go through [Kuiper.Array.Core]'s memcpys and
+       [Pulse.Lib.Reference.Array.to_array], which extracts to a temporary
+       [&r + 0]; the rules below keep each a single copy.
      - [gpu_array_free] became [(void)r;] -- a silent leak.
      - the [Kuiper.Array.Core] memcpys have real Pulse bodies, and those
        bodies walk the *device* pointer from the host one element at a time
@@ -480,7 +483,7 @@ let bytes_of (sized:expr) (cnt:expr) : ML expr =
      bytes_ty E_Pure
 
 (* [dst] and [src] keep their own element types: the copy is by bytes, and
-   the two sides need not agree (a [gpu_ref a] and a [ref a] do, an offset
+   the two sides need not agree (a [Kuiper.Ref.ref a] and a [ref a] do, an offset
    array copy does, but nothing here depends on it). *)
 let memcpy_call (macro:string) (dst src bytes : expr) : ML expr =
   let f = ext macro
