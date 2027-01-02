@@ -664,7 +664,14 @@ let bmatmul_is_bgemm
   (m1 : chest3 et batch rows shared)
   (m2 : chest3 et batch shared columns)
   : Lemma (bmmcomb comb2 m0 m1 m2 == batched_matmul m1 m2)
-  = assert equal (bmmcomb comb2 m0 m1 m2) (batched_matmul m1 m2)
+  = let aux (ijk : natlt batch & (natlt rows & (natlt columns & unit)))
+      : Lemma (Chest.acc (bmmcomb comb2 m0 m1 m2) ijk
+               == Chest.acc (batched_matmul m1 m2) ijk)
+      = let (i, (j, (k, ()))) = ijk in
+        matmul_is_gemm (slice_page m0 i) (slice_page m1 i) (slice_page m2 i)
+    in
+    Classical.forall_intro aux;
+    assert equal (bmmcomb comb2 m0 m1 m2) (batched_matmul m1 m2)
 #pop-options
 
 (* ===== General (multi-type, fused-map) GEMM spec: reduction lemmas ===== *)
@@ -718,6 +725,12 @@ let gbmmcomb_id
                == mmcomb comb (slice_page c i) (slice_page a i) (slice_page b i))
       = gmmcomb_id comb (slice_page c i) (slice_page a i) (slice_page b i)
     in
-    Classical.forall_intro aux;
+    let aux3 (ijk : natlt batch & (natlt rows & (natlt cols & unit)))
+      : Lemma (Chest.acc (gbmmcomb (fun (x:et) -> x) (fun (x:et) -> x) comb c a b) ijk
+               == Chest.acc (bmmcomb comb c a b) ijk)
+      = let (i, (j, (k, ()))) = ijk in
+        aux i
+    in
+    Classical.forall_intro aux3;
     assert equal (gbmmcomb (fun (x:et) -> x) (fun (x:et) -> x) comb c a b)
                  (bmmcomb comb c a b)

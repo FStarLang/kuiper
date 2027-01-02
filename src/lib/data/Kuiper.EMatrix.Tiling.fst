@@ -119,8 +119,23 @@ let subtile_of_update_tile
            ==
            (if tr = tr' && tc = tc' then etile else ematrix_subtile em trows tcols tr' tc'))
           [SMTPat (ematrix_subtile (update_tile em trows tcols tr tc etile) trows tcols tr' tc')]
-  = if tr' = tr && tc' = tc then
-      assert (equal (ematrix_subtile (update_tile em trows tcols tr tc etile) trows tcols tr' tc') etile)
-    else
-      assert (equal (ematrix_subtile (update_tile em trows tcols tr tc etile) trows tcols tr' tc') (ematrix_subtile em trows tcols tr' tc'))
+  = let lhs = ematrix_subtile (update_tile em trows tcols tr tc etile) trows tcols tr' tc' in
+    let rhs = if tr = tr' && tc = tc' then etile else ematrix_subtile em trows tcols tr' tc' in
+    let aux (i : natlt trows) (j : natlt tcols)
+      : Lemma (acc2 lhs i j == acc2 rhs i j)
+      = Kuiper.Math.div_mod_of_mul_add trows tr' i;
+        Kuiper.Math.div_mod_of_mul_add tcols tc' j;
+        subtile_acc2 (update_tile em trows tcols tr tc etile) trows tcols tr' tc' i j;
+        subtile_acc2 em trows tcols tr' tc' i j;
+        Kuiper.EMatrix.macc_mkM #et #rows #cols
+          (fun i j ->
+            if i / trows = tr && j / tcols = tc then
+              acc2 etile (i % trows) (j % tcols)
+            else
+              acc2 em i j)
+          (tr' * trows + i) (tc' * tcols + j)
+    in
+    Classical.forall_intro_2 aux;
+    Kuiper.EMatrix.lemma_equal_intro lhs rhs;
+    Kuiper.Chest.ext lhs rhs
 #pop-options

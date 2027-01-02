@@ -60,7 +60,10 @@ let em_fade_comb_tiles_flat_at
   : Lemma (requires a1 * wn + b1 == a2 * wn + b2)
           (ensures Chest.acc2 (em_fade_comb_tiles comb tm tn wm wn a1 b1 rm1 rm2) i j
                 == Chest.acc2 (em_fade_comb_tiles comb tm tn wm wn a2 b2 rm1 rm2) i j)
-= ()
+= FStar.Math.Lemmas.cancel_mul_div wm tm;
+  FStar.Math.Lemmas.cancel_mul_div wn tn;
+  flat_warp_row_bound i wm tm;
+  flat_warp_row_bound j wn tn
 #pop-options
 
 let em_fade_comb_tiles_flat

@@ -370,6 +370,24 @@ let transpose4_2_conc_correct (#d0 #d1 #d2 #d3 : nat)
   : (up (transpose4_2_conc x) == (transpose4_2 d0 d1 d2 d3).gg (up x))
   = ()
 
+let transpose4_2_approximates
+  (#et : Type0) {| scalar et, real_like et |}
+  (#d0 #d1 #d2 #d3 : nat)
+  (c : chest4 et d0 d1 d2 d3)
+  (c' : chest4 et d0 d1 d3 d2)
+  (r : chest4 real d0 d1 d3 d2)
+  : Lemma
+      (requires
+        (forall i. acc c' i == acc c (i <~| transpose4_2 d0 d1 d2 d3)) /\
+        mk4 (fun i j k l -> acc4 c i j l k) %~ r)
+      (ensures c' %~ r)
+  = introduce forall (x : abs (d0 @| d1 @| d3 @| d2 @| INil)). acc c' x %~ acc r x
+    with begin
+      let (i, (j, (k, (l, ())))) = x in
+      assert (acc (mk4 #et #d0 #d1 #d3 #d2 (fun i j k l -> acc4 c i j l k)) x == acc4 c i j l k);
+      assert (x <~| transpose4_2 d0 d1 d2 d3 == (i, (j, (l, (k, ())))))
+    end
+
 inline_for_extraction noextract
 let ctlayout_bij_transpose
   (#d0 #d1 #d2 #d3 : szp)
@@ -469,6 +487,7 @@ fn sdpa_naive
   let f_transpose = transpose4_2 n h s e;
   let gKT = tensor_apply_bij_ro_located f_transpose #lK gK #fK #eK;
   with eKT. assert on gpu_loc (gKT |-> Frac fK eKT);
+  transpose4_2_approximates eK eKT rKT;
   assert pure (eKT %~ rKT);
 
   let gQf = tensor_fold_ro_located gQ #fQ;

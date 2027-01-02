@@ -35,6 +35,8 @@ instance real_like_u16 : real_like u16 = {
     let x' = FStar.IndefiniteDescription.indefinite_description_ghost int (fun x' -> r == Real.of_int x' /\ v x == x' % 0x10000) in
     let y' = FStar.IndefiniteDescription.indefinite_description_ghost int (fun y' -> s == Real.of_int y' /\ v y == y' % 0x10000) in
     let z' = x' + y' in
+    FStar.Math.Lemmas.modulo_distributivity x' y' 0x10000;
+    assert (z' % 0x10000 == UInt16.v (x +%^ y));
     assert (r +. s == Real.of_int z');
     ()
   );

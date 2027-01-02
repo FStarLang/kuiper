@@ -900,6 +900,10 @@ let snd_bij_dep #a (#b : a -> Type) (x: a) : (b x =~ (xy: (x:a & b x) { x == xy.
     gg = (fun xy -> xy._2);
   }
 
+let snd_bij_dep_gg #a (#b : a -> Type) (x: a) (xy: (xy: (x:a & b x) { x == xy._1 }))
+  : Lemma ((snd_bij_dep #a #b x).gg xy == xy._2)
+  = ()
+
 ghost
 fn forevery_flatten
   (#a #b : Type0)
@@ -954,6 +958,7 @@ fn forevery_flatten_dep
     }
     fn pred x {
       forevery_iso (snd_bij_dep #a #b x) (f x);
+      Classical.forall_intro (snd_bij_dep_gg #a #b x);
       forevery_ext #(xy: (x:a & b x){x == xy._1})
         (fun xy -> f x ((snd_bij_dep x).gg xy))
         (fun xy -> f xy._1 xy._2);

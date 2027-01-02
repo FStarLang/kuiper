@@ -85,6 +85,11 @@ let share_thread_bij (n : nat) (nthr : pos)
   gg_ff = (fun k -> share_thread_gg_ff_lem n nthr k);
 }
 
+let share_thread_bij_gg_lem (n : nat) (nthr : pos)
+  (r : (tid : natlt nthr & natlt ((n - tid) `divup` nthr)))
+: Lemma ((share_thread_bij n nthr).gg r == share_thread_gg n nthr r._1 r._2)
+= ()
+
 ghost
 fn thread_slice_share
   (#et : Type0)
@@ -104,6 +109,7 @@ fn thread_slice_share
 
   slice_to_cells x i j;
   forevery_iso (share_thread_bij (j - i) nthr) _;
+  Classical.forall_intro (share_thread_bij_gg_lem (j - i) nthr);
   forevery_ext
     (fun r ->
       pts_to_cell x
@@ -162,6 +168,7 @@ fn thread_slice_gather
 
   forevery_flatten_dep _;
 
+  Classical.forall_intro (share_thread_bij_gg_lem (j - i) nthr);
   forevery_ext #(tid : natlt nthr & natlt (((j - i) - tid) `divup` nthr))
     (fun r ->
       pts_to_cell x (i + r._2 * nthr + r._1) (s' @! r._2 * nthr + r._1)
@@ -204,6 +211,7 @@ fn thread_slice_gather_value
         (fun h -> pts_to_cell x (i + h * nthr + tid) (s @! h * nthr + tid));
     };
   forevery_flatten_dep _;
+  Classical.forall_intro (share_thread_bij_gg_lem (j - i) nthr);
   forevery_ext #(tid : natlt nthr & natlt (((j - i) - tid) `divup` nthr))
     (fun r ->
       pts_to_cell x (i + r._2 * nthr + r._1) (s @! r._2 * nthr + r._1)

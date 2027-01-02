@@ -197,7 +197,9 @@ let aligned_cont_offset
     aligned_cont_layout (chunk et) cl
   )
   (ensures aligned' 16 (core a) (cl.offset + off))
-= ()
+= lemma_divides_sum (chunk et) cl.offset off;
+  chunk_times_size et;
+  aligned_scaled (chunk et) (size #et) (base_address (core a)) (cl.offset + off)
 open Pulse.Lib.Trade { (@==>) }
 
 let chest2_upd_row

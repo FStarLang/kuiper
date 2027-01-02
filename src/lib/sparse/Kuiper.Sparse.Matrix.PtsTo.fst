@@ -395,6 +395,7 @@ fn thread_live_tile_vec_scatter
       if (off < cols) {
         Kuiper.Sparse.Math.divides_leq (chunk et) cols off;
         let s = ematrix_row_chunk em i off;
+        assert pure (off == j + x * chunk et);
         forevery_map #(natlt (chunk et))
           (fun y -> matrix_pts_to_cell_in_matrix_in_bounds
             gm i (j + (x * chunk et + y)) em)
